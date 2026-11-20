@@ -18,6 +18,8 @@ Requires **Android 7.0 (API 24)** or newer and **iOS 15** or newer.
 - Scan barcodes or store cards and codes manually.
 - Organize cards with favorites, sorting, and color labels.
 - Protect private cards with biometric authentication.
+- Share individual cards between iOS and Android through the native share sheet.
+- Import shared cards directly after opening a StoreIt link.
 - View barcodes and copy text codes.
 - Light and dark themes.
 - iOS 18+: a lock screen / Control Center button that opens the app ([details](docs/ios-control.md)).
@@ -41,6 +43,7 @@ Requires **Android 7.0 (API 24)** or newer and **iOS 15** or newer.
 - **Core:** Models, ViewModels, and service contracts live in the MAUI-independent [StoreIt.Core](src/StoreIt.Core/).
 - **Dependency injection:** ViewModels, services, and navigation are registered in [MauiProgram.cs](src/StoreIt.Maui/MauiProgram.cs).
 - **Local persistence:** [StoreIt.Persistence](src/StoreIt.Persistence/) implements SQLite storage independently of MAUI. The app supplies the on-device database path; platform services handle biometrics and device behavior.
+- **Sharing core:** A platform-independent [StoreIt.Sharing](src/StoreIt.Sharing) library validates, compresses, imports, and version-checks shared card payloads.
 - **Navigation:** Shell hosts pages; native bottom sheets present card details above the overview.
 
 Database migrations run before cards are accessed. `DatabaseVersion` records applied migration
@@ -95,11 +98,13 @@ compilation scoped to the host target. Core and persistence tests can also
 run individually with only the .NET SDK. Device/simulator smoke testing is still
 required for platform integration. [GitHub Actions](.github/workflows/ci.yml)
 builds both platforms and runs the test solution.
+Sharing tests cover payload validation, version checks, and import orchestration.
+Device/simulator smoke testing is required for the native share sheet and URL routing.
 
 ## Solution Structure
 
 - [StoreIt App.slnx](src/StoreIt%20App.slnx) is the full development solution,
-  containing all three production projects and all three test projects.
+  containing all four production projects and all three test projects.
 - [StoreIt.Tests.slnx](tests/StoreIt.Tests.slnx) is the entry point for host-side
   testing in CI and locally. It includes the test projects and their production
   dependencies; use the host-only test command above to avoid restoring device targets.
@@ -108,6 +113,7 @@ builds both platforms and runs the test solution.
 |---|---|
 | [StoreIt.Core](src/StoreIt.Core/) | MAUI-independent models, ViewModels, barcode helpers, and service contracts. Defines abstractions for storage, navigation, dialogs, biometrics, brightness, themes, and preferences. |
 | [StoreIt.Persistence](src/StoreIt.Persistence/) | Real SQLite storage, row mapping, initialization, and schema migrations. References Core, with no MAUI dependency. |
+| [StoreIt.Sharing](src/StoreIt.Sharing/) | Platform-independent sharing payload serialization and import orchestration. |
 | [StoreIt.Maui](src/StoreIt.Maui/) | Android/iOS application: XAML views, controls, converters, platform services, navigation, resources, and DI composition in `MauiProgram.cs`. References Core and Persistence. |
 | [StoreIt.Core.Tests](tests/StoreIt.Core.Tests/) | ViewModel behavior and edge cases, using xUnit assertions, Bogus test data, and Moq service dependencies. |
 | [StoreIt.Persistence.Tests](tests/StoreIt.Persistence.Tests/) | Integration tests against real temporary SQLite databases, including CRUD and migrations. |
@@ -126,6 +132,7 @@ with Xcode, not as a .NET project in the solution.
 src/StoreIt App.slnx     # Full development solution
 src/StoreIt.Core/         # MAUI-independent models, ViewModels, and contracts
 src/StoreIt.Persistence/  # SQLite storage, mapping, and migrations
+src/StoreIt.Sharing/      # Sharing payloads and import orchestration
 src/StoreIt.iOS.Controls/ # Native Swift extension and App Intents framework
 src/StoreIt.Maui/
 ├── Controls/         # Reusable UI controls

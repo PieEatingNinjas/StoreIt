@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Maui;
 using DuoExtensions.Maui;
 using Microsoft.Extensions.Logging;
+using Microsoft.Maui.ApplicationModel.DataTransfer;
 using Plugin.Maui.Biometric;
 using Plugin.Maui.BottomSheet.Hosting;
 using StoreIt.Core.BiometricSecurity;
@@ -10,6 +11,7 @@ using StoreIt.Core.Misc;
 using StoreIt.Core.Navigation;
 using StoreIt.Core.Persistence;
 using StoreIt.Core.Preferences;
+using StoreIt.Core.Sharing;
 using StoreIt.Core.Theming;
 using StoreIt.Core.WhatsNew;
 using StoreIt.Persistence;
@@ -19,6 +21,7 @@ using StoreIt.Maui.Views;
 using StoreIt.Maui.WhatsNew;
 using StoreIt.Navigation;
 using StoreIt.Services;
+using StoreIt.Sharing.Services;
 using StoreIt.WhatsNew;
 using ZXing.Net.Maui.Controls;
 #if MAUI_DEVFLOW
@@ -52,6 +55,12 @@ public static class MauiProgram
                 // Services
                 builder.Services.AddSingleton<IDatabaseService>(_ =>
                     new DatabaseService(Path.Combine(FileSystem.AppDataDirectory, "CustomerCards.db3")));
+                builder.Services.AddSingleton<ICardImportStore, DatabaseCardImportStore>();
+                builder.Services.AddSingleton<ICardSerializer, CardSerializer>();
+                builder.Services.AddSingleton<ICardImportService, CardImportService>();
+                builder.Services.AddSingleton<ICardShareService, CardShareService>();
+                builder.Services.AddSingleton<IIncomingLinkHandler, IncomingLinkHandler>();
+                builder.Services.AddSingleton<IShare>(Share.Default);
                 builder.Services.AddSingleton<IUserPreferencesService, UserPreferencesService>();
                 builder.Services.AddSingleton<IThemeService, ThemeService>();
                 builder.Services.AddSingleton<IPreferences>(Preferences.Default);

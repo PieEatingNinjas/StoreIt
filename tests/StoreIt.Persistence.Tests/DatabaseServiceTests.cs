@@ -36,6 +36,60 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
         Assert.True(File.Exists(_path));
     }
 
+    [Fact]
+    public async Task SaveCards_ImportedCards_PreservesFieldsAndCreatesNewRows()
+    {
+        var existing = _cards.Generate();
+        await _service.SaveCardAsync(existing);
+        var cards = _cards.Generate(2);
+        cards[0].Id = existing.Id;
+        cards[0].BarcodeData = "5901234123457";
+        cards[0].BarcodeFormat = BarcodeFormat.EAN_13;
+        cards[0].IsPrivate = true;
+        cards[1].IsFavorite = true;
+
+        var count = await _service.SaveCardsAsync(cards);
+        var saved = await _service.GetCardsAsync();
+
+        Assert.Equal(2, count);
+        Assert.Equal(3, saved.Count);
+        var imported = Assert.Single(saved, card => card.Name == cards[0].Name);
+        Assert.NotEqual(existing.Id, imported.Id);
+        Assert.Equal(BarcodeFormat.EAN_13, imported.BarcodeFormat);
+        Assert.True(imported.IsPrivate);
+        Assert.NotEqual(default, imported.DateAdded);
+        Assert.Equal(imported.DateAdded, imported.LastUsed);
+        Assert.True(Assert.Single(saved, card => card.Name == cards[1].Name).IsFavorite);
+    }
+
+    [Fact]
+    public async Task SaveCards_InsertFails_RollsBackEntireBatch()
+    {
+        await _service.GetCardsAsync();
+        var connection = new SQLiteAsyncConnection(_path);
+        await connection.ExecuteAsync(
+            "CREATE TRIGGER RejectImport BEFORE INSERT ON CustomerCards WHEN NEW.Name = 'reject' BEGIN SELECT RAISE(ABORT, 'rejected'); END");
+        await connection.CloseAsync();
+        var cards = _cards.Generate(2);
+        cards[1].Name = "reject";
+
+        await Assert.ThrowsAsync<SQLiteException>(() => _service.SaveCardsAsync(cards));
+
+        Assert.Empty(await _service.GetCardsAsync());
+    }
+
+    [Fact]
+    public async Task SaveCards_CancelledBeforeStart_DoesNotWrite()
+    {
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => _service.SaveCardsAsync(_cards.Generate(1), cancellation.Token));
+
+        Assert.Empty(await _service.GetCardsAsync());
+    }
+
     [Theory]
     [InlineData(false, false)]
     [InlineData(true, true)]

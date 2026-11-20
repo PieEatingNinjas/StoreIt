@@ -24,6 +24,7 @@ public class BarcodeFormatTests
     public void ToZXing_SupportedScan_MapsToCoreFormat(MauiBarcodeFormat scanned, BarcodeFormat expected)
     {
         Assert.Equal(expected, BarcodeFormatMapper.ToZXing(scanned));
+        Assert.Equal(scanned, BarcodeFormatMapper.ToMaui(expected));
     }
 
     [Fact]
