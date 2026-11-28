@@ -1,0 +1,57 @@
+name: StoreItControls
+
+options:
+  bundleIdPrefix: be.bullit.storeit
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Unsigned on purpose: the MAUI build signs the .appex together with the app.
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  # Dynamic framework with the intent. It is linked into the MAUI app (NativeReference) and the extension, so the
+  # intent is part of the app's own App Intents metadata; iOS refuses openAppWhenRun for extension-only intents.
+  # Its deployment target matches the app (15.0): AppIntents is weak linked and the types are @available(iOS 18).
+  StoreItIntents:
+    type: framework
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - StoreItIntents
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.bullit.storeit.intents
+        PRODUCT_NAME: StoreItIntents
+        GENERATE_INFOPLIST_FILE: "YES"
+        DEFINES_MODULE: "YES"
+        SKIP_INSTALL: "NO"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_REFLECTION_METADATA_LEVEL: all
+        OTHER_LDFLAGS: "-weak_framework AppIntents"
+
+  StoreItControls:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - StoreItControls
+    dependencies:
+      - target: StoreItIntents
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.bullit.storeit.controls
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: "YES"
+    info:
+      path: StoreItControls/Info.plist
+      properties:
+        CFBundleDisplayName: StoreIt
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

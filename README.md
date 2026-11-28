@@ -20,6 +20,7 @@ Requires **Android 7.0 (API 24)** or newer and **iOS 15** or newer.
 - Protect private cards with biometric authentication.
 - View barcodes and copy text codes.
 - Light and dark themes.
+- iOS 18+: a lock screen / Control Center button that opens the app ([details](docs/ios-control.md)).
 
 ## Tech Stack
 

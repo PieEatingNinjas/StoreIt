@@ -405,3 +405,7 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 *.DS_Store
+
+# Gegenereerd door XcodeGen (src/StoreIt.iOS.Controls)
+src/StoreIt.iOS.Controls/*.xcodeproj/
+src/StoreIt.iOS.Controls/StoreItControls/Info.plist
