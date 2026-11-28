@@ -6,7 +6,6 @@ import AppIntents
 struct OpenStoreItIntent: AppIntent {
     static let title: LocalizedStringResource = "Open StoreIt"
     static let description = IntentDescription("Opens the StoreIt app.")
-    static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult & OpensIntent {
         .result(opensIntent: OpenURLIntent(URL(string: "storeit://open")!))
