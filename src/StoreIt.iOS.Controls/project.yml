@@ -1,0 +1,34 @@
+name: StoreItControls
+
+options:
+  bundleIdPrefix: be.bullit.storeit
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Unsigned on purpose: the MAUI build signs the .appex together with the app.
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  StoreItControls:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - StoreItControls
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.bullit.storeit.controls
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: "YES"
+    info:
+      path: StoreItControls/Info.plist
+      properties:
+        CFBundleDisplayName: StoreIt
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

@@ -65,6 +65,12 @@
 		<InterfaceDefinition Include="Resources\Splash.storyboard" />
 	</ItemGroup>
 
+	<!-- iOS 18 Control (Swift): .appex gebouwd door .github/scripts/build-ios-controls.sh, ingebed in PlugIns/ en mee ondertekend.
+	     Enkel actief als IOSControlsPath (map met StoreItControls.appex) is opgegeven. -->
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(IOSControlsPath)' != '' and Exists('$(IOSControlsPath)/StoreItControls.appex')">
+		<AdditionalAppExtensions Include="$(IOSControlsPath)" Name="StoreItControls" BuildOutput="." />
+	</ItemGroup>
+
 	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(Configuration)' == 'Release'">
 		<RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
 	</PropertyGroup>

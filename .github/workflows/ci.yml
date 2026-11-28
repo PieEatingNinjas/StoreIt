@@ -70,6 +70,9 @@ jobs:
       - name: 🔍 Restore Dependencies
         run: dotnet restore ${{ env.PROJECT_PATH }} -p:TargetFramework=net11.0-ios27.2 -p:Configuration=${{ env.BUILD_CONFIGURATION }} -p:RuntimeIdentifier=ios-arm64
   
+      - name: 🎛️ Build iOS Control (compileercheck)
+        run: .github/scripts/build-ios-controls.sh
+
       - name: 🔨 Build iOS
         run: dotnet build ${{ env.PROJECT_PATH }} -f net11.0-ios27.2 -c ${{ env.BUILD_CONFIGURATION }} -r ios-arm64 --no-restore -p:EnableCodeSigning=false -p:MtouchLink=None -p:EnableAssemblyILStripping=false -p:ArchiveOnBuild=false
 

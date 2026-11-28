@@ -243,6 +243,18 @@ jobs:
         mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
         cp $PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
 
+    - name: 🎛️ Build iOS Control (Swift extension)
+      env:
+        IOS_CONTROLS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_CONTROLS_PROVISIONING_PROFILE_BASE64 }}
+        MARKETING_VERSION: ${{ needs.prepare-release.outputs.ios-store-version }}
+        BUILD_NUMBER: ${{ needs.prepare-release.outputs.build-number }}
+        OUTPUT_DIR: ${{ runner.temp }}/ios-controls
+      run: |
+        # Profiel voor be.bullit.storeit.controls; wordt in de .appex ingebed door het script
+        CONTROLS_PP_PATH=$RUNNER_TEMP/controls.mobileprovision
+        echo -n "$IOS_CONTROLS_PROVISIONING_PROFILE_BASE64" | base64 --decode --output $CONTROLS_PP_PATH
+        PROVISIONING_PROFILE=$CONTROLS_PP_PATH .github/scripts/build-ios-controls.sh
+
     - name: 🔨 Build & Sign iOS IPA
       run: |
         dotnet publish ${{ env.PROJECT_PATH }} \
@@ -250,6 +262,7 @@ jobs:
           -c Release \
           /p:ApplicationDisplayVersion="${{ needs.prepare-release.outputs.ios-store-version }}" \
           /p:ApplicationVersion="${{ needs.prepare-release.outputs.build-number }}" \
+          /p:IOSControlsPath="${{ runner.temp }}/ios-controls" \
           /p:ArchiveOnBuild=true \
           /p:CodesignProvision="${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}" \
           /p:CodesignKey="${{ secrets.IOS_SIGNING_IDENTITY }}"
