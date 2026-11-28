@@ -33,7 +33,7 @@ the lock screen. This fits the privacy-first approach of StoreIt.
 |---|---|
 | `src/StoreIt.iOS.Controls/StoreItControls/StoreItControlsBundle.swift` | Entry point (`@main`) of the extension |
 | `src/StoreIt.iOS.Controls/StoreItControls/OpenStoreItControl.swift` | The `ControlWidget`: a `ControlWidgetButton` with name, icon and `OpenURLIntent` |
-| `src/StoreIt.iOS.Controls/StoreItControls/Assets.xcassets/StoreItGlyph.imageset` | Monochrome icon (SVG, template rendering) |
+| `src/StoreIt.iOS.Controls/StoreItControls/Assets.xcassets/StoreItGlyph.imageset` | Monochrome icon (PNG 1x/2x/3x, template rendering) |
 | `src/StoreIt.iOS.Controls/project.yml` | [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec; the `.xcodeproj` is generated, not committed |
 | `.github/scripts/build-ios-controls.sh` | Builds the unsigned `.appex` with `xcodebuild` |
 | `src/StoreIt.Maui/StoreIt.Maui.csproj` | `AdditionalAppExtensions` embeds the `.appex` in the MAUI app |
@@ -41,10 +41,10 @@ the lock screen. This fits the privacy-first approach of StoreIt.
 ### The icon
 
 Controls are rendered by iOS in a single colour, so the icon must be a template image: only the
-shape (alpha) counts, colours are ignored. `storeit-glyph.svg` is derived from the geometry of
+shape (alpha) counts, colours are ignored. The glyph is derived from the geometry of
 `src/StoreIt.Maui/Resources/AppIcon/storeit-icon.svg`: the front card (with the barcode and text lines
-cut out) and the outline of the two tilted cards behind it, separated by a gap. The result is flattened
-to plain filled paths (no strokes, masks or text) so Xcode's SVG import renders it reliably.
+cut out) and the outline of the two tilted cards behind it, separated by a gap. The result is rendered to PNGs (1x/2x/3x): an SVG in the asset catalog compiled fine but showed as a
+"?" in the control, so PNG is used instead.
 
 ## How the Swift extension ends up in a .NET MAUI app
 
