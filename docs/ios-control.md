@@ -20,7 +20,7 @@ We want the flashlight-style button, so this is a Control.
 ## What happens when the user taps it
 
 1. The user taps the StoreIt button on the lock screen.
-2. The control runs an `OpenURLIntent` for `storeit://open`.
+2. The control runs `OpenStoreItIntent` in the extension, which returns an `OpenURLIntent` for `storeit://open`.
 3. iOS asks the user to unlock the device (Face ID / passcode) and opens StoreIt, which registers the
    `storeit` URL scheme in its `Info.plist`.
 
@@ -32,7 +32,8 @@ the lock screen. This fits the privacy-first approach of StoreIt.
 | Path | Purpose |
 |---|---|
 | `src/StoreIt.iOS.Controls/StoreItControls/StoreItControlsBundle.swift` | Entry point (`@main`) of the extension |
-| `src/StoreIt.iOS.Controls/StoreItControls/OpenStoreItControl.swift` | The `ControlWidget`: a `ControlWidgetButton` with name, icon and `OpenURLIntent` |
+| `src/StoreIt.iOS.Controls/StoreItControls/OpenStoreItControl.swift` | The `ControlWidget`: a `ControlWidgetButton` with name, icon and action |
+| `src/StoreIt.iOS.Controls/StoreItControls/OpenStoreItIntent.swift` | The `AppIntent` that opens the app via the URL scheme |
 | `src/StoreIt.iOS.Controls/StoreItControls/Assets.xcassets/StoreItGlyph.imageset` | Monochrome icon (PNG 1x/2x/3x, template rendering) |
 | `src/StoreIt.iOS.Controls/project.yml` | [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec; the `.xcodeproj` is generated, not committed |
 | `.github/scripts/build-ios-controls.sh` | Builds the unsigned `.appex` with `xcodebuild` |
@@ -86,6 +87,7 @@ Then long-press the lock screen, tap **Customize**, tap a bottom button, and pic
 ## Known limitations
 
 - iOS 18+ only.
-- A custom `AppIntent` with `openAppWhenRun` did nothing when tapped: such an intent must also be compiled into
-  the app target, which a MAUI app cannot do. `OpenURLIntent` plus a URL scheme avoids that.
+- An `AppIntent` with `openAppWhenRun` did nothing when tapped (it must also be compiled into the app target),
+  and without any custom intent Xcode generates no `Metadata.appintents`. Returning `OpensIntent` from an
+  extension-only intent avoids both.
 - Not yet verified on a device; the Linux dev container cannot build iOS targets.
