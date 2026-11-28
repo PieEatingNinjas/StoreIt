@@ -3,7 +3,8 @@
 # De MAUI-build (AdditionalAppExtensions in StoreIt.Maui.csproj) bedt die in en ondertekent hem samen met de app.
 #
 # Vereist macOS + Xcode. XcodeGen wordt via Homebrew geïnstalleerd indien nodig.
-# Env:    OUTPUT_DIR              uitvoermap voor de .appex (default: <repo>/artifacts/ios-controls)
+# Env:    SDK                     iphoneos (default, toestel/release) of iphonesimulator (lokaal testen)
+#         OUTPUT_DIR              uitvoermap voor de .appex (default: <repo>/artifacts/ios-controls)
 #         MARKETING_VERSION       moet gelijk zijn aan de ApplicationDisplayVersion van de app
 #         BUILD_NUMBER            moet gelijk zijn aan de ApplicationVersion van de app
 #         PROVISIONING_PROFILE    pad naar de .mobileprovision voor be.bullit.storeit.controls (optioneel;
@@ -16,6 +17,7 @@ PROJECT_DIR="$ROOT/src/StoreIt.iOS.Controls"
 OUTPUT_DIR="${OUTPUT_DIR:-$ROOT/artifacts/ios-controls}"
 MARKETING_VERSION="${MARKETING_VERSION:-1.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
+SDK="${SDK:-iphoneos}"
 
 if ! command -v xcodegen >/dev/null 2>&1; then
   brew install xcodegen
@@ -31,7 +33,7 @@ xcodebuild \
   -project StoreItControls.xcodeproj \
   -scheme StoreItControls \
   -configuration Release \
-  -sdk iphoneos \
+  -sdk "$SDK" \
   CONFIGURATION_BUILD_DIR="$OUTPUT_DIR" \
   MARKETING_VERSION="$MARKETING_VERSION" \
   CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \

@@ -74,12 +74,15 @@ The release workflow embeds that profile in the `.appex` and derives the entitle
 Requires a Mac and an iOS 18+ device or simulator.
 
 ```bash
-MARKETING_VERSION=1.0 BUILD_NUMBER=1 .github/scripts/build-ios-controls.sh
-dotnet build src/StoreIt.Maui/StoreIt.Maui.csproj -f net11.0-ios27.2 -r ios-arm64 \
-  -p:EnableCodeSigning=false -p:IOSControlsPath="$PWD/artifacts/ios-controls"
+# Simulator (iOS 18+); find the UDID with: xcrun simctl list devices available
+SDK=iphonesimulator .github/scripts/build-ios-controls.sh
+dotnet build src/StoreIt.Maui/StoreIt.Maui.csproj -f net11.0-ios27.2 -r iossimulator-arm64 \
+  -t:Run -p:_DeviceName=:v2:udid=<UDID> -p:IOSControlsPath="$PWD/artifacts/ios-controls"
 ```
 
-Then install the app, long-press the lock screen, tap **Customize**, tap a bottom button, and pick **StoreIt**.
+For a physical device use the default `SDK=iphoneos` and `-r ios-arm64` (with signing).
+
+Then long-press the lock screen, tap **Customize**, tap a bottom button, and pick **StoreIt**.
 
 ## Known limitations
 
