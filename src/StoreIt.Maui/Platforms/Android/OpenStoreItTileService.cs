@@ -20,7 +20,7 @@ public class OpenStoreItTileService : TileService
         if (QsTile is { } tile)
         {
             tile.State = TileState.Inactive;
-            tile.Update();
+            tile.UpdateTile();
         }
     }
 
