@@ -128,7 +128,7 @@ Then long-press the lock screen, tap **Customize**, tap a bottom button, and pic
   changes where Xcode places that metadata, the build script falls back to the one in the extension and fails
   loudly if it finds none.
 - Tapping always asks the user to unlock the device first.
-- Verified on the simulator; the Linux dev container cannot build iOS targets.
+- Verified on the simulator and on a physical device via the release workflow and TestFlight. The Linux dev container cannot build iOS targets.
 
 ## Debugging tips
 
