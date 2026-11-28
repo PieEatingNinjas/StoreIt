@@ -20,9 +20,9 @@ We want the flashlight-style button, so this is a Control.
 ## What happens when the user taps it
 
 1. The user taps the StoreIt button on the lock screen.
-2. iOS runs `OpenStoreItIntent` inside the extension process. The intent does nothing itself.
-3. Because the intent declares `openAppWhenRun = true`, iOS asks the user to unlock the device
-   (Face ID / passcode) and then launches StoreIt in the foreground.
+2. The control runs an `OpenURLIntent` for `storeit://open`.
+3. iOS asks the user to unlock the device (Face ID / passcode) and opens StoreIt, which registers the
+   `storeit` URL scheme in its `Info.plist`.
 
 No data is shared between the app and the extension: no App Group, no database access, no card data on
 the lock screen. This fits the privacy-first approach of StoreIt.
