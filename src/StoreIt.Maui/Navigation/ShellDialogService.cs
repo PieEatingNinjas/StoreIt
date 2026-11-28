@@ -10,6 +10,12 @@ public class ShellDialogService : IDialogService
     public Task<bool> DisplayAlert(string title, string message, string accept, string cancel)
         => Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
 
-    public Task<string?> DisplayActionSheet(string title, string cancel, params string[] buttons)
-        => Shell.Current.DisplayActionSheetAsync(title, cancel, null, buttons);
+    public async Task<T?> DisplayActionSheet<T>(string title, string cancel, IReadOnlyList<ActionSheetOption<T>> options) where T : struct
+    {
+        var labels = options.Select(o => o.Label).ToArray();
+        var selectedLabel = await Shell.Current.DisplayActionSheetAsync(title, cancel, null, labels);
+
+        var index = Array.IndexOf(labels, selectedLabel);
+        return index < 0 ? null : options[index].Value;
+    }
 }

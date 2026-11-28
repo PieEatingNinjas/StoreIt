@@ -132,24 +132,18 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task OpenSortPickerAsync()
     {
-        var selection = await _dialogService.DisplayActionSheet(
+        var selection = await _dialogService.DisplayActionSheet<CardSortMode>(
             "Sorteren op",
             "Annuleren",
-            SortLastAccessedLabel,
-            SortNameAscendingLabel,
-            SortNameDescendingLabel);
+            [
+                new(SortLastAccessedLabel, CardSortMode.LastAccessed),
+                new(SortNameAscendingLabel, CardSortMode.NameAscending),
+                new(SortNameDescendingLabel, CardSortMode.NameDescending),
+            ]);
 
-        switch (selection)
+        if (selection is { } mode)
         {
-            case SortLastAccessedLabel:
-                await SortListAsync(CardSortMode.LastAccessed);
-                break;
-            case SortNameAscendingLabel:
-                await SortListAsync(CardSortMode.NameAscending);
-                break;
-            case SortNameDescendingLabel:
-                await SortListAsync(CardSortMode.NameDescending);
-                break;
+            await SortListAsync(mode);
         }
     }
 }

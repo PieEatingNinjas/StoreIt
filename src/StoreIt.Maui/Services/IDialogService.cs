@@ -6,5 +6,5 @@ public interface IDialogService
 {
     Task DisplayAlert(string title, string message, string cancel);
     Task<bool> DisplayAlert(string title, string message, string accept, string cancel);
-    Task<string?> DisplayActionSheet(string title, string cancel, params string[] buttons);
+    Task<T?> DisplayActionSheet<T>(string title, string cancel, IReadOnlyList<ActionSheetOption<T>> options) where T : struct;
 }
