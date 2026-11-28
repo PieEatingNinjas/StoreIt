@@ -19,7 +19,7 @@
                 <Label.Text>
                     <OnPlatform x:TypeArguments="x:String">
                         <On Platform="iOS" Value="Open het Bedieningspaneel (Control Center) door vanaf de rechterbovenhoek omlaag te vegen. Voeg daar de 'Open StoreIt'-Control toe, of zet die op je toegangsscherm. Zo heb je StoreIt altijd snel bij de hand!" />
-                        <On Platform="Android" Value="Veeg met twee vingers vanaf de bovenkant omlaag om Snelle instellingen (Quick Settings) te openen. Tik op Bewerken (potlood-icoon) en voeg de StoreIt-tegel toe. Zo heb je StoreIt altijd snel bij de hand!" />
+                        <On Platform="Android" Value="Veeg vanaf de bovenkant omlaag om Snelle instellingen (Quick Settings) te openen. Tik op Bewerken (potlood-icoon) en voeg de StoreIt-tegel toe. Zo heb je StoreIt altijd snel bij de hand!" />
                     </OnPlatform>
                 </Label.Text>
             </Label>
