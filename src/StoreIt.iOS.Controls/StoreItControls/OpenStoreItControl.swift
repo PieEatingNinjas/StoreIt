@@ -1,9 +1,10 @@
 import AppIntents
+import StoreItIntents
 import SwiftUI
 import WidgetKit
 
 /// A Control Center / lock screen button (iOS 18+) that opens StoreIt.
-/// Tapping runs `OpenStoreItIntent`, which opens the app through its `storeit://` URL scheme.
+/// Tapping runs `OpenStoreItIntent` (from the StoreItIntents framework) inside the app, which brings it to the foreground.
 struct OpenStoreItControl: ControlWidget {
     static let kind = "be.bullit.storeit.controls.open"
 

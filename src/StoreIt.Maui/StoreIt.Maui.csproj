@@ -69,7 +69,21 @@
 	     Enkel actief als IOSControlsPath (map met StoreItControls.appex) is opgegeven. -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(IOSControlsPath)' != '' and Exists('$(IOSControlsPath)/StoreItControls.appex')">
 		<AdditionalAppExtensions Include="$(IOSControlsPath)" Name="StoreItControls" BuildOutput="." />
+		<!-- Framework met OpenStoreItIntent: moet in de app zelf zitten, anders weigert iOS openAppWhenRun. -->
+		<NativeReference Include="$(IOSControlsPath)/StoreItIntents.framework">
+			<Kind>Framework</Kind>
+			<SmartLink>False</SmartLink>
+		</NativeReference>
 	</ItemGroup>
+
+	<!-- Zet de App Intents-metadata (door het script uit het framework gehaald) in de app-bundel; MSBuild genereert die niet. -->
+	<Target Name="CopyAppIntentsMetadata" AfterTargets="_CopyResourcesToBundle"
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(IOSControlsPath)' != '' and Exists('$(IOSControlsPath)/Metadata.appintents')">
+		<ItemGroup>
+			<_AppIntentsMetadata Include="$(IOSControlsPath)/Metadata.appintents/**/*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(_AppIntentsMetadata)" DestinationFolder="$(AppBundleDir)/Metadata.appintents/%(RecursiveDir)" />
+	</Target>
 
 	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(Configuration)' == 'Release'">
 		<RuntimeIdentifier>ios-arm64</RuntimeIdentifier>

@@ -13,12 +13,35 @@ settings:
     CODE_SIGNING_ALLOWED: "NO"
 
 targets:
+  # Dynamic framework with the intent. It is linked into the MAUI app (NativeReference) and the extension, so the
+  # intent is part of the app's own App Intents metadata; iOS refuses openAppWhenRun for extension-only intents.
+  # Its deployment target matches the app (15.0): AppIntents is weak linked and the types are @available(iOS 18).
+  StoreItIntents:
+    type: framework
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - StoreItIntents
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.bullit.storeit.intents
+        PRODUCT_NAME: StoreItIntents
+        GENERATE_INFOPLIST_FILE: "YES"
+        DEFINES_MODULE: "YES"
+        SKIP_INSTALL: "NO"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_REFLECTION_METADATA_LEVEL: all
+        OTHER_LDFLAGS: "-weak_framework AppIntents"
+
   StoreItControls:
     type: app-extension
     platform: iOS
     deploymentTarget: "18.0"
     sources:
       - StoreItControls
+    dependencies:
+      - target: StoreItIntents
+        embed: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: be.bullit.storeit.controls

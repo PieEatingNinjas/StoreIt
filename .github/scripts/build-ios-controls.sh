@@ -43,6 +43,17 @@ xcodebuild \
 APPEX="$OUTPUT_DIR/StoreItControls.appex"
 test -d "$APPEX" || { echo "::error::$APPEX niet gevonden"; exit 1; }
 
+FRAMEWORK="$OUTPUT_DIR/StoreItIntents.framework"
+test -d "$FRAMEWORK" || { echo "::error::$FRAMEWORK niet gevonden"; exit 1; }
+
+# De MAUI-app moet de App Intents-metadata zelf in de bundel hebben (Xcode doet dat normaal), anders kent iOS de intent
+# niet als onderdeel van de app. We nemen de metadata van het framework over; anders die van de extension.
+METADATA="$(find "$FRAMEWORK" -type d -name Metadata.appintents | head -1)"
+[ -n "$METADATA" ] || METADATA="$(find "$APPEX" -type d -name Metadata.appintents | head -1)"
+test -n "$METADATA" || { echo "::error::Metadata.appintents niet gevonden"; exit 1; }
+cp -R "$METADATA" "$OUTPUT_DIR/Metadata.appintents"
+echo "App Intents-metadata: $METADATA"
+
 if [ -n "${PROVISIONING_PROFILE:-}" ]; then
   # Het profiel moet in de .appex zitten, anders weigert App Store Connect de extension.
   cp "$PROVISIONING_PROFILE" "$APPEX/embedded.mobileprovision"
