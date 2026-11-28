@@ -32,8 +32,7 @@ the lock screen. This fits the privacy-first approach of StoreIt.
 | Path | Purpose |
 |---|---|
 | `src/StoreIt.iOS.Controls/StoreItControls/StoreItControlsBundle.swift` | Entry point (`@main`) of the extension |
-| `src/StoreIt.iOS.Controls/StoreItControls/OpenStoreItControl.swift` | The `ControlWidget`: a `ControlWidgetButton` with name and icon |
-| `src/StoreIt.iOS.Controls/StoreItControls/OpenStoreItIntent.swift` | The `AppIntent` that opens the app |
+| `src/StoreIt.iOS.Controls/StoreItControls/OpenStoreItControl.swift` | The `ControlWidget`: a `ControlWidgetButton` with name, icon and `OpenURLIntent` |
 | `src/StoreIt.iOS.Controls/StoreItControls/Assets.xcassets/StoreItGlyph.imageset` | Monochrome icon (SVG, template rendering) |
 | `src/StoreIt.iOS.Controls/project.yml` | [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec; the `.xcodeproj` is generated, not committed |
 | `.github/scripts/build-ios-controls.sh` | Builds the unsigned `.appex` with `xcodebuild` |
@@ -87,6 +86,6 @@ Then long-press the lock screen, tap **Customize**, tap a bottom button, and pic
 ## Known limitations
 
 - iOS 18+ only.
-- `openAppWhenRun` is deprecated in the iOS 26 SDK in favour of `supportedModes`; it still works and keeps
-  the deployment target at 18.0. Revisit when the minimum is raised.
+- A custom `AppIntent` with `openAppWhenRun` did nothing when tapped: such an intent must also be compiled into
+  the app target, which a MAUI app cannot do. `OpenURLIntent` plus a URL scheme avoids that.
 - Not yet verified on a device; the Linux dev container cannot build iOS targets.
