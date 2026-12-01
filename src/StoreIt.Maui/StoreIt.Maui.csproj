@@ -2,6 +2,7 @@
 
 	<PropertyGroup>
 		<TargetFrameworks>net11.0-android;net11.0-ios27.2;net11.0</TargetFrameworks>
+		<TargetFrameworks Condition="'$(StoreItTargetFramework)' != ''">$(StoreItTargetFramework)</TargetFrameworks>
 		<OutputType Condition="'$(TargetFramework)' != 'net11.0'">Exe</OutputType>
 		<RootNamespace>StoreIt</RootNamespace>
 		<UseMaui>true</UseMaui>

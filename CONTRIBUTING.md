@@ -72,7 +72,7 @@ source files are linked into the database tests.
 
 ```bash
 dotnet test tests/StoreIt.Persistence.Tests/StoreIt.Persistence.Tests.csproj
-dotnet test tests/StoreIt.Tests.slnx --framework net11.0
+dotnet test tests/StoreIt.Tests.slnx --framework net11.0 -p:StoreItTargetFramework=net11.0
 ```
 
 The second command runs all host-side tests without an emulator. It also builds
@@ -96,14 +96,20 @@ executable targets.
 
 ```bash
 dotnet workload install maui-android
-dotnet test tests/StoreIt.Maui.Tests/StoreIt.Maui.Tests.csproj --framework net11.0
+dotnet test tests/StoreIt.Maui.Tests/StoreIt.Maui.Tests.csproj --framework net11.0 -p:StoreItTargetFramework=net11.0
 ```
 
 The workload command is a one-time prerequisite on machines without a MAUI SDK.
 The host tests do not launch Android or require an emulator. Always specify
-`--framework net11.0` for these tests so restore does not evaluate the app's
-Android/iOS targets. Core and persistence tests can still run individually with
-only the .NET SDK.
+`--framework net11.0 -p:StoreItTargetFramework=net11.0` for these tests.
+`--framework` selects the test build target; `StoreItTargetFramework` also limits
+the MAUI project's restore targets, so Linux does not evaluate iOS workloads.
+Core and persistence tests can still run individually with only the .NET SDK.
+
+CI device restores use the same app-specific property with `net11.0-android` or
+`net11.0-ios27.2`. Do not pass a global `TargetFramework` or `TargetFrameworks`
+override to restore: it also changes the restore frameworks of the referenced
+Core and Persistence projects, which must remain `net11.0`.
 
 Converter tests use the real MAUI types and production converter implementations.
 Resource-dependent tests create a minimal `Application`, populate its
@@ -117,6 +123,12 @@ after each test. Keep future app-global tests in the same collection.
 The CI workflow runs on every branch push and every pull request, without branch
 or path filters that could skip the tests. The `Unit and Integration Tests` job
 runs the complete host-side test solution (Core, SQLite persistence, and MAUI).
+
+Open a workflow run under **Actions** and select **Summary** to see test counts,
+durations, and details of failed tests. The report is published even when tests
+fail. It uses the Actions job summary without creating a separate check or
+requiring write permissions, so it also works for pull requests from forks.
+The downloadable `test-results` artifact retains the original TRX files.
 
 The active `required-tests` GitHub ruleset requires the
 `🧪 Unit and Integration Tests` check from GitHub Actions before merging into

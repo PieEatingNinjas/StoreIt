@@ -48,7 +48,9 @@ versions; add future migrations in order in [DatabaseMigrator.cs](src/StoreIt.Pe
 and update the version only in the same transaction as the migration. Version 1 upgrades existing
 card tables and converts legacy MAUI barcode format names to ZXing names.
 
-Package versions and target frameworks are defined in [StoreIt.Maui.csproj](src/StoreIt.Maui/StoreIt.Maui.csproj).
+All .NET projects use **.NET 11**. Core, persistence, and tests target `net11.0`;
+the MAUI app additionally targets `net11.0-android` and `net11.0-ios27.2`.
+Package versions and target frameworks are defined in each project's `.csproj`.
 
 ## Getting Started
 
@@ -67,10 +69,16 @@ Package versions and target frameworks are defined in [StoreIt.Maui.csproj](src/
 Run from the repository root:
 
 ```bash
-dotnet restore src/StoreIt.Maui/StoreIt.Maui.csproj
-dotnet build src/StoreIt.Maui/StoreIt.Maui.csproj -f net11.0-android -warnaserror
-dotnet build src/StoreIt.Maui/StoreIt.Maui.csproj -f net11.0-ios27.2 -p:RuntimeIdentifier=iossimulator-arm64 -warnaserror
-dotnet test tests/StoreIt.Tests.slnx --framework net11.0
+# Android
+dotnet restore src/StoreIt.Maui/StoreIt.Maui.csproj -p:StoreItTargetFramework=net11.0-android
+dotnet build src/StoreIt.Maui/StoreIt.Maui.csproj -f net11.0-android --no-restore -warnaserror
+
+# iOS simulator (macOS)
+dotnet restore src/StoreIt.Maui/StoreIt.Maui.csproj -p:StoreItTargetFramework=net11.0-ios27.2 -p:RuntimeIdentifier=iossimulator-arm64
+dotnet build src/StoreIt.Maui/StoreIt.Maui.csproj -f net11.0-ios27.2 -p:RuntimeIdentifier=iossimulator-arm64 --no-restore -warnaserror
+
+# All host-side tests
+dotnet test tests/StoreIt.Tests.slnx --framework net11.0 -p:StoreItTargetFramework=net11.0
 ```
 
 The iOS simulator command targets Apple Silicon; use `iossimulator-x64` on Intel Macs.
@@ -81,17 +89,44 @@ The test solution runs xUnit ViewModel tests, real SQLite integration tests,
 and headless MAUI converter/adapter tests without an emulator. All tests use
 project references rather than linked production files. The MAUI tests build the
 app's additional `net11.0` library target and require the MAUI SDK workload
-(`maui-android` is sufficient in CI). Specify `--framework net11.0` to keep restore
-and compilation scoped to the host target. Core and persistence tests can also
+(`maui-android` is sufficient in CI). Specify
+`--framework net11.0 -p:StoreItTargetFramework=net11.0` to keep restore and
+compilation scoped to the host target. Core and persistence tests can also
 run individually with only the .NET SDK. Device/simulator smoke testing is still
 required for platform integration. [GitHub Actions](.github/workflows/ci.yml)
 builds both platforms and runs the test solution.
 
-## Project Structure
+## Solution Structure
+
+- [StoreIt App.slnx](src/StoreIt%20App.slnx) is the full development solution,
+  containing all three production projects and all three test projects.
+- [StoreIt.Tests.slnx](tests/StoreIt.Tests.slnx) is the entry point for host-side
+  testing in CI and locally. It includes the test projects and their production
+  dependencies; use the host-only test command above to avoid restoring device targets.
+
+| Project | Responsibility |
+|---|---|
+| [StoreIt.Core](src/StoreIt.Core/) | MAUI-independent models, ViewModels, barcode helpers, and service contracts. Defines abstractions for storage, navigation, dialogs, biometrics, brightness, themes, and preferences. |
+| [StoreIt.Persistence](src/StoreIt.Persistence/) | Real SQLite storage, row mapping, initialization, and schema migrations. References Core, with no MAUI dependency. |
+| [StoreIt.Maui](src/StoreIt.Maui/) | Android/iOS application: XAML views, controls, converters, platform services, navigation, resources, and DI composition in `MauiProgram.cs`. References Core and Persistence. |
+| [StoreIt.Core.Tests](tests/StoreIt.Core.Tests/) | ViewModel behavior and edge cases, using xUnit assertions, Bogus test data, and Moq service dependencies. |
+| [StoreIt.Persistence.Tests](tests/StoreIt.Persistence.Tests/) | Integration tests against real temporary SQLite databases, including CRUD and migrations. |
+| [StoreIt.Maui.Tests](tests/StoreIt.Maui.Tests/) | Headless tests of production converters and barcode mapping through the MAUI app's `net11.0` library target. |
+
+Dependencies point inward: the MAUI app supplies platform implementations of
+Core's contracts, while Core knows nothing about MAUI or the SQLite implementation.
+Every test project references its corresponding production project directly;
+there are no linked production source files.
+
+The native [StoreIt.iOS.Controls](src/StoreIt.iOS.Controls/) companion contains the
+Swift Control Center extension and App Intents framework. It is built separately
+with Xcode, not as a .NET project in the solution.
 
 ```
+src/StoreIt App.slnx     # Full development solution
 src/StoreIt.Core/         # MAUI-independent models, ViewModels, and contracts
 src/StoreIt.Persistence/  # SQLite storage, mapping, and migrations
+src/StoreIt.iOS.Controls/ # Native Swift extension and App Intents framework
 src/StoreIt.Maui/
 ├── Controls/         # Reusable UI controls
 ├── Converters/       # Binding converters
@@ -106,6 +141,7 @@ tests/StoreIt.Core.Tests/         # ViewModel unit tests
 tests/StoreIt.Persistence.Tests/  # SQLite integration tests
 tests/StoreIt.Maui.Tests/         # Headless converter and barcode adapter tests
 tests/StoreIt.Tests.slnx          # All host-side tests
+.github/workflows/       # CI builds, test reporting, and releases
 docs/                    # GitHub Pages website
 └── assets/              # Shared website and README logo
 ```
