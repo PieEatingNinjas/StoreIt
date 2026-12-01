@@ -1,4 +1,6 @@
 using CommunityToolkit.Mvvm.Messaging;
+using StoreIt.Core.Preferences;
+using StoreIt.Core.Theming;
 
 namespace StoreIt.Maui.Services;
 
@@ -26,7 +28,7 @@ public class ThemeService : IThemeService
         WeakReferenceMessenger.Default.Send(new ThemeChangedMessage(theme));
     }
 
-    public AppTheme GetAppTheme()
+    private AppTheme GetAppTheme()
     {
         var currentTheme = GetCurrentTheme();
 
@@ -51,15 +53,5 @@ public class ThemeService : IThemeService
         {
             Application.Current.UserAppTheme = GetAppTheme();
         }
-    }
-}
-
-internal class ThemeChangedMessage
-{
-    public ThemeOption Theme { get; }
-
-    public ThemeChangedMessage(ThemeOption theme)
-    {
-        Theme = theme;
     }
 }

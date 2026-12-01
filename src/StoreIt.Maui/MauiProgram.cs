@@ -3,9 +3,20 @@ using DuoExtensions.Maui;
 using Microsoft.Extensions.Logging;
 using Plugin.Maui.Biometric;
 using Plugin.Maui.BottomSheet.Hosting;
+using StoreIt.Core.BiometricSecurity;
+using StoreIt.Core.Brightness;
+using StoreIt.Core.Dialogs;
+using StoreIt.Core.Misc;
+using StoreIt.Core.Navigation;
+using StoreIt.Core.Persistence;
+using StoreIt.Core.Preferences;
+using StoreIt.Core.Theming;
+using StoreIt.Core.WhatsNew;
+using StoreIt.Persistence;
 using StoreIt.Maui.Services;
 using StoreIt.Maui.ViewModels;
 using StoreIt.Maui.Views;
+using StoreIt.Maui.WhatsNew;
 using StoreIt.Navigation;
 using StoreIt.Services;
 using StoreIt.WhatsNew;
@@ -39,7 +50,8 @@ public static class MauiProgram
 #endif
 
                 // Services
-                builder.Services.AddSingleton<DatabaseService>();
+                builder.Services.AddSingleton<IDatabaseService>(_ =>
+                    new DatabaseService(Path.Combine(FileSystem.AppDataDirectory, "CustomerCards.db3")));
                 builder.Services.AddSingleton<IUserPreferencesService, UserPreferencesService>();
                 builder.Services.AddSingleton<IThemeService, ThemeService>();
                 builder.Services.AddSingleton<IPreferences>(Preferences.Default);
@@ -48,6 +60,8 @@ public static class MauiProgram
                 builder.Services.AddSingleton<IBiometric>(BiometricAuthenticationService.Default);
                 builder.Services.AddSingleton<IBiometricService, BiometricService>();
                 builder.Services.AddSingleton<IWhatsNewService, WhatsNewService>();
+                builder.Services.AddSingleton<IUriOpener, UriOpener>();
+                builder.Services.AddSingleton<IUIThreadDispatcher, UIThreadDispatcher>();
 
                 // Platform-specific services
 #if ANDROID

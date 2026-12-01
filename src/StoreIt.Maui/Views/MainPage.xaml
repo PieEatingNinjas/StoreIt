@@ -2,7 +2,7 @@
 <ContentPage
     x:Class="StoreIt.Maui.Views.MainPage"
     xmlns:local="clr-namespace:StoreIt.Maui.Views"
-    xmlns:models="clr-namespace:StoreIt.Maui.Models"
+    xmlns:models="clr-namespace:StoreIt.Core.Models;assembly=StoreIt.Core"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
     x:Name="mainPage"

@@ -1,4 +1,4 @@
-using StoreIt.Maui.Services;
+using StoreIt.Core.Brightness;
 
 namespace StoreIt.Maui.Platforms.Android;
 

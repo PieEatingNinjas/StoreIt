@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="StoreIt.WhatsNew.Pages.WhatsNew210Page"
-    xmlns:vm="clr-namespace:StoreIt.WhatsNew"
+    xmlns:vm="clr-namespace:StoreIt.Maui.WhatsNew"
     x:DataType="vm:WhatsNewViewModel"
     Shell.PresentationMode="ModalAnimated"
     SafeAreaEdges="None">

@@ -42,6 +42,88 @@ Open an [issue](../../issues/new) with the label `enhancement` and describe:
    - Screenshots or recordings for UI changes
    - A reference to a related issue if applicable
 
+## Core ViewModel tests
+
+The MAUI-independent ViewModels are covered by `tests/StoreIt.Core.Tests`.
+Run them without an emulator or MAUI workload:
+
+```bash
+dotnet test tests/StoreIt.Core.Tests/StoreIt.Core.Tests.csproj
+```
+
+Tests use xUnit assertions, locally seeded Bogus data, and Moq for service
+dependencies. Keep new tests straightforward; do not add FluentAssertions, AutoFixture,
+or generic test infrastructure. Each test gets fresh dependencies. Tests that
+exchange barcode messages share a collection and unregister their own recipients
+afterward so they do not affect one another.
+
+Mocks normally return completed tasks, including for the add/edit ViewModel's
+fire-and-forget initialization. Use `TaskCompletionSource` to control genuinely
+pending operations, such as authentication or dismissal, without sleeps. The small
+UI dispatcher fake executes callbacks and exposes their tasks so scan tests can
+await them.
+
+## SQLite integration tests
+
+`StoreIt.Persistence` contains the SQLite implementation and references Core, not
+MAUI. The app supplies its database path through DI. The tests in
+`tests/StoreIt.Persistence.Tests` reference that same assembly; no production
+source files are linked into the database tests.
+
+```bash
+dotnet test tests/StoreIt.Persistence.Tests/StoreIt.Persistence.Tests.csproj
+dotnet test tests/StoreIt.Tests.slnx --framework net11.0
+```
+
+The second command runs all host-side tests without an emulator. It also builds
+the MAUI test target and therefore requires the MAUI SDK workload described below.
+CI uses this test solution too. Persistence tests use real SQLite files with unique
+temporary paths and close their connections before deleting them. They cover
+migrations, CRUD and field mapping, generated IDs, sorting, last-used timestamps,
+reopening storage, and concurrent/retried initialization. They have the
+`Category=Integration` trait.
+
+Actual app sandbox paths and platform behavior still need device/simulator
+validation.
+
+## Headless MAUI tests
+
+`StoreIt.Maui.Tests` references the MAUI app project directly; no production files
+are linked into any test project. The app has an additional `net11.0` library
+target. Only `MauiProgram.cs` is excluded from that target because it configures
+platform-specific startup extensions. Android and iOS still compile their normal
+executable targets.
+
+```bash
+dotnet workload install maui-android
+dotnet test tests/StoreIt.Maui.Tests/StoreIt.Maui.Tests.csproj --framework net11.0
+```
+
+The workload command is a one-time prerequisite on machines without a MAUI SDK.
+The host tests do not launch Android or require an emulator. Always specify
+`--framework net11.0` for these tests so restore does not evaluate the app's
+Android/iOS targets. Core and persistence tests can still run individually with
+only the .NET SDK.
+
+Converter tests use the real MAUI types and production converter implementations.
+Resource-dependent tests create a minimal `Application`, populate its
+`ResourceDictionary`, and select a light/dark `UserAppTheme`. They do not start
+StoreIt or create native controls. Tests that modify `Application.Current` belong
+to the non-parallel `MAUI application` collection and restore its previous value
+after each test. Keep future app-global tests in the same collection.
+
+## Required CI checks
+
+The CI workflow runs on every branch push and every pull request, without branch
+or path filters that could skip the tests. The `Unit and Integration Tests` job
+runs the complete host-side test solution (Core, SQLite persistence, and MAUI).
+
+The active `required-tests` GitHub ruleset requires the
+`🧪 Unit and Integration Tests` check from GitHub Actions before merging into
+`main`. This ruleset has no bypass actors, including administrators. Its check
+name must stay in sync with the workflow job name. These repository settings are
+managed on GitHub, not by the workflow YAML itself.
+
 ## Code Style
 
 - Follow the existing code patterns and naming conventions in the project.

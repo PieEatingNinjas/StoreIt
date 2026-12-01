@@ -1,3 +1,6 @@
+using StoreIt.Core.Preferences;
+using StoreIt.Core.Theming;
+
 namespace StoreIt.Maui.Services;
 
 public class UserPreferencesService : IUserPreferencesService

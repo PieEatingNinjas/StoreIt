@@ -20,6 +20,7 @@
             <local:BoolToThemeBorderConverter x:Key="BoolToThemeBorderConverter" />
             <local:BoolToThemeTextColorConverter x:Key="BoolToThemeTextColorConverter" />
             <local:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <local:CardColorValueToBrushConverter x:Key="CardColorValueToBrushConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

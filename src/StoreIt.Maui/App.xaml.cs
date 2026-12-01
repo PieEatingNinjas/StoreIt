@@ -1,4 +1,5 @@
-﻿using StoreIt.Maui.Services;
+﻿using StoreIt.Core.Theming;
+using StoreIt.Core.WhatsNew;
 
 namespace StoreIt.Maui;
 

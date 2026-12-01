@@ -211,7 +211,7 @@
                     FontSize="18"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                    IsVisible="{Binding IsAuthenticating}"
+                    IsVisible="{Binding IsAuthenticating, TargetNullValue=False, FallbackValue=False}"
                     Text="Authenticatie vereist"
                     TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
             </Grid>

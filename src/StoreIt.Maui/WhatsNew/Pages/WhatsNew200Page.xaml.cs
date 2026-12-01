@@ -1,3 +1,5 @@
+using StoreIt.Maui.WhatsNew;
+
 namespace StoreIt.WhatsNew.Pages;
 
 public partial class WhatsNew200Page

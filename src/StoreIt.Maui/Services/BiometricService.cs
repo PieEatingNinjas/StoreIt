@@ -1,4 +1,5 @@
 using Plugin.Maui.Biometric;
+using StoreIt.Core.BiometricSecurity;
 
 namespace StoreIt.Maui.Services;
 

@@ -1,3 +1,4 @@
+using StoreIt.Core.Dialogs;
 using StoreIt.Services;
 
 namespace StoreIt.Navigation;
@@ -10,7 +11,7 @@ public class ShellDialogService : IDialogService
     public Task<bool> DisplayAlert(string title, string message, string accept, string cancel)
         => Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
 
-    public async Task<T?> DisplayActionSheet<T>(string title, string cancel, IReadOnlyList<ActionSheetOption<T>> options) where T : struct
+    public async Task<T?> DisplaySelectionMenu<T>(string title, string cancel, IReadOnlyList<SelectionOption<T>> options) where T : struct
     {
         var labels = options.Select(o => o.Label).ToArray();
         var selectedLabel = await Shell.Current.DisplayActionSheetAsync(title, cancel, null, labels);
