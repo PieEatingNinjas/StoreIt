@@ -1,4 +1,4 @@
-using StoreIt.Maui.Services;
+using StoreIt.Core.Brightness;
 using UIKit;
 
 namespace StoreIt.Maui.Platforms.iOS;

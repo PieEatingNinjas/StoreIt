@@ -1,5 +1,5 @@
 using System.Globalization;
-using ZXing.Net.Maui;
+using StoreIt.Core.Helpers;
 
 namespace StoreIt.Maui.Converters;
 
@@ -83,18 +83,14 @@ public class StringToBarcodeFormatConverter : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (Enum.TryParse<BarcodeFormat>(value?.ToString(), out var format))
-        {
-            return format;
-        }
-
-        return BarcodeFormat.QrCode; // Default fallback
+        return BarCodeHelper.ParseStoredFormat(value?.ToString());
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         return value?.ToString();
     }
+
 }
 
 public class BoolToCardTypeBackgroundConverter : IValueConverter
@@ -263,6 +259,24 @@ public class BoolToThemeTextColorConverter : IValueConverter
 
         // Fallback
         return Colors.Gray;
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+public class CardColorValueToBrushConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is string colorValue)
+        {
+            return new SolidColorBrush(Color.FromArgb(colorValue));
+        }
+
+        return new SolidColorBrush(Colors.Transparent);
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../src/StoreIt.Core/StoreIt.Core.csproj" />
+  <Project Path="../src/StoreIt.Maui/StoreIt.Maui.csproj" />
+  <Project Path="../src/StoreIt.Persistence/StoreIt.Persistence.csproj" />
+  <Project Path="StoreIt.Core.Tests/StoreIt.Core.Tests.csproj" />
+  <Project Path="StoreIt.Maui.Tests/StoreIt.Maui.Tests.csproj" />
+  <Project Path="StoreIt.Persistence.Tests/StoreIt.Persistence.Tests.csproj" />
+</Solution>

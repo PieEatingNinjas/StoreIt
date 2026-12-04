@@ -1,3 +1,4 @@
+using StoreIt.Maui.Misc;
 using StoreIt.Maui.ViewModels;
 using ZXing.Net.Maui;
 
@@ -21,11 +22,11 @@ public partial class ScanBarcodePage : ContentPage
         };
     }
 
-    private void OnBarcodesDetected(object sender, BarcodeDetectionEventArgs e)
+    private void OnBarcodesDetected(object? sender, BarcodeDetectionEventArgs e)
     {
-        if (BindingContext is ScanBarcodeViewModel vm)
+        if (BindingContext is ScanBarcodeViewModel vm && e.Results?.FirstOrDefault() is { } barcode)
         {
-            vm.OnBarcodeDetected(e);
+            vm.OnBarcodeDetected(barcode.Value, BarcodeFormatMapper.ToZXing(barcode.Format));
         }
     }
 

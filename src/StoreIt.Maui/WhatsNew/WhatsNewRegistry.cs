@@ -1,6 +1,6 @@
 using StoreIt.WhatsNew.Pages;
 
-namespace StoreIt.WhatsNew;
+namespace StoreIt.Maui.WhatsNew;
 
 public static class WhatsNewRegistry
 {

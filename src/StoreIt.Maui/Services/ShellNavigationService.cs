@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Plugin.Maui.BottomSheet.Navigation;
+using StoreIt.Core.Navigation;
 using StoreIt.Maui.Views;
 using StoreIt.Navigation;
 

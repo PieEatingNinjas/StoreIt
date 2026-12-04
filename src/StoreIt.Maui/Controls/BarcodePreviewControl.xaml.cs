@@ -1,5 +1,5 @@
-using StoreIt.Maui.Helpers;
-using ZXing.Net.Maui;
+using StoreIt.Core.Helpers;
+using ZXing;
 
 namespace StoreIt.Maui.Controls;
 
@@ -46,23 +46,11 @@ public partial class BarcodePreviewControl : ContentView
         }
     }
 
-    private BarcodeFormat GetBarcodeFormat(string format)
-    {
-        if (Enum.TryParse<BarcodeFormat>(format, out var barcodeFormat))
-        {
-            return barcodeFormat;
-        }
-        else
-        {
-            return ZXing.Net.Maui.BarcodeFormat.QrCode;
-        }
-    }
-    
     private void SetBarCode(string data, string format, bool showValidation)
     {
-        var barcodeFormat = GetBarcodeFormat(format);
+        var barcodeFormat = BarCodeHelper.ParseStoredFormat(format);
 
-        if (BarCodeHelper.IsValidBarcodeFormat(data, format))
+        if (BarCodeHelper.IsValidBarcodeFormat(data, barcodeFormat))
         {
             previewBarcodeGenerator.Format = barcodeFormat;
             previewBarcodeGenerator.Value = data;
@@ -83,4 +71,5 @@ public partial class BarcodePreviewControl : ContentView
             }
         }
     }
+
 }

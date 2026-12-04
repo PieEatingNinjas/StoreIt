@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using StoreIt.Maui.Services;
-using StoreIt.Services;
+using StoreIt.Core.Navigation;
+using StoreIt.Core.Preferences;
 
-namespace StoreIt.WhatsNew;
+namespace StoreIt.Maui.WhatsNew;
 
 public partial class WhatsNewViewModel : ObservableObject
 {

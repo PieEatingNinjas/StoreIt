@@ -3,7 +3,7 @@
     x:Class="StoreIt.Maui.Views.AddCardPage"
     xmlns:controls="clr-namespace:StoreIt.Maui.Controls"
     xmlns:local="clr-namespace:StoreIt.Maui.Views"
-    xmlns:models="clr-namespace:StoreIt.Maui.Models"
+    xmlns:models="clr-namespace:StoreIt.Core.Models;assembly=StoreIt.Core"
     xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
     xmlns:duo="clr-namespace:DuoExtensions.Maui;assembly=DuoExtensions.Maui"
     x:Name="ThisPage"
@@ -205,12 +205,13 @@
                             <Grid
                                 HeightRequest="48"
                                 SemanticProperties.Description="{Binding Name}">
+                                <!-- ToDo: Converter for brush -> To Validate -->
                                 <Border
                                     BackgroundColor="Transparent"
                                     HeightRequest="40"
                                     HorizontalOptions="Center"
                                     IsVisible="{Binding IsSelected}"
-                                    Stroke="{Binding Brush}"
+                                    Stroke="{Binding Value, Converter={StaticResource CardColorValueToBrushConverter}}"
                                     StrokeThickness="2"
                                     VerticalOptions="Center"
                                     WidthRequest="40">

@@ -2,10 +2,8 @@ name: 🚀 CI/CD Pipeline
 
 on:
   push:
-    branches: 
-      - main
+    branches: ['**']
   pull_request:
-    branches: [ 'main' ]
 
 env:
   DOTNET_VERSION: '11.0.x'
@@ -41,7 +39,7 @@ jobs:
         run: dotnet workload install maui-android
   
       - name: 🔍 Restore Dependencies
-        run: dotnet restore ${{ env.PROJECT_PATH }} -p:TargetFramework=net11.0-android -p:Configuration=${{ env.BUILD_CONFIGURATION }}
+        run: dotnet restore ${{ env.PROJECT_PATH }} -p:StoreItTargetFramework=net11.0-android -p:Configuration=${{ env.BUILD_CONFIGURATION }}
   
       - name: 🔨 Build Android APK
         run: dotnet build ${{ env.PROJECT_PATH }} -f net11.0-android -c ${{ env.BUILD_CONFIGURATION }} --no-restore -p:AndroidLinkMode=None
@@ -68,7 +66,7 @@ jobs:
         run: dotnet workload install maui-ios
   
       - name: 🔍 Restore Dependencies
-        run: dotnet restore ${{ env.PROJECT_PATH }} -p:TargetFramework=net11.0-ios27.2 -p:Configuration=${{ env.BUILD_CONFIGURATION }} -p:RuntimeIdentifier=ios-arm64
+        run: dotnet restore ${{ env.PROJECT_PATH }} -p:StoreItTargetFramework=net11.0-ios27.2 -p:Configuration=${{ env.BUILD_CONFIGURATION }} -p:RuntimeIdentifier=ios-arm64
   
       - name: 🎛️ Build iOS Control (compileercheck)
         run: .github/scripts/build-ios-controls.sh
@@ -76,10 +74,12 @@ jobs:
       - name: 🔨 Build iOS
         run: dotnet build ${{ env.PROJECT_PATH }} -f net11.0-ios27.2 -c ${{ env.BUILD_CONFIGURATION }} -r ios-arm64 --no-restore -p:EnableCodeSigning=false -p:MtouchLink=None -p:EnableAssemblyILStripping=false -p:ArchiveOnBuild=false
 
-  # 🧪 Unit Tests Job
+  # 🧪 Platform-independent Tests Job
   unit-tests:
-    name: 🧪 Unit Tests
+    name: 🧪 Unit and Integration Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
 
@@ -91,8 +91,21 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
   
-      - name: 🧪 Run Unit Tests
-        run: dotnet test tests/StoreIt.Maui.Tests/StoreIt.Maui.Tests.csproj -c ${{ env.BUILD_CONFIGURATION }} --logger "trx;LogFileName=test-results.trx"
+      - name: 📦 Install MAUI SDK for host-side tests
+        run: dotnet workload install maui-android
+
+      - name: 🧪 Run Unit and Integration Tests
+        run: dotnet test tests/StoreIt.Tests.slnx --framework net11.0 -p:StoreItTargetFramework=net11.0 -c ${{ env.BUILD_CONFIGURATION }} --logger "trx;LogFileName=test-results.trx"
+
+      - name: 📊 Publish Test Summary
+        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3
+        if: ${{ !cancelled() }}
+        with:
+          name: Unit and Integration Tests
+          path: 'tests/**/TestResults/test-results.trx'
+          reporter: dotnet-trx
+          use-actions-summary: 'true'
+          list-tests: failed
   
       - name: 📤 Upload Test Results
         uses: actions/upload-artifact@v7

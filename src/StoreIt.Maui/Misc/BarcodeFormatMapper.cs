@@ -1,0 +1,24 @@
+using ZXing;
+using MauiBarcodeFormat = ZXing.Net.Maui.BarcodeFormat;
+
+namespace StoreIt.Maui.Misc;
+
+internal static class BarcodeFormatMapper
+{
+    public static BarcodeFormat ToZXing(MauiBarcodeFormat format) => format switch
+    {
+        MauiBarcodeFormat.QrCode => BarcodeFormat.QR_CODE,
+        MauiBarcodeFormat.DataMatrix => BarcodeFormat.DATA_MATRIX,
+        MauiBarcodeFormat.Pdf417 => BarcodeFormat.PDF_417,
+        MauiBarcodeFormat.Code128 => BarcodeFormat.CODE_128,
+        MauiBarcodeFormat.Code39 => BarcodeFormat.CODE_39,
+        MauiBarcodeFormat.Code93 => BarcodeFormat.CODE_93,
+        MauiBarcodeFormat.Ean13 => BarcodeFormat.EAN_13,
+        MauiBarcodeFormat.Ean8 => BarcodeFormat.EAN_8,
+        MauiBarcodeFormat.UpcA => BarcodeFormat.UPC_A,
+        MauiBarcodeFormat.UpcE => BarcodeFormat.UPC_E,
+        MauiBarcodeFormat.Codabar => BarcodeFormat.CODABAR,
+        MauiBarcodeFormat.Itf => BarcodeFormat.ITF,
+        _ => throw new ArgumentOutOfRangeException(nameof(format), format, "Unsupported scanned barcode format.")
+    };
+}

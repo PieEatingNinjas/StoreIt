@@ -3,7 +3,7 @@
     x:Class="StoreIt.Maui.Views.SettingsPage"
     xmlns:appmodel="clr-namespace:Microsoft.Maui.ApplicationModel;assembly=Microsoft.Maui.Essentials"
     xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
-    xmlns:services="clr-namespace:StoreIt.Maui.Services"
+    xmlns:theming="clr-namespace:StoreIt.Core.Theming;assembly=StoreIt.Core"
     xmlns:local="clr-namespace:StoreIt.Maui.Views"
     Title="Instellingen"
     x:Name="root"
@@ -79,7 +79,7 @@
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
                                     Command="{Binding ThemeSelectedCommand}"
-                                    CommandParameter="{x:Static services:ThemeOption.System}" />
+                                    CommandParameter="{x:Static theming:ThemeOption.System}" />
                             </Border.GestureRecognizers>
                         </Border>
                         <!--  Light Theme  -->
@@ -102,7 +102,7 @@
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
                                     Command="{Binding ThemeSelectedCommand}"
-                                    CommandParameter="{x:Static services:ThemeOption.Light}" />
+                                    CommandParameter="{x:Static theming:ThemeOption.Light}" />
                             </Border.GestureRecognizers>
                         </Border>
                         <!--  Dark Theme  -->
@@ -125,7 +125,7 @@
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
                                     Command="{Binding ThemeSelectedCommand}"
-                                    CommandParameter="{x:Static services:ThemeOption.Dark}" />
+                                    CommandParameter="{x:Static theming:ThemeOption.Dark}" />
                             </Border.GestureRecognizers>
                         </Border>
                     </VerticalStackLayout>

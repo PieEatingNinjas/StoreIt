@@ -1,7 +1,10 @@
 using Microsoft.Maui.Layouts;
 using StoreIt.Maui.ViewModels;
+using StoreIt.Navigation;
 
 namespace StoreIt.Maui.Views;
+
+[QueryProperty(nameof(CardId), NavigationParams.CardId)]
 
 public partial class AddCardPage : ContentPage
 {
@@ -9,6 +12,7 @@ public partial class AddCardPage : ContentPage
     private const double MinimumSwatchCellWidth = 44;
 
     private int _swatchColumns;
+    public int CardId { set => ViewModel.Init(value); }
 
     public AddCardViewModel ViewModel { get; }
 
@@ -18,7 +22,7 @@ public partial class AddCardPage : ContentPage
         BindingContext = ViewModel = viewModel;
     }
 
-    private async void Switch_Toggled(object sender, ToggledEventArgs e)
+    private async void Switch_Toggled(object? sender, ToggledEventArgs e)
     {
         try
         {

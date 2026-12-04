@@ -1,7 +1,6 @@
-using StoreIt.Maui.Helpers;
+using StoreIt.Core.Helpers;
 using ZXing;
 using ZXing.Common;
-using MauiBarcodeFormat = ZXing.Net.Maui.BarcodeFormat;
 
 namespace StoreIt.Maui.Controls;
 
@@ -10,8 +9,8 @@ namespace StoreIt.Maui.Controls;
 public class SafeBarcodeView : ContentView
 {
     public static readonly BindableProperty FormatProperty =
-        BindableProperty.Create(nameof(Format), typeof(MauiBarcodeFormat), typeof(SafeBarcodeView),
-            MauiBarcodeFormat.QrCode, propertyChanged: OnChanged);
+        BindableProperty.Create(nameof(Format), typeof(BarcodeFormat), typeof(SafeBarcodeView),
+            BarcodeFormat.QR_CODE, propertyChanged: OnChanged);
 
     public static readonly BindableProperty ValueProperty =
         BindableProperty.Create(nameof(Value), typeof(string), typeof(SafeBarcodeView),
@@ -26,9 +25,9 @@ public class SafeBarcodeView : ContentView
         Content = _graphicsView;
     }
 
-    public MauiBarcodeFormat Format
+    public BarcodeFormat Format
     {
-        get => (MauiBarcodeFormat)GetValue(FormatProperty);
+        get => (BarcodeFormat)GetValue(FormatProperty);
         set => SetValue(FormatProperty, value);
     }
 
@@ -47,10 +46,9 @@ public class SafeBarcodeView : ContentView
         _graphicsView.Invalidate();
     }
 
-    private static BitMatrix? Encode(string value, MauiBarcodeFormat format)
+    private static BitMatrix? Encode(string value, BarcodeFormat format)
     {
-        var zxingFormat = ToZXingFormat(format);
-        if (zxingFormat is null || !BarCodeHelper.IsValidBarcodeFormat(value, format.ToString()))
+        if (!BarCodeHelper.IsValidBarcodeFormat(value, format))
         {
             return null;
         }
@@ -58,7 +56,7 @@ public class SafeBarcodeView : ContentView
         try
         {
             var hints = new Dictionary<EncodeHintType, object> { [EncodeHintType.MARGIN] = 0 };
-            return new MultiFormatWriter().encode(value, zxingFormat.Value, 0, 0, hints);
+            return new MultiFormatWriter().encode(value, format, 0, 0, hints);
         }
         catch (Exception)
         {
@@ -67,20 +65,4 @@ public class SafeBarcodeView : ContentView
         }
     }
 
-    private static BarcodeFormat? ToZXingFormat(MauiBarcodeFormat format) => format switch
-    {
-        MauiBarcodeFormat.QrCode => BarcodeFormat.QR_CODE,
-        MauiBarcodeFormat.DataMatrix => BarcodeFormat.DATA_MATRIX,
-        MauiBarcodeFormat.Pdf417 => BarcodeFormat.PDF_417,
-        MauiBarcodeFormat.Code128 => BarcodeFormat.CODE_128,
-        MauiBarcodeFormat.Code39 => BarcodeFormat.CODE_39,
-        MauiBarcodeFormat.Code93 => BarcodeFormat.CODE_93,
-        MauiBarcodeFormat.Ean13 => BarcodeFormat.EAN_13,
-        MauiBarcodeFormat.Ean8 => BarcodeFormat.EAN_8,
-        MauiBarcodeFormat.UpcA => BarcodeFormat.UPC_A,
-        MauiBarcodeFormat.UpcE => BarcodeFormat.UPC_E,
-        MauiBarcodeFormat.Codabar => BarcodeFormat.CODABAR,
-        MauiBarcodeFormat.Itf => BarcodeFormat.ITF,
-        _ => null
-    };
 }

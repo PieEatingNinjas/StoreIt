@@ -1,8 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net11.0-android;net11.0-ios27.2</TargetFrameworks>
-		<OutputType>Exe</OutputType>
+		<TargetFrameworks>net11.0-android;net11.0-ios27.2;net11.0</TargetFrameworks>
+		<TargetFrameworks Condition="'$(StoreItTargetFramework)' != ''">$(StoreItTargetFramework)</TargetFrameworks>
+		<OutputType Condition="'$(TargetFramework)' != 'net11.0'">Exe</OutputType>
 		<RootNamespace>StoreIt</RootNamespace>
 		<UseMaui>true</UseMaui>
 		<SingleProject>true</SingleProject>
@@ -36,6 +37,11 @@
     	<EnablePreviewFeatures>true</EnablePreviewFeatures>
 	</PropertyGroup>
 
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+		<Compile Remove="MauiProgram.cs" />
+		<InternalsVisibleTo Include="StoreIt.Maui.Tests" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
@@ -53,11 +59,9 @@
 		<PackageReference Include="DuoExtensions.Maui" Version="0.2.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="$(MauiVersion)" />
-		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Plugin.Maui.Biometric" Version="0.1.2" />
 		<PackageReference Include="Plugin.Maui.BottomSheet" Version="10.0.7" />
-		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
 		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
 	</ItemGroup>
 
@@ -75,10 +79,13 @@
 			<SmartLink>False</SmartLink>
 		</NativeReference>
 	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="../StoreIt.Core/StoreIt.Core.csproj" />
+	  <ProjectReference Include="../StoreIt.Persistence/StoreIt.Persistence.csproj" />
+	</ItemGroup>
 
 	<!-- Zet de App Intents-metadata (door het script uit het framework gehaald) in de app-bundel; MSBuild genereert die niet. -->
-	<Target Name="CopyAppIntentsMetadata" AfterTargets="_CopyResourcesToBundle"
-			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(IOSControlsPath)' != '' and Exists('$(IOSControlsPath)/Metadata.appintents')">
+	<Target Name="CopyAppIntentsMetadata" AfterTargets="_CopyResourcesToBundle" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(IOSControlsPath)' != '' and Exists('$(IOSControlsPath)/Metadata.appintents')">
 		<ItemGroup>
 			<_AppIntentsMetadata Include="$(IOSControlsPath)/Metadata.appintents/**/*" />
 		</ItemGroup>
@@ -96,6 +103,5 @@
 	<PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-android' and '$(Configuration)' == 'Release'">
 		<EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     </PropertyGroup>
-
 
 </Project>
