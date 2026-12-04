@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "be.bullit.storeit",
+      "sha256_cert_fingerprints": [
+        "6B:55:F6:6B:8F:2F:01:6A:A1:8F:31:E0:BF:FD:CA:35:07:57:A7:DB:0C:C2:E4:A9:F8:1D:5F:C8:EC:73:DB:00"
+      ]
+    }
+  }
+]

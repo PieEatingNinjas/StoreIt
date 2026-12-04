@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "MES7DE2Z6V.be.bullit.storeit"
+        ],
+        "components": [
+          {
+            "/": "/import/*"
+          }
+        ]
+      }
+    ]
+  }
+}
