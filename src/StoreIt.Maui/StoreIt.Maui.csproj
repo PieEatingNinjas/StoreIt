@@ -69,6 +69,11 @@
 		<InterfaceDefinition Include="Resources\Splash.storyboard" />
 	</ItemGroup>
 
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+		<CodesignEntitlements>Platforms/iOS/Entitlements.plist</CodesignEntitlements>
+		<CodesignKey Condition="$(RuntimeIdentifier.StartsWith('iossimulator-')) and '$(CodesignKey)' == ''">-</CodesignKey>
+	</PropertyGroup>
+
 	<!-- iOS 18 Control (Swift): .appex gebouwd door .github/scripts/build-ios-controls.sh, ingebed in PlugIns/ en mee ondertekend.
 	     Enkel actief als IOSControlsPath (map met StoreItControls.appex) is opgegeven. -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(IOSControlsPath)' != '' and Exists('$(IOSControlsPath)/StoreItControls.appex')">

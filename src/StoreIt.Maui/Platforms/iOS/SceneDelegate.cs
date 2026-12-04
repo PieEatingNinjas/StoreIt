@@ -13,40 +13,30 @@ public class SceneDelegate : MauiUISceneDelegate
         UISceneConnectionOptions connectionOptions)
     {
         base.WillConnect(scene, session, connectionOptions);
-        foreach (var urlContext in connectionOptions.UrlContexts ?? [])
+        foreach (var activity in connectionOptions.UserActivities ?? [])
         {
-            HandleIncomingUrl(urlContext.Url);
+            HandleIncomingActivity(activity);
         }
     }
 
-    [Export("scene:openURLContexts:")]
-    public void OpenUrlContexts(UIScene scene, NSSet<UIOpenUrlContext> urlContexts)
+    public override bool ContinueUserActivity(UIScene scene, NSUserActivity userActivity)
     {
-        foreach (var urlContext in urlContexts)
-        {
-            HandleIncomingUrl(urlContext.Url);
-        }
+        var handled = base.ContinueUserActivity(scene, userActivity);
+        return HandleIncomingActivity(userActivity) || handled;
     }
 
-    private static void HandleIncomingUrl(NSUrl? url)
+    private static bool HandleIncomingActivity(NSUserActivity activity)
     {
-        if (url?.AbsoluteString is { } value && Uri.TryCreate(value, UriKind.Absolute, out var uri))
+        if (activity.ActivityType != NSUserActivityType.BrowsingWeb ||
+            activity.WebPageUrl?.AbsoluteString is not { } value ||
+            !Uri.TryCreate(value, UriKind.Absolute, out var uri))
         {
-            _ = ForwardIncomingLinkAsync(uri);
+            return false;
         }
-    }
 
-    private static async Task ForwardIncomingLinkAsync(Uri uri)
-    {
-        for (var attempt = 0; attempt < 50; attempt++)
-        {
-            if (MauiApplication.Current is { } application)
-            {
-                application.SendOnAppLinkRequestReceived(uri);
-                return;
-            }
-
-            await Task.Delay(100);
-        }
+        var application = MauiApplication.Current
+            ?? throw new InvalidOperationException("The MAUI application is unavailable for the incoming link.");
+        application.SendOnAppLinkRequestReceived(uri);
+        return true;
     }
 }

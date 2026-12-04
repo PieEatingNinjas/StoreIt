@@ -40,7 +40,7 @@ public sealed class CardSerializer : ICardSerializer
             throw new InvalidCardPayloadException("De kaart is te groot om veilig te delen.");
         }
 
-        return new Uri($"storeit://import?d={encoded}", UriKind.Absolute);
+        return new Uri($"https://store-it.bull-it.be/import/?d={encoded}", UriKind.Absolute);
     }
 
     public IReadOnlyList<CardShareData> Deserialize(Uri link)
@@ -93,7 +93,7 @@ public sealed class CardSerializer : ICardSerializer
         {
             throw;
         }
-        catch (Exception ex) when (ex is FormatException or IOException or JsonException or NotSupportedException)
+        catch (Exception ex) when (ex is FormatException or IOException or InvalidDataException or JsonException or NotSupportedException)
         {
             throw new InvalidCardPayloadException("De StoreIt-link bevat beschadigde gegevens.", ex);
         }
@@ -102,9 +102,12 @@ public sealed class CardSerializer : ICardSerializer
     private static void ValidateLink(Uri link)
     {
         if (!link.IsAbsoluteUri ||
-            !string.Equals(link.Scheme, "storeit", StringComparison.OrdinalIgnoreCase) ||
-            !string.Equals(link.Host, "import", StringComparison.OrdinalIgnoreCase) ||
-            (link.AbsolutePath != string.Empty && link.AbsolutePath != "/"))
+            !string.Equals(link.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(link.Host, "store-it.bull-it.be", StringComparison.OrdinalIgnoreCase) ||
+            !link.IsDefaultPort ||
+            link.UserInfo.Length != 0 ||
+            link.AbsolutePath != "/import/" ||
+            link.Fragment.Length != 0)
         {
             throw new InvalidCardPayloadException("Dit is geen geldige StoreIt-link.");
         }

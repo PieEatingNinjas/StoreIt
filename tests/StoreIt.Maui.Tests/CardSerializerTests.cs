@@ -19,8 +19,10 @@ public sealed class CardSerializerTests
         var link = _sut.CreateLink(card);
         var actual = _sut.Deserialize(link);
 
-        link.Scheme.Should().Be("storeit");
-        link.Host.Should().Be("import");
+        link.Scheme.Should().Be("https");
+        link.Host.Should().Be("store-it.bull-it.be");
+        link.AbsolutePath.Should().Be("/import/");
+        link.Query.Should().StartWith("?d=");
         actual.Should().ContainSingle().Which.Should().Be(card);
     }
 
@@ -50,12 +52,29 @@ public sealed class CardSerializerTests
 
     [Theory]
     [InlineData("https://example.com/?d=abc")]
-    [InlineData("storeit://other?d=abc")]
-    [InlineData("storeit://import")]
-    [InlineData("storeit://import?d=abc&extra=value")]
+    [InlineData("https://store-it.bull-it.be/import/")]
+    [InlineData("https://store-it.bull-it.be/import/?d=")]
+    [InlineData("https://store-it.bull-it.be/import/?d=abc&extra=value")]
+    [InlineData("https://store-it.bull-it.be/import/?d=abc&d=def")]
+    [InlineData("https://store-it.bull-it.be/import/other?d=abc")]
+    [InlineData("http://store-it.bull-it.be/import/?d=abc")]
+    [InlineData("https://store-it.bull-it.be:444/import/?d=abc")]
+    [InlineData("https://user@store-it.bull-it.be/import/?d=abc")]
+    [InlineData("https://store-it.bull-it.be/import/?d=abc#fragment")]
+    [InlineData("storeit://import?d=abc")]
     public void Deserialize_InvalidLink_ThrowsInvalidPayload(string value)
     {
         var act = () => _sut.Deserialize(new Uri(value));
+
+        act.Should().Throw<InvalidCardPayloadException>();
+    }
+
+    [Fact]
+    public void Deserialize_InvalidCompressedPayload_ThrowsInvalidPayload()
+    {
+        var link = new Uri("https://store-it.bull-it.be/import/?d=TEST");
+
+        var act = () => _sut.Deserialize(link);
 
         act.Should().Throw<InvalidCardPayloadException>();
     }
@@ -138,6 +157,6 @@ public sealed class CardSerializerTests
             .TrimEnd('=')
             .Replace('+', '-')
             .Replace('/', '_');
-        return new Uri($"storeit://import?d={encoded}");
+        return new Uri($"https://store-it.bull-it.be/import/?d={encoded}");
     }
 }

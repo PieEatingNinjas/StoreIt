@@ -13,18 +13,19 @@ namespace StoreIt.Maui;
 [IntentFilter(
     [Intent.ActionView],
     Categories = new[] { Intent.CategoryDefault, Intent.CategoryBrowsable },
-    DataScheme = "storeit",
-    DataHost = "import")]
-[IntentFilter(
-    [Intent.ActionSend],
-    Categories = new[] { Intent.CategoryDefault },
-    DataMimeType = "text/plain")]
+    DataScheme = "https",
+    DataHost = "store-it.bull-it.be",
+    DataPathPrefix = "/import",
+    AutoVerify = true)]
 public class MainActivity : MauiAppCompatActivity
 {
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
-        HandleIncomingIntent(Intent);
+        if (savedInstanceState is null)
+        {
+            HandleIncomingIntent(Intent);
+        }
         UpdateSystemBars();
     }
 
@@ -36,54 +37,15 @@ public class MainActivity : MauiAppCompatActivity
 
     private static void HandleIncomingIntent(Intent? intent)
     {
-        string? value = intent?.Action switch
-        {
-            Intent.ActionView => intent.DataString,
-            Intent.ActionSend => ExtractStoreItLink(
-                intent.GetCharSequenceExtra(Intent.ExtraText)?.ToString()),
-            _ => null
-        };
-        if (value is null || !Uri.TryCreate(value, UriKind.Absolute, out var uri))
+        if (intent?.Action != Intent.ActionView ||
+            !Uri.TryCreate(intent.DataString, UriKind.Absolute, out var uri))
         {
             return;
         }
 
-        _ = ForwardIncomingLinkAsync(uri);
-    }
-
-    private static string? ExtractStoreItLink(string? text)
-    {
-        const string prefix = "storeit://import?d=";
-        var start = text?.IndexOf(prefix, StringComparison.OrdinalIgnoreCase) ?? -1;
-        if (start < 0)
-        {
-            return null;
-        }
-
-        var end = start + prefix.Length;
-        while (end < text!.Length && IsBase64UrlCharacter(text[end]))
-        {
-            end++;
-        }
-
-        return end > start + prefix.Length ? text[start..end] : null;
-    }
-
-    private static bool IsBase64UrlCharacter(char value) =>
-        char.IsAsciiLetterOrDigit(value) || value is '-' or '_';
-
-    private static async Task ForwardIncomingLinkAsync(Uri uri)
-    {
-        for (var attempt = 0; attempt < 50; attempt++)
-        {
-            if (MauiApplication.Current is { } application)
-            {
-                application.SendOnAppLinkRequestReceived(uri);
-                return;
-            }
-
-            await Task.Delay(100);
-        }
+        var application = MauiApplication.Current
+            ?? throw new InvalidOperationException("The MAUI application is unavailable for the incoming link.");
+        application.SendOnAppLinkRequestReceived(uri);
     }
 
     protected override void OnResume()

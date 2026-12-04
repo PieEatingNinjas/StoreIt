@@ -34,7 +34,7 @@ public sealed class CardImportServiceTests
         var store = new RecordingImportStore();
         var sut = new CardImportService(new CardSerializer(), store);
 
-        var act = () => sut.ImportAsync(new Uri("storeit://import?d=invalid"));
+        var act = () => sut.ImportAsync(new Uri("https://store-it.bull-it.be/import/?d=invalid"));
 
         await act.Should().ThrowAsync<InvalidCardPayloadException>();
         store.SavedBatches.Should().BeEmpty();
@@ -59,7 +59,9 @@ public sealed class CardImportServiceTests
         var import = new CardImportService(serializer, new DatabaseCardImportStore(database));
 
         await new CardShareService(serializer, share).ShareAsync(card);
-        await import.ImportAsync(new Uri(Assert.IsType<ShareTextRequest>(share.Request).Uri!));
+        var request = Assert.IsType<ShareTextRequest>(share.Request);
+        request.Text.Should().Contain($"\n\n{request.Uri}\n\n");
+        await import.ImportAsync(new Uri(request.Uri!));
 
         var saved = Assert.Single(database.Cards);
         Assert.Equal(card.Name, saved.Name);
