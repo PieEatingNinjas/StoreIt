@@ -1,7 +1,12 @@
 using FluentAssertions;
+using Microsoft.Maui.ApplicationModel.DataTransfer;
+using StoreIt.Core.Models;
+using StoreIt.Core.Persistence;
+using StoreIt.Maui.Services;
 using StoreIt.Sharing.Models;
 using StoreIt.Sharing.Services;
 using Xunit;
+using ZXing;
 
 namespace StoreIt.Maui.Tests;
 
@@ -33,6 +38,68 @@ public sealed class CardImportServiceTests
 
         await act.Should().ThrowAsync<InvalidCardPayloadException>();
         store.SavedBatches.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task ShareAndImport_BarcodeCard_PreservesFormatAndFields()
+    {
+        var card = new CustomerCard
+        {
+            Name = "Delhaize",
+            Description = "Loyalty",
+            BarcodeData = "5901234123457",
+            BarcodeFormat = BarcodeFormat.EAN_13,
+            Color = "#FF6B35",
+            IsPrivate = true,
+            IsFavorite = true
+        };
+        var serializer = new CardSerializer();
+        var share = new RecordingShare();
+        var database = new RecordingDatabase();
+        var import = new CardImportService(serializer, new DatabaseCardImportStore(database));
+
+        await new CardShareService(serializer, share).ShareAsync(card);
+        await import.ImportAsync(new Uri(Assert.IsType<ShareTextRequest>(share.Request).Uri!));
+
+        var saved = Assert.Single(database.Cards);
+        Assert.Equal(card.Name, saved.Name);
+        Assert.Equal(card.Description, saved.Description);
+        Assert.Equal(card.BarcodeData, saved.BarcodeData);
+        Assert.Equal(card.BarcodeFormat, saved.BarcodeFormat);
+        Assert.Equal(card.Color, saved.Color);
+        Assert.True(saved.IsPrivate);
+        Assert.True(saved.IsFavorite);
+    }
+
+    private sealed class RecordingShare : IShare
+    {
+        public ShareTextRequest? Request { get; private set; }
+
+        public Task RequestAsync(ShareTextRequest request)
+        {
+            Request = request;
+            return Task.CompletedTask;
+        }
+
+        public Task RequestAsync(ShareFileRequest request) => throw new NotSupportedException();
+        public Task RequestAsync(ShareMultipleFilesRequest request) => throw new NotSupportedException();
+    }
+
+    private sealed class RecordingDatabase : IDatabaseService
+    {
+        public IReadOnlyCollection<CustomerCard> Cards { get; private set; } = [];
+
+        public Task<int> SaveCardsAsync(IReadOnlyCollection<CustomerCard> cards, CancellationToken cancellationToken = default)
+        {
+            Cards = cards;
+            return Task.FromResult(cards.Count);
+        }
+
+        public Task<int> DeleteCardAsync(CustomerCard card) => throw new NotSupportedException();
+        public Task<CustomerCard?> GetCardAsync(int id) => throw new NotSupportedException();
+        public Task<List<CustomerCard>> GetCardsAsync(CardSortMode sortMode = CardSortMode.LastAccessed) => throw new NotSupportedException();
+        public Task<int> SaveCardAsync(CustomerCard card) => throw new NotSupportedException();
+        public Task<int> UpdateLastUsedAsync(int cardId) => throw new NotSupportedException();
     }
 
     private sealed class RecordingImportStore : ICardImportStore
