@@ -72,7 +72,7 @@ jobs:
         run: .github/scripts/build-ios-controls.sh
 
       - name: 🔨 Build iOS
-        run: dotnet build ${{ env.PROJECT_PATH }} -f net11.0-ios27.2 -c ${{ env.BUILD_CONFIGURATION }} -r ios-arm64 --no-restore -p:EnableCodeSigning=false -p:MtouchLink=None -p:EnableAssemblyILStripping=false -p:ArchiveOnBuild=false
+        run: dotnet build ${{ env.PROJECT_PATH }} -f net11.0-ios27.2 -c ${{ env.BUILD_CONFIGURATION }} -r ios-arm64 --no-restore -p:EnableCodeSigning=false -p:CodesignEntitlements= -p:MtouchLink=None -p:EnableAssemblyILStripping=false -p:ArchiveOnBuild=false
 
   # 🧪 Platform-independent Tests Job
   unit-tests:

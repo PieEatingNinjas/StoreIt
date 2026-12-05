@@ -21,4 +21,21 @@ internal static class BarcodeFormatMapper
         MauiBarcodeFormat.Itf => BarcodeFormat.ITF,
         _ => throw new ArgumentOutOfRangeException(nameof(format), format, "Unsupported scanned barcode format.")
     };
+
+    public static MauiBarcodeFormat ToMaui(BarcodeFormat format) => format switch
+    {
+        BarcodeFormat.QR_CODE => MauiBarcodeFormat.QrCode,
+        BarcodeFormat.DATA_MATRIX => MauiBarcodeFormat.DataMatrix,
+        BarcodeFormat.PDF_417 => MauiBarcodeFormat.Pdf417,
+        BarcodeFormat.CODE_128 => MauiBarcodeFormat.Code128,
+        BarcodeFormat.CODE_39 => MauiBarcodeFormat.Code39,
+        BarcodeFormat.CODE_93 => MauiBarcodeFormat.Code93,
+        BarcodeFormat.EAN_13 => MauiBarcodeFormat.Ean13,
+        BarcodeFormat.EAN_8 => MauiBarcodeFormat.Ean8,
+        BarcodeFormat.UPC_A => MauiBarcodeFormat.UpcA,
+        BarcodeFormat.UPC_E => MauiBarcodeFormat.UpcE,
+        BarcodeFormat.CODABAR => MauiBarcodeFormat.Codabar,
+        BarcodeFormat.ITF => MauiBarcodeFormat.Itf,
+        _ => throw new ArgumentOutOfRangeException(nameof(format), format, "Unsupported barcode format.")
+    };
 }

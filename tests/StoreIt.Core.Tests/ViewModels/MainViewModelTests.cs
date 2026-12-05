@@ -4,6 +4,7 @@ using StoreIt.Core.Models;
 using StoreIt.Core.Navigation;
 using StoreIt.Core.Persistence;
 using StoreIt.Core.Preferences;
+using StoreIt.Core.Sharing;
 using StoreIt.Core.Tests.Support;
 using StoreIt.Maui.ViewModels;
 
@@ -15,6 +16,7 @@ public sealed class MainViewModelTests
     private readonly Mock<IAppNavigationService> _navigation = new();
     private readonly Mock<IDialogService> _dialogs = new();
     private readonly Mock<IUserPreferencesService> _preferences = new();
+    private readonly Mock<IIncomingLinkHandler> _incomingLinks = new();
 
     public MainViewModelTests()
     {
@@ -23,7 +25,7 @@ public sealed class MainViewModelTests
     }
 
     private MainViewModel CreateViewModel() =>
-        new(_database.Object, _navigation.Object, _dialogs.Object, _preferences.Object);
+        new(_database.Object, _navigation.Object, _dialogs.Object, _preferences.Object, _incomingLinks.Object);
 
     [Theory]
     [InlineData("NameAscending", CardSortMode.NameAscending)]

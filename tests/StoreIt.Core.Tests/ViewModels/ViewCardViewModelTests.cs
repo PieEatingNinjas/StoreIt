@@ -6,6 +6,7 @@ using StoreIt.Core.Models;
 using StoreIt.Core.Navigation;
 using StoreIt.Core.Persistence;
 using StoreIt.Core.Preferences;
+using StoreIt.Core.Sharing;
 using StoreIt.Core.Tests.Support;
 using StoreIt.Maui.ViewModels;
 using ZXing;
@@ -20,6 +21,7 @@ public sealed class ViewCardViewModelTests
     private readonly Mock<IAppNavigationService> _navigation = new();
     private readonly Mock<IDialogService> _dialogs = new();
     private readonly Mock<IBiometricService> _biometrics = new();
+    private readonly Mock<ICardShareService> _sharing = new();
     private readonly CustomerCard _card = new CardFaker().Generate();
 
     public ViewCardViewModelTests()
@@ -32,7 +34,25 @@ public sealed class ViewCardViewModelTests
     }
 
     private ViewCardViewModel CreateViewModel() =>
-        new(_database.Object, _brightness.Object, _preferences.Object, _navigation.Object, _dialogs.Object, _biometrics.Object);
+        new(_database.Object, _brightness.Object, _preferences.Object, _navigation.Object, _dialogs.Object, _biometrics.Object, _sharing.Object);
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task ShareCard_PrivateCardRequiresConfirmation(bool isPrivate, bool confirmed)
+    {
+        _card.IsPrivate = isPrivate;
+        _dialogs.Setup(service => service.DisplayAlert(
+            It.IsAny<string>(), It.IsAny<string>(), "Delen", "Annuleren")).ReturnsAsync(confirmed);
+        var viewModel = CreateViewModel();
+        await viewModel.InitializeAsync(_card.Id);
+
+        await viewModel.ShareCardCommand.ExecuteAsync(null);
+
+        _sharing.Verify(service => service.ShareAsync(_card, It.IsAny<CancellationToken>()),
+            isPrivate && !confirmed ? Times.Never : Times.Once);
+    }
 
     [Fact]
     public async Task Initialize_PublicCard_LoadsWithoutAuthenticationAndUpdatesLastUsed()

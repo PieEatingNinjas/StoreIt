@@ -30,7 +30,7 @@ public partial class AddCardPage : ContentPage
         }
         catch
         {
-            
+
         }
     }
 

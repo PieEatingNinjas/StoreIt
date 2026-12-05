@@ -138,6 +138,39 @@ public class DatabaseService : IDatabaseService, IAsyncDisposable
         return await database.DeleteAsync(Map(card));
     }
 
+    public async Task<int> SaveCardsAsync(
+        IReadOnlyCollection<CustomerCard> cards,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(cards);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (cards.Count == 0)
+        {
+            return 0;
+        }
+
+        var database = await GetDatabaseAsync();
+        cancellationToken.ThrowIfCancellationRequested();
+        var now = DateTime.Now;
+        var rows = cards.Select(card =>
+        {
+            var row = Map(card);
+            row.Id = 0;
+            row.DateAdded = now;
+            row.LastUsed = now;
+            return row;
+        }).ToArray();
+
+        await database.RunInTransactionAsync(connection =>
+        {
+            foreach (var row in rows)
+            {
+                connection.Insert(row);
+            }
+        });
+        return rows.Length;
+    }
+
     public async Task<int> UpdateLastUsedAsync(int cardId)
     {
         var database = await GetDatabaseAsync();

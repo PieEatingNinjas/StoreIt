@@ -1,4 +1,5 @@
 using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using AndroidX.Core.View;
@@ -6,15 +7,45 @@ using MauiApplication = Microsoft.Maui.Controls.Application;
 
 namespace StoreIt.Maui;
 
-[Activity(Theme = "@style/splashscreen", MainLauncher = true, LaunchMode = LaunchMode.SingleTop,
+[Activity(Theme = "@style/splashscreen", MainLauncher = true, Exported = true, LaunchMode = LaunchMode.SingleTop,
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode |
                            ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
+[IntentFilter(
+    [Intent.ActionView],
+    Categories = new[] { Intent.CategoryDefault, Intent.CategoryBrowsable },
+    DataScheme = "https",
+    DataHost = "store-it.bull-it.be",
+    DataPathPrefix = "/import",
+    AutoVerify = true)]
 public class MainActivity : MauiAppCompatActivity
 {
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        if (savedInstanceState is null)
+        {
+            HandleIncomingIntent(Intent);
+        }
         UpdateSystemBars();
+    }
+
+    protected override void OnNewIntent(Intent? intent)
+    {
+        base.OnNewIntent(intent);
+        HandleIncomingIntent(intent);
+    }
+
+    private static void HandleIncomingIntent(Intent? intent)
+    {
+        if (intent?.Action != Intent.ActionView ||
+            !Uri.TryCreate(intent.DataString, UriKind.Absolute, out var uri))
+        {
+            return;
+        }
+
+        var application = MauiApplication.Current
+            ?? throw new InvalidOperationException("The MAUI application is unavailable for the incoming link.");
+        application.SendOnAppLinkRequestReceived(uri);
     }
 
     protected override void OnResume()

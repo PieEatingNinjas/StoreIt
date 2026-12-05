@@ -5,4 +5,5 @@
   <Project Path="StoreIt.Core/StoreIt.Core.csproj" />
   <Project Path="StoreIt.Maui/StoreIt.Maui.csproj" />
   <Project Path="StoreIt.Persistence/StoreIt.Persistence.csproj" />
+  <Project Path="StoreIt.Sharing/StoreIt.Sharing.csproj" />
 </Solution>
