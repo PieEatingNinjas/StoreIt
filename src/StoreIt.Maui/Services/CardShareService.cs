@@ -9,8 +9,6 @@ namespace StoreIt.Maui.Services;
 
 public sealed class CardShareService(ICardSerializer serializer, IShare share) : ICardShareService
 {
-    private const string DownloadUrl = "https://pieeatingninjas.github.io/StoreIt/";
-
     public async Task ShareAsync(CustomerCard card, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(card);
@@ -27,9 +25,7 @@ public sealed class CardShareService(ICardSerializer serializer, IShare share) :
         await share.RequestAsync(new ShareTextRequest
         {
             Title = "StoreIt-kaart delen",
-            Text = $"Ik deel de StoreIt-kaart \"{card.Name}\" met je.\n\n" +
-                   $"{link.AbsoluteUri}\n\n" +
-                   $"StoreIt nog niet geïnstalleerd? Download de app via {DownloadUrl}",
+            Text = $"Ik deel \"{card.Name}\" met je via StoreIt.",
             Uri = link.AbsoluteUri
         });
         cancellationToken.ThrowIfCancellationRequested();

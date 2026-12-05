@@ -60,7 +60,9 @@ public sealed class CardImportServiceTests
 
         await new CardShareService(serializer, share).ShareAsync(card);
         var request = Assert.IsType<ShareTextRequest>(share.Request);
-        request.Text.Should().Contain($"\n\n{request.Uri}\n\n");
+        request.Text.Should().Be("Ik deel \"Delhaize\" met je via StoreIt.");
+        request.Uri.Should().NotBeNullOrEmpty();
+        request.Text.Should().NotContain(request.Uri!);
         await import.ImportAsync(new Uri(request.Uri!));
 
         var saved = Assert.Single(database.Cards);

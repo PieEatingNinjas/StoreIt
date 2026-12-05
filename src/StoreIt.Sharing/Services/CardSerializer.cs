@@ -40,15 +40,13 @@ public sealed class CardSerializer : ICardSerializer
             throw new InvalidCardPayloadException("De kaart is te groot om veilig te delen.");
         }
 
-        return new Uri($"https://store-it.bull-it.be/import/?d={encoded}", UriKind.Absolute);
+        return new Uri($"https://store-it.bull-it.be/import/?d={encoded}&lang=nl", UriKind.Absolute);
     }
 
     public IReadOnlyList<CardShareData> Deserialize(Uri link)
     {
         ArgumentNullException.ThrowIfNull(link);
-        ValidateLink(link);
-        var query = link.GetComponents(UriComponents.Query, UriFormat.UriEscaped);
-        var encoded = Uri.UnescapeDataString(query[2..]);
+        var encoded = Uri.UnescapeDataString(GetEncodedPayload(link));
         if (encoded.Length == 0 || encoded.Length > MaxEncodedPayloadLength)
         {
             throw new InvalidCardPayloadException("De StoreIt-link heeft een ongeldige grootte.");
@@ -99,7 +97,7 @@ public sealed class CardSerializer : ICardSerializer
         }
     }
 
-    private static void ValidateLink(Uri link)
+    private static string GetEncodedPayload(Uri link)
     {
         if (!link.IsAbsoluteUri ||
             !string.Equals(link.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
@@ -113,10 +111,25 @@ public sealed class CardSerializer : ICardSerializer
         }
 
         var query = link.GetComponents(UriComponents.Query, UriFormat.UriEscaped);
-        if (!query.StartsWith("d=", StringComparison.Ordinal) || query.Contains('&'))
+        if (!query.StartsWith("d=", StringComparison.Ordinal))
         {
             throw new InvalidCardPayloadException("De StoreIt-link bevat geen geldige payload.");
         }
+
+        var separator = query.IndexOf('&');
+        if (separator < 0)
+        {
+            return query[2..];
+        }
+
+        var extraParameters = query[(separator + 1)..].Split('&');
+        if (extraParameters.Any(parameter =>
+                parameter != "lang" && !parameter.StartsWith("lang=", StringComparison.Ordinal)))
+        {
+            throw new InvalidCardPayloadException("De StoreIt-link bevat geen geldige payload.");
+        }
+
+        return query[2..separator];
     }
 
     private static void Validate(CardShareData card)

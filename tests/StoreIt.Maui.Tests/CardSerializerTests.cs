@@ -23,7 +23,38 @@ public sealed class CardSerializerTests
         link.Host.Should().Be("store-it.bull-it.be");
         link.AbsolutePath.Should().Be("/import/");
         link.Query.Should().StartWith("?d=");
+        link.Query.Should().EndWith("&lang=nl");
         actual.Should().ContainSingle().Which.Should().Be(card);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("&lang=nl")]
+    [InlineData("&lang=en-US")]
+    [InlineData("&lang=")]
+    [InlineData("&lang")]
+    [InlineData("&lang=nl_BE")]
+    [InlineData("&lang=nl&lang=en")]
+    [InlineData("&lang=nl%26andere%3Dwaarde")]
+    public void Deserialize_LanguageParameterIsIgnored_ImportsCard(string languageParameter)
+    {
+        var card = CreateCustomCard("Legacy");
+        var link = _sut.CreateLink(card).AbsoluteUri.Replace("&lang=nl", languageParameter);
+
+        _sut.Deserialize(new Uri(link)).Should().ContainSingle().Which.Should().Be(card);
+    }
+
+    [Theory]
+    [InlineData("&lang=nl&extra=value")]
+    [InlineData("&extra=value")]
+    [InlineData("&lang=nl&d=duplicate")]
+    public void Deserialize_UnexpectedParameters_RejectsLink(string languageParameter)
+    {
+        var link = _sut.CreateLink(CreateCustomCard("Test")).AbsoluteUri.Replace("&lang=nl", languageParameter);
+
+        var act = () => _sut.Deserialize(new Uri(link));
+
+        act.Should().Throw<InvalidCardPayloadException>();
     }
 
     [Fact]
