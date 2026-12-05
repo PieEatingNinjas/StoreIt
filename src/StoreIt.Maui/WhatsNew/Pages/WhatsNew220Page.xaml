@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="StoreIt.WhatsNew.Pages.WhatsNew220Page"
+    xmlns:vm="clr-namespace:StoreIt.Maui.WhatsNew"
+    x:DataType="vm:WhatsNewViewModel"
+    Shell.PresentationMode="ModalAnimated"
+    SafeAreaEdges="None">
+    <ScrollView SafeAreaEdges="None">
+        <VerticalStackLayout Padding="32,48,32,32" Spacing="28" HorizontalOptions="Fill" VerticalOptions="Center">
+            <Label Text="{Binding Title}" FontSize="28" FontAttributes="Bold" HorizontalOptions="Start"/>
+            <Grid ColumnDefinitions="28,*" ColumnSpacing="12">
+                <Image Source="{AppThemeBinding Light=share.png, Dark=share_dark.png}"
+                    WidthRequest="28" HeightRequest="28" VerticalOptions="Center"
+                    SemanticProperties.Description="Deelicoon"/>
+                <Label Text="Je kaarten en codes, eenvoudig delen!" Grid.Column="1" HorizontalTextAlignment="Start" FontSize="22" HorizontalOptions="Fill"/>
+            </Grid>
+            <VerticalStackLayout Padding="20,0" Spacing="16">
+                <Label  Text="Open een kaart of code en tik op 'Delen'. Verstuur de link via je favoriete berichtenapp. De ontvanger opent de link om de kaart of code in StoreIt te bewaren."
+                    FontSize="16" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
+                <Label Text="Nog geen StoreIt? De deelpagina helpt de ontvanger om de app te installeren."
+                    FontSize="16" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
+                <Label Text="Je deelt een kopie van dat moment, geen blijvende koppeling. Jullie kaarten staan elk op jullie eigen toestel. Wijzigingen worden niet gesynchroniseerd: deel opnieuw als er iets verandert."
+                    FontSize="16" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
+                <Label Text="Iedereen met de link kan de gedeelde gegevens ontvangen. Deel de link dus alleen met mensen die je vertrouwt."
+                    FontSize="16" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
+            </VerticalStackLayout>
+            <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                <Button Text="Sluiten" Command="{Binding CloseCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Text="Niet meer tonen" Command="{Binding HideForFutureCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}" IsVisible="{Binding IsHideForFutureVisible}"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

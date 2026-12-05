@@ -164,4 +164,34 @@ public partial class ViewCardPage : BottomSheet, INavigationAware
     }
 
     private void OnCodeContainerSizeChanged(object? sender, EventArgs e) => SetZoomSize(_currentZoomIndex);
+
+    private void OnCardActionsSizeChanged(object? sender, EventArgs e)
+    {
+        if (cardActions.Width <= 0 || editAction.Handler is null || shareAction.Handler is null)
+        {
+            return;
+        }
+
+        var editSize = ((IView)editAction).Measure(double.PositiveInfinity, double.PositiveInfinity);
+        var shareSize = ((IView)shareAction).Measure(double.PositiveInfinity, double.PositiveInfinity);
+        UpdateCardActionLayout(cardActions, shareAction, cardActions.Width, Math.Max(editSize.Width, shareSize.Width));
+    }
+
+    internal static void UpdateCardActionLayout(Grid actions, Button shareButton, double availableWidth, double buttonWidth)
+    {
+        var sideBySide = availableWidth >= 2 * buttonWidth + actions.ColumnSpacing;
+        if (actions.ColumnDefinitions.Count == (sideBySide ? 2 : 1))
+        {
+            return;
+        }
+
+        Grid.SetRow(shareButton, sideBySide ? 0 : 1);
+        Grid.SetColumn(shareButton, sideBySide ? 1 : 0);
+        actions.ColumnDefinitions = sideBySide
+            ? [new(GridLength.Star), new(GridLength.Star)]
+            : [new(GridLength.Star)];
+        actions.RowDefinitions = sideBySide
+            ? [new(GridLength.Auto)]
+            : [new(GridLength.Auto), new(GridLength.Auto)];
+    }
 }

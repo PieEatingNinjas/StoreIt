@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Maui;
 using DuoExtensions.Maui;
 using Microsoft.Extensions.Logging;
-using Microsoft.Maui.ApplicationModel.DataTransfer;
 using Plugin.Maui.Biometric;
 using Plugin.Maui.BottomSheet.Hosting;
 using StoreIt.Core.BiometricSecurity;
@@ -22,7 +21,6 @@ using StoreIt.Maui.WhatsNew;
 using StoreIt.Navigation;
 using StoreIt.Services;
 using StoreIt.Sharing.Services;
-using StoreIt.WhatsNew;
 using ZXing.Net.Maui.Controls;
 #if MAUI_DEVFLOW
 using Microsoft.Maui.DevFlow.Agent;

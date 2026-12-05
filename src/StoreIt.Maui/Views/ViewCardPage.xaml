@@ -23,8 +23,8 @@
             <Setter Property="FontSize" Value="15" />
             <Setter Property="CornerRadius" Value="14" />
             <Setter Property="MinimumHeightRequest" Value="56" />
-            <Setter Property="Padding" Value="16,14" />
-            <Setter Property="ContentLayout" Value="Left,12" />
+            <Setter Property="Padding" Value="12,14" />
+            <Setter Property="ContentLayout" Value="Left,10" />
             <Setter Property="BorderWidth" Value="1" />
             <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource SurfaceBorderLight}, Dark={StaticResource SurfaceBorderDark}}" />
         </Style>
@@ -186,17 +186,26 @@
                                 Text="KAART BEHEREN"
                                 TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"
                                 SemanticProperties.HeadingLevel="Level2" />
-                            <Button
-                                AutomationId="EditCardAction"
-                                Command="{Binding EditCardCommand}"
-                                ImageSource="{AppThemeBinding Light=edit.png, Dark=edit_dark.png}"
-                                Style="{StaticResource CardActionStyle}"
-                                Text="Kaart bewerken" />
-                            <Button
-                                AutomationId="ShareCardAction"
-                                Command="{Binding ShareCardCommand}"
-                                Style="{StaticResource CardActionStyle}"
-                                Text="Kaart delen" />
+                            <Grid x:Name="cardActions" ColumnDefinitions="*" RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="10" RowSpacing="10" SizeChanged="OnCardActionsSizeChanged">
+                                <Button
+                                    x:Name="editAction"
+                                    AutomationId="EditCardAction"
+                                    Command="{Binding EditCardCommand}"
+                                    ImageSource="{AppThemeBinding Light=edit.png, Dark=edit_dark.png}"
+                                    Style="{StaticResource CardActionStyle}"
+                                    Text="Bewerken"
+                                    SemanticProperties.Description="Kaart bewerken" />
+                                <Button
+                                    x:Name="shareAction"
+                                    Grid.Row="1"
+                                    AutomationId="ShareCardAction"
+                                    Command="{Binding ShareCardCommand}"
+                                    ImageSource="{AppThemeBinding Light=share.png, Dark=share_dark.png}"
+                                    Style="{StaticResource CardActionStyle}"
+                                    Text="Delen"
+                                    SemanticProperties.Description="Kaart delen" />
+                            </Grid>
                             <Button
                                 AutomationId="DeleteCardAction"
                                 Margin="0,6,0,0"
@@ -205,8 +214,9 @@
                                 Command="{Binding DeleteCardCommand}"
                                 ImageSource="delete_card.png"
                                 Style="{StaticResource CardActionStyle}"
-                                Text="Kaart verwijderen"
-                                TextColor="{AppThemeBinding Light=#BE123C, Dark=#FDA4AF}" />
+                                Text="Verwijderen"
+                                TextColor="{AppThemeBinding Light=#BE123C, Dark=#FDA4AF}"
+                                SemanticProperties.Description="Kaart verwijderen" />
                         </VerticalStackLayout>
                     </Grid>
                 </ScrollView>

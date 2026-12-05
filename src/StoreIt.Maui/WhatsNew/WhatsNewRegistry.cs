@@ -10,6 +10,7 @@ public static class WhatsNewRegistry
         new() { Id = 3, Version = "1.2.0", PageType = typeof(WhatsNew120Page) },
         new() { Id = 4, Version = "2.0.0", PageType = typeof(WhatsNew200Page) },
         new() { Id = 5, Version = "2.1.0", PageType = typeof(WhatsNew210Page) },
+        new() { Id = 6, Version = "2.2.0", PageType = typeof(WhatsNew220Page) },
     ];
 }
 
