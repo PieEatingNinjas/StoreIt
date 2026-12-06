@@ -1,0 +1,759 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CommonOK" xml:space="preserve">
+    <value>OK</value>
+    <comment>Dialog confirmation; also used in other alerts</comment>
+  </data>
+  <data name="CommonError" xml:space="preserve">
+    <value>Fout</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="CommonOops" xml:space="preserve">
+    <value>Ooops...</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>Annuleren</value>
+    <comment>Dialog option and biometric prompt</comment>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Ja</value>
+    <comment>Dialog option</comment>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>Nee</value>
+    <comment>Dialog option</comment>
+  </data>
+  <data name="SortTitle" xml:space="preserve">
+    <value>Sorteren op</value>
+    <comment>Selection dialog</comment>
+  </data>
+  <data name="SortLastAccessed" xml:space="preserve">
+    <value>Laatst gebruikt</value>
+    <comment>CardSortMode.LastAccessed; do not translate the stored value</comment>
+  </data>
+  <data name="SortNameAscending" xml:space="preserve">
+    <value>Naam (A-Z)</value>
+    <comment>CardSortMode.NameAscending; do not translate the stored value</comment>
+  </data>
+  <data name="SortNameDescending" xml:space="preserve">
+    <value>Naam (Z-A)</value>
+    <comment>CardSortMode.NameDescending; do not translate the stored value</comment>
+  </data>
+  <data name="CardsLoadFailed" xml:space="preserve">
+    <value>Jouw items konden niet geladen worden: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardViewOpenFailed" xml:space="preserve">
+    <value>De kaartweergave kon niet geopend worden: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="AddCardTitle" xml:space="preserve">
+    <value>Nieuw Item</value>
+    <comment>Page title</comment>
+  </data>
+  <data name="AddCardSubtitle" xml:space="preserve">
+    <value>Nieuw item toevoegen</value>
+    <comment>Page subtitle</comment>
+  </data>
+  <data name="EditCardTitle" xml:space="preserve">
+    <value>Item bewerken</value>
+    <comment>Page title and subtitle</comment>
+  </data>
+  <data name="ColorOrange" xml:space="preserve">
+    <value>Oranje</value>
+    <comment>Display name for color #FF6B35; do not translate the stored value</comment>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blauw</value>
+    <comment>Display name for color #2196F3</comment>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Groen</value>
+    <comment>Display name for color #4CAF50</comment>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Rood</value>
+    <comment>Display name for color #F44336</comment>
+  </data>
+  <data name="ColorPurple" xml:space="preserve">
+    <value>Paars</value>
+    <comment>Display name for color #9C27B0</comment>
+  </data>
+  <data name="ColorTeal" xml:space="preserve">
+    <value>Teal</value>
+    <comment>Display name for color #009688</comment>
+  </data>
+  <data name="ColorIndigo" xml:space="preserve">
+    <value>Indigo</value>
+    <comment>Display name for color #3F51B5</comment>
+  </data>
+  <data name="ColorPink" xml:space="preserve">
+    <value>Roze</value>
+    <comment>Display name for color #E91E63</comment>
+  </data>
+  <data name="CardLoadFailed" xml:space="preserve">
+    <value>Item kon niet geladen worden: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardPrivacyChangeAuthentication" xml:space="preserve">
+    <value>Authenticeer om de privacy-instelling te wijzigen.</value>
+    <comment>Biometric prompt reason</comment>
+  </data>
+  <data name="ValidationTitle" xml:space="preserve">
+    <value>Validatie</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="ValidationNameRequired" xml:space="preserve">
+    <value>Voer een naam in.</value>
+    <comment>Validation</comment>
+  </data>
+  <data name="ValidationCodeRequired" xml:space="preserve">
+    <value>Voer een code of nummer in.</value>
+    <comment>Validation</comment>
+  </data>
+  <data name="ValidationCodeInvalid" xml:space="preserve">
+    <value>De code is niet geldig voor {0}.</value>
+    <comment>{0}: selected code format display name</comment>
+  </data>
+  <data name="SuccessTitle" xml:space="preserve">
+    <value>Succes</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="CardUpdated" xml:space="preserve">
+    <value>Item bijgewerkt!</value>
+    <comment>Save confirmation</comment>
+  </data>
+  <data name="CardSaved" xml:space="preserve">
+    <value>Item opgeslagen!</value>
+    <comment>Save confirmation</comment>
+  </data>
+  <data name="CardSaveErrorTitle" xml:space="preserve">
+    <value>Fout</value>
+    <comment>Currently 'Error' in the Dutch UI</comment>
+  </data>
+  <data name="CardSaveFailed" xml:space="preserve">
+    <value>Kan Item niet opslaan: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardNotFound" xml:space="preserve">
+    <value>Item niet gevonden.</value>
+    <comment>Dialog message</comment>
+  </data>
+  <data name="CardViewAuthentication" xml:space="preserve">
+    <value>Authenticeer om dit item te bekijken</value>
+    <comment>Biometric prompt reason</comment>
+  </data>
+  <data name="AuthenticationRequiredTitle" xml:space="preserve">
+    <value>Authenticatie vereist</value>
+    <comment>Dialog title and page status</comment>
+  </data>
+  <data name="AuthenticationRequiredMessage" xml:space="preserve">
+    <value>Je moet je authenticeren om je item te kunnen bekijken.</value>
+    <comment>Dialog message</comment>
+  </data>
+  <data name="SecurityUnavailableTitle" xml:space="preserve">
+    <value>Beveiliging niet beschikbaar</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="SecurityUnavailableMessage" xml:space="preserve">
+    <value>Dit item is beveiligd, maar je apparaat ondersteunt dit niet. Stel biometrische beveiliging (opnieuw) in op je apparaat.</value>
+    <comment>Dialog message</comment>
+  </data>
+  <data name="AuthenticationFailed" xml:space="preserve">
+    <value>Er ging iets mis bij het authenticeren: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardEditFailed" xml:space="preserve">
+    <value>Item kon niet bewerkt worden: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="SharePrivateCardTitle" xml:space="preserve">
+    <value>Beveiligde kaart delen?</value>
+    <comment>Confirmation title</comment>
+  </data>
+  <data name="SharePrivateCardMessage" xml:space="preserve">
+    <value>De deellink bevat de kaartgegevens voor iedereen met de link. De gedeelde link zelf is niet versleuteld en biometrische beveiliging op je apparaat beschermt de gegevens niet nadat je ze deelt. Toch delen?</value>
+    <comment>Complete message assembled from two literals</comment>
+  </data>
+  <data name="CommonShare" xml:space="preserve">
+    <value>Delen</value>
+    <comment>Dialog option and button</comment>
+  </data>
+  <data name="ShareFailedTitle" xml:space="preserve">
+    <value>Delen mislukt</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="ShareFailed" xml:space="preserve">
+    <value>De kaart kon niet gedeeld worden: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="DeleteCardTitle" xml:space="preserve">
+    <value>Ben je zeker?</value>
+    <comment>Confirmation title</comment>
+  </data>
+  <data name="DeleteCardMessage" xml:space="preserve">
+    <value>Ben je zeker dat je item '{0}' wil verwijderen?</value>
+    <comment>{0}: user-provided item name</comment>
+  </data>
+  <data name="CardDeleteFailed" xml:space="preserve">
+    <value>Item kon niet verwijderd worden: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="FavoriteUpdateFailed" xml:space="preserve">
+    <value>Favoriet kon niet gewijzigd worden: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CodeTypeText" xml:space="preserve">
+    <value>Alleen tekst</value>
+    <comment>Display label; underlying format remains Text</comment>
+  </data>
+  <data name="CodeTypeTextDescription" xml:space="preserve">
+    <value>Geen barcode. Ideaal voor toegangs- of pincodes</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeQr" xml:space="preserve">
+    <value>QR-code</value>
+    <comment>Format display label; underlying enum remains unchanged</comment>
+  </data>
+  <data name="CodeTypeQrDescription" xml:space="preserve">
+    <value>Vierkante code, past bij bijna alles</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCode128" xml:space="preserve">
+    <value>Code 128</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCode128Description" xml:space="preserve">
+    <value>Gangbaar op klantenkaarten (letters en cijfers)</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeEan13" xml:space="preserve">
+    <value>EAN-13</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeEan13Description" xml:space="preserve">
+    <value>Winkelbarcode met 13 cijfers</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeEan8" xml:space="preserve">
+    <value>EAN-8</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeEan8Description" xml:space="preserve">
+    <value>Korte winkelbarcode met 8 cijfers</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCode39" xml:space="preserve">
+    <value>Code 39</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCode39Description" xml:space="preserve">
+    <value>Hoofdletters en cijfers, vaak op lidkaarten</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeUpcA" xml:space="preserve">
+    <value>UPC-A</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeUpcADescription" xml:space="preserve">
+    <value>Amerikaanse winkelbarcode met 12 cijfers</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeUpcE" xml:space="preserve">
+    <value>UPC-E</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeUpcEDescription" xml:space="preserve">
+    <value>Korte Amerikaanse winkelbarcode</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCode93" xml:space="preserve">
+    <value>Code 93</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCode93Description" xml:space="preserve">
+    <value>Compacte barcode met hoofdletters en cijfers</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCodabar" xml:space="preserve">
+    <value>Codabar</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCodabarDescription" xml:space="preserve">
+    <value>Bibliotheek- en lidkaarten</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeItf" xml:space="preserve">
+    <value>ITF</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeItfDescription" xml:space="preserve">
+    <value>Even aantal cijfers, vaak op verpakkingen</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeDataMatrix" xml:space="preserve">
+    <value>Data Matrix</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeDataMatrixDescription" xml:space="preserve">
+    <value>Kleine vierkante code</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypePdf417" xml:space="preserve">
+    <value>PDF417</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypePdf417Description" xml:space="preserve">
+    <value>Brede gestapelde code, bv. tickets</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeRecognized" xml:space="preserve">
+    <value>Herkend formaat</value>
+    <comment>Unknown-format description; format value is not translated</comment>
+  </data>
+  <data name="CodeTypeSample" xml:space="preserve">
+    <value>Voorbeeld</value>
+    <comment>Code preview status</comment>
+  </data>
+  <data name="CodeTypeIncompatible" xml:space="preserve">
+    <value>Past niet bij je code</value>
+    <comment>Code preview status</comment>
+  </data>
+  <data name="WhatsNewVersionTitle" xml:space="preserve">
+    <value>Nieuw in versie {0}</value>
+    <comment>{0}: version number</comment>
+  </data>
+  <data name="SharePayloadTooMuchData" xml:space="preserve">
+    <value>De kaart bevat te veel gegevens om te delen.</value>
+    <comment>InvalidCardPayloadException shown directly in sharing dialog</comment>
+  </data>
+  <data name="SharePayloadTooLarge" xml:space="preserve">
+    <value>De kaart is te groot om veilig te delen.</value>
+    <comment>InvalidCardPayloadException shown directly in sharing dialog</comment>
+  </data>
+  <data name="SharePayloadInvalidCard" xml:space="preserve">
+    <value>De StoreIt-link bevat een ongeldige kaart.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="SharePayloadIncompleteBarcode" xml:space="preserve">
+    <value>De barcodegegevens van de kaart zijn onvolledig.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="SharePayloadInvalidBarcode" xml:space="preserve">
+    <value>De barcode van de kaart is ongeldig.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="SharePayloadCodeCount" xml:space="preserve">
+    <value>Een kaart moet precies één barcode of code bevatten.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>StoreIt</value>
+    <comment>App name and Android tile label; native platform localization may differ from resx</comment>
+  </data>
+  <data name="CameraPermissionDescription" xml:space="preserve">
+    <value>Als je een barcode wil scannen, moet je de app toegang geven tot je camera.</value>
+    <comment>NSCameraUsageDescription; iOS system prompt; localize using platform resources</comment>
+  </data>
+  <data name="FaceIdPermissionDescription" xml:space="preserve">
+    <value>We gebruiken Face ID om je items veilig te beschermen.</value>
+    <comment>NSFaceIDUsageDescription; iOS system prompt; localize using platform resources</comment>
+  </data>
+  <data name="OpenStoreItControlName" xml:space="preserve">
+    <value>StoreIt openen</value>
+    <comment>iOS control and App Intent; current source is English; localize in native extension</comment>
+  </data>
+  <data name="OpenStoreItControlDescription" xml:space="preserve">
+    <value>Open StoreIt om je kaarten te bekijken.</value>
+    <comment>iOS control; current source is English; localize in native extension</comment>
+  </data>
+  <data name="OpenStoreItIntentDescription" xml:space="preserve">
+    <value>Opent de StoreIt-app.</value>
+    <comment>iOS App Intent; current source is English; localize in native extension</comment>
+  </data>
+  <data name="BiometricAuthenticationTitle" xml:space="preserve">
+    <value>Biometrische authenticatie</value>
+    <comment>Native biometric prompt title</comment>
+  </data>
+  <data name="SharedCardShareTitle" xml:space="preserve">
+    <value>StoreIt-kaart delen</value>
+    <comment>Native share sheet title</comment>
+  </data>
+  <data name="SharedCardShareMessage" xml:space="preserve">
+    <value>Ik deel "{0}" met je via StoreIt.</value>
+    <comment>{0}: user-provided card name</comment>
+  </data>
+  <data name="ImportedCardAddedTitle" xml:space="preserve">
+    <value>Kaart toegevoegd</value>
+    <comment>Import success dialog title</comment>
+  </data>
+  <data name="ImportedCardAddedOne" xml:space="preserve">
+    <value>Kaart {0} toegevoegd.</value>
+    <comment>{0}: user-provided card name</comment>
+  </data>
+  <data name="ImportedCardsAddedMany" xml:space="preserve">
+    <value>{0} kaarten toegevoegd.</value>
+    <comment>{0}: number of imported cards; plural form</comment>
+  </data>
+  <data name="SharedCardUpdateRequiredTitle" xml:space="preserve">
+    <value>Update vereist</value>
+    <comment>Import dialog title</comment>
+  </data>
+  <data name="SharedCardUpdateRequiredMessage" xml:space="preserve">
+    <value>Deze gedeelde kaart gebruikt een nieuwere versie. Update StoreIt om de kaart te importeren.</value>
+    <comment>Import dialog message</comment>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Importeren mislukt</value>
+    <comment>Import dialog title</comment>
+  </data>
+  <data name="InvalidSharedCardMessage" xml:space="preserve">
+    <value>Deze StoreIt-link is ongeldig of beschadigd. Er is niets toegevoegd.</value>
+    <comment>Import dialog message; technical exception is not displayed</comment>
+  </data>
+  <data name="CardImportRetryMessage" xml:space="preserve">
+    <value>De kaart kon niet worden toegevoegd. Probeer het opnieuw.</value>
+    <comment>Import dialog message</comment>
+  </data>
+  <data name="CardViewNavigationFailed" xml:space="preserve">
+    <value>De kaartweergave kon niet geopend of gesloten worden.</value>
+    <comment>Exception text can be displayed via ex.Message; localization requires explicit error mapping</comment>
+  </data>
+  <data name="MyItemsTabTitle" xml:space="preserve">
+    <value>Mijn Items</value>
+    <comment>Shell tab</comment>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Instellingen</value>
+    <comment>Shell tab and page title</comment>
+  </data>
+  <data name="MyCardsTitle" xml:space="preserve">
+    <value>Mijn Kaarten</value>
+    <comment>Page title</comment>
+  </data>
+  <data name="ChooseSortOrderDescription" xml:space="preserve">
+    <value>Sorteervolgorde kiezen</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="NoCardsFound" xml:space="preserve">
+    <value>Geen klantenkaarten gevonden</value>
+    <comment>Empty state</comment>
+  </data>
+  <data name="AddFirstCardPrompt" xml:space="preserve">
+    <value>Tik op de + knop om je eerste kaart toe te voegen</value>
+    <comment>Empty state</comment>
+  </data>
+  <data name="ToggleFavoriteDescription" xml:space="preserve">
+    <value>Toggle favoriet</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="ToggleFavoriteHint" xml:space="preserve">
+    <value>Tap om favoriet te maken of te verwijderen</value>
+    <comment>SemanticProperties.Hint</comment>
+  </data>
+  <data name="LastUsedDate" xml:space="preserve">
+    <value>Laatst gebruikt: {0:dd MMM yyyy}</value>
+    <comment>{0}: last-used date; existing explicit date format, culture policy to be decided</comment>
+  </data>
+  <data name="SettingsDescription" xml:space="preserve">
+    <value>Pas de app aan naar jouw voorkeur</value>
+    <comment>Settings introduction</comment>
+  </data>
+  <data name="ThemeSectionTitle" xml:space="preserve">
+    <value>Thema</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="ChooseAppearanceDescription" xml:space="preserve">
+    <value>Kies het uiterlijk van de app</value>
+    <comment>Settings explanation</comment>
+  </data>
+  <data name="FollowDeviceTheme" xml:space="preserve">
+    <value>Apparaat volgen</value>
+    <comment>Theme option; stored value is not translated</comment>
+  </data>
+  <data name="UseSystemSettingDescription" xml:space="preserve">
+    <value>Gebruikt de systeeminstelling</value>
+    <comment>Theme option explanation</comment>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Licht thema</value>
+    <comment>Theme option</comment>
+  </data>
+  <data name="LightThemeDescription" xml:space="preserve">
+    <value>Lichte achtergrond met donkere tekst</value>
+    <comment>Theme option explanation</comment>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Donker thema</value>
+    <comment>Theme option</comment>
+  </data>
+  <data name="DarkThemeDescription" xml:space="preserve">
+    <value>Donkere achtergrond met lichte tekst</value>
+    <comment>Theme option explanation</comment>
+  </data>
+  <data name="HintsSectionTitle" xml:space="preserve">
+    <value>Hints</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="DisableHintsDescription" xml:space="preserve">
+    <value>Schakel dit uit om geen hints meer te zien</value>
+    <comment>Settings explanation</comment>
+  </data>
+  <data name="ContactFeedbackTitle" xml:space="preserve">
+    <value>Contact &amp; feedback</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="ContactFeedbackPrompt" xml:space="preserve">
+    <value>Een vraag, idee of feedback?</value>
+    <comment>Settings explanation</comment>
+  </data>
+  <data name="AboutStoreItLink" xml:space="preserve">
+    <value>Over StoreIt  ↗</value>
+    <comment>Link label</comment>
+  </data>
+  <data name="AboutAppTitle" xml:space="preserve">
+    <value>Over de app</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="AppVersionDisplay" xml:space="preserve">
+    <value>{0} v{1}</value>
+    <comment>Combined display currently split into app name, literal ' v', and version; {0}: app name, {1}: version</comment>
+  </data>
+  <data name="BuiltWithLoveInBelgium" xml:space="preserve">
+    <value>Met ❤️ gemaakt in België</value>
+    <comment>Currently English in the Dutch UI</comment>
+  </data>
+  <data name="ScanBarcodeTitle" xml:space="preserve">
+    <value>Scan je barcode</value>
+    <comment>Page title</comment>
+  </data>
+  <data name="BarcodeFrameInstruction" xml:space="preserve">
+    <value>Houd de barcode binnen het kader</value>
+    <comment>Scanning instruction</comment>
+  </data>
+  <data name="ScanCardDescription" xml:space="preserve">
+    <value>Kaart scannen</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="NameRequiredLabel" xml:space="preserve">
+    <value>Naam *</value>
+    <comment>Required field label</comment>
+  </data>
+  <data name="NamePlaceholder" xml:space="preserve">
+    <value>Bijv. Albert Heijn</value>
+    <comment>Entry placeholder</comment>
+  </data>
+  <data name="CodeOrNumberRequiredLabel" xml:space="preserve">
+    <value>Code of nummer *</value>
+    <comment>Required field label</comment>
+  </data>
+  <data name="CodePlaceholder" xml:space="preserve">
+    <value>Bijv. 123456789 of ABC-123</value>
+    <comment>Entry placeholder</comment>
+  </data>
+  <data name="CodeEntryInstruction" xml:space="preserve">
+    <value>Typ je code of scan de barcode. Het herkende formaat wordt automatisch overgenomen.</value>
+    <comment>Entry instruction</comment>
+  </data>
+  <data name="ScanBarcodeDescription" xml:space="preserve">
+    <value>Barcode scannen</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="CodeTypeLabel" xml:space="preserve">
+    <value>Type Code</value>
+    <comment>Field label</comment>
+  </data>
+  <data name="CodeTypeSelectionInstruction" xml:space="preserve">
+    <value>Swipe om te kiezen hoe je code getoond wordt. Enkel types die passen bij je code worden getoond.</value>
+    <comment>Code selection instruction</comment>
+  </data>
+  <data name="DescriptionOptionalLabel" xml:space="preserve">
+    <value>Beschrijving (optioneel)</value>
+    <comment>Field label</comment>
+  </data>
+  <data name="DescriptionPlaceholder" xml:space="preserve">
+    <value>Bijv. Hoofdkaart gezin</value>
+    <comment>Entry placeholder</comment>
+  </data>
+  <data name="ColorLabel" xml:space="preserve">
+    <value>Kleur</value>
+    <comment>Field label; color names also feed SemanticProperties.Description at line 207</comment>
+  </data>
+  <data name="PrivateItemLabel" xml:space="preserve">
+    <value>Privé item</value>
+    <comment>Field label</comment>
+  </data>
+  <data name="PrivateItemAuthenticationDescription" xml:space="preserve">
+    <value>Privé items vereisen biometrische authenticatie om te bekijken</value>
+    <comment>Field explanation</comment>
+  </data>
+  <data name="InvalidBarcodeFormat" xml:space="preserve">
+    <value>❌ Ongeldig formaat</value>
+    <comment>Barcode preview error</comment>
+  </data>
+  <data name="CardSheetTitle" xml:space="preserve">
+    <value>Kaart</value>
+    <comment>Card view title</comment>
+  </data>
+  <data name="AddToFavoritesDescription" xml:space="preserve">
+    <value>Toevoegen aan favorieten</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="RemoveFromFavoritesDescription" xml:space="preserve">
+    <value>Verwijderen uit favorieten</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="ZoomHint" xml:space="preserve">
+    <value>Tik om te zoomen</value>
+    <comment>Hint</comment>
+  </data>
+  <data name="CopyCodeHint" xml:space="preserve">
+    <value>Tik om de code te kopiëren</value>
+    <comment>Hint</comment>
+  </data>
+  <data name="CodeCopiedHint" xml:space="preserve">
+    <value>Code gekopieerd</value>
+    <comment>Hint</comment>
+  </data>
+  <data name="ManageCardHeading" xml:space="preserve">
+    <value>KAART BEHEREN</value>
+    <comment>Section heading</comment>
+  </data>
+  <data name="EditCardButton" xml:space="preserve">
+    <value>Bewerken</value>
+    <comment>Button</comment>
+  </data>
+  <data name="EditCardDescription" xml:space="preserve">
+    <value>Kaart bewerken</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="ShareCardDescription" xml:space="preserve">
+    <value>Kaart delen</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="DeleteCardButton" xml:space="preserve">
+    <value>Verwijderen</value>
+    <comment>Button</comment>
+  </data>
+  <data name="DeleteCardDescription" xml:space="preserve">
+    <value>Kaart verwijderen</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="SharingFeatureHeading" xml:space="preserve">
+    <value>Je kaarten en codes, eenvoudig delen!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingInstructions" xml:space="preserve">
+    <value>Open een kaart of code en tik op 'Delen'. Verstuur de link via je favoriete berichtenapp. De ontvanger opent de link om de kaart of code in StoreIt te bewaren.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingInstallHelp" xml:space="preserve">
+    <value>Nog geen StoreIt? De deelpagina helpt de ontvanger om de app te installeren.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingCopyExplanation" xml:space="preserve">
+    <value>Je deelt een kopie van dat moment, geen blijvende koppeling. Jullie kaarten staan elk op jullie eigen toestel. Wijzigingen worden niet gesynchroniseerd: deel opnieuw als er iets verandert.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingPrivacyWarning" xml:space="preserve">
+    <value>Iedereen met de link kan de gedeelde gegevens ontvangen. Deel de link dus alleen met mensen die je vertrouwt.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="ShareIconDescription" xml:space="preserve">
+    <value>Deelicoon</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="QuickLaunchHeading" xml:space="preserve">
+    <value>StoreIt nooit meer zoeken tussen al jouw apps!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="QuickLaunchInstructionsIOS" xml:space="preserve">
+    <value>Open het Bedieningspaneel (Control Center) door vanaf de rechterbovenhoek omlaag te vegen. Voeg daar de 'Open StoreIt'-Control toe, of zet die op je toegangsscherm. Zo heb je StoreIt altijd snel bij de hand!</value>
+    <comment>What's New; iOS; update the control name consistently if native localization is implemented</comment>
+  </data>
+  <data name="QuickLaunchInstructionsAndroid" xml:space="preserve">
+    <value>Veeg vanaf de bovenkant omlaag om Snelle instellingen (Quick Settings) te openen. Tik op Bewerken (potlood-icoon) en voeg de StoreIt-tegel toe. Zo heb je StoreIt altijd snel bij de hand!</value>
+    <comment>What's New; Android</comment>
+  </data>
+  <data name="Version200Heading" xml:space="preserve">
+    <value>🥳 Versie 2.0 is hier!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200Subtitle" xml:space="preserve">
+    <value>Zelfde app, nieuw design!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200NewLogo" xml:space="preserve">
+    <value>✅ Nieuwe app logo.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200InterfaceRedesign" xml:space="preserve">
+    <value>✅ Make-over van de gebruikersinterface.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200EasierToUse" xml:space="preserve">
+    <value>✅ Makkelijker in gebruik!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200FutureUpdates" xml:space="preserve">
+    <value>✅ Klaar voor toekomstige nieuwigheden.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SortingFeatureHeading" xml:space="preserve">
+    <value>↕️ Sorteer je items</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SortingOptionsDescription" xml:space="preserve">
+    <value>✅ Kies hoe je items geordend worden: laatst gebruikt of op naam.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="FavoritesStayOnTop" xml:space="preserve">
+    <value>✅ Favorieten blijven altijd bovenaan.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="OpenSortButtonInstruction" xml:space="preserve">
+    <value>✅ Open het via de knop 'Sorteren' bovenaan.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="BiometricSecurityHeading" xml:space="preserve">
+    <value>🔐 Biometrische beveiliging voor privé items *</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="MarkCardsPrivateDescription" xml:space="preserve">
+    <value>✅ Je kunt nu kaarten als privé markeren.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="BiometricAccessDescription" xml:space="preserve">
+    <value>✅ Alleen jij kunt deze kaarten openen met gezicht of vingerafdruk.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SetCardPrivacyDescription" xml:space="preserve">
+    <value>✅ Toggle de privacy bij het aanmaken of bewerken van een kaart.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="BiometricAvailabilityFootnote" xml:space="preserve">
+    <value>* Enkel beschikbaar wanneer jouw toestel dit ondersteunt</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Sluiten</value>
+    <comment>What's New button</comment>
+  </data>
+  <data name="HideWhatsNewButton" xml:space="preserve">
+    <value>Niet meer tonen</value>
+    <comment>What's New button</comment>
+  </data>
+</root>

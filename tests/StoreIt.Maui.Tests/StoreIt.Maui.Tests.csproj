@@ -27,4 +27,8 @@
     <ProjectReference Include="..\..\src\StoreIt.Sharing\StoreIt.Sharing.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="../../docs/localization-inventory.csv" LogicalName="localization-inventory.csv" />
+  </ItemGroup>
+
 </Project>

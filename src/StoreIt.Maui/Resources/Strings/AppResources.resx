@@ -1,0 +1,759 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CommonOK" xml:space="preserve">
+    <value>OK</value>
+    <comment>Dialog confirmation; also used in other alerts</comment>
+  </data>
+  <data name="CommonError" xml:space="preserve">
+    <value>Error</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="CommonOops" xml:space="preserve">
+    <value>Oops...</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Dialog option and biometric prompt</comment>
+  </data>
+  <data name="CommonYes" xml:space="preserve">
+    <value>Yes</value>
+    <comment>Dialog option</comment>
+  </data>
+  <data name="CommonNo" xml:space="preserve">
+    <value>No</value>
+    <comment>Dialog option</comment>
+  </data>
+  <data name="SortTitle" xml:space="preserve">
+    <value>Sort by</value>
+    <comment>Selection dialog</comment>
+  </data>
+  <data name="SortLastAccessed" xml:space="preserve">
+    <value>Last used</value>
+    <comment>CardSortMode.LastAccessed; do not translate the stored value</comment>
+  </data>
+  <data name="SortNameAscending" xml:space="preserve">
+    <value>Name (A-Z)</value>
+    <comment>CardSortMode.NameAscending; do not translate the stored value</comment>
+  </data>
+  <data name="SortNameDescending" xml:space="preserve">
+    <value>Name (Z-A)</value>
+    <comment>CardSortMode.NameDescending; do not translate the stored value</comment>
+  </data>
+  <data name="CardsLoadFailed" xml:space="preserve">
+    <value>Your items could not be loaded: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardViewOpenFailed" xml:space="preserve">
+    <value>The card view could not be opened: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="AddCardTitle" xml:space="preserve">
+    <value>New Item</value>
+    <comment>Page title</comment>
+  </data>
+  <data name="AddCardSubtitle" xml:space="preserve">
+    <value>Add new item</value>
+    <comment>Page subtitle</comment>
+  </data>
+  <data name="EditCardTitle" xml:space="preserve">
+    <value>Edit item</value>
+    <comment>Page title and subtitle</comment>
+  </data>
+  <data name="ColorOrange" xml:space="preserve">
+    <value>Orange</value>
+    <comment>Display name for color #FF6B35; do not translate the stored value</comment>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blue</value>
+    <comment>Display name for color #2196F3</comment>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Green</value>
+    <comment>Display name for color #4CAF50</comment>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Red</value>
+    <comment>Display name for color #F44336</comment>
+  </data>
+  <data name="ColorPurple" xml:space="preserve">
+    <value>Purple</value>
+    <comment>Display name for color #9C27B0</comment>
+  </data>
+  <data name="ColorTeal" xml:space="preserve">
+    <value>Teal</value>
+    <comment>Display name for color #009688</comment>
+  </data>
+  <data name="ColorIndigo" xml:space="preserve">
+    <value>Indigo</value>
+    <comment>Display name for color #3F51B5</comment>
+  </data>
+  <data name="ColorPink" xml:space="preserve">
+    <value>Pink</value>
+    <comment>Display name for color #E91E63</comment>
+  </data>
+  <data name="CardLoadFailed" xml:space="preserve">
+    <value>The item could not be loaded: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardPrivacyChangeAuthentication" xml:space="preserve">
+    <value>Authenticate to change the privacy setting.</value>
+    <comment>Biometric prompt reason</comment>
+  </data>
+  <data name="ValidationTitle" xml:space="preserve">
+    <value>Validation</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="ValidationNameRequired" xml:space="preserve">
+    <value>Enter a name.</value>
+    <comment>Validation</comment>
+  </data>
+  <data name="ValidationCodeRequired" xml:space="preserve">
+    <value>Enter a code or number.</value>
+    <comment>Validation</comment>
+  </data>
+  <data name="ValidationCodeInvalid" xml:space="preserve">
+    <value>The code is not valid for {0}.</value>
+    <comment>{0}: selected code format display name</comment>
+  </data>
+  <data name="SuccessTitle" xml:space="preserve">
+    <value>Success</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="CardUpdated" xml:space="preserve">
+    <value>Item updated!</value>
+    <comment>Save confirmation</comment>
+  </data>
+  <data name="CardSaved" xml:space="preserve">
+    <value>Item saved!</value>
+    <comment>Save confirmation</comment>
+  </data>
+  <data name="CardSaveErrorTitle" xml:space="preserve">
+    <value>Error</value>
+    <comment>Currently 'Error' in the Dutch UI</comment>
+  </data>
+  <data name="CardSaveFailed" xml:space="preserve">
+    <value>Could not save item: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardNotFound" xml:space="preserve">
+    <value>Item not found.</value>
+    <comment>Dialog message</comment>
+  </data>
+  <data name="CardViewAuthentication" xml:space="preserve">
+    <value>Authenticate to view this item</value>
+    <comment>Biometric prompt reason</comment>
+  </data>
+  <data name="AuthenticationRequiredTitle" xml:space="preserve">
+    <value>Authentication required</value>
+    <comment>Dialog title and page status</comment>
+  </data>
+  <data name="AuthenticationRequiredMessage" xml:space="preserve">
+    <value>You need to authenticate to view your item.</value>
+    <comment>Dialog message</comment>
+  </data>
+  <data name="SecurityUnavailableTitle" xml:space="preserve">
+    <value>Security unavailable</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="SecurityUnavailableMessage" xml:space="preserve">
+    <value>This item is protected, but your device does not support this. Set up biometric security on your device again.</value>
+    <comment>Dialog message</comment>
+  </data>
+  <data name="AuthenticationFailed" xml:space="preserve">
+    <value>Something went wrong during authentication: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CardEditFailed" xml:space="preserve">
+    <value>The item could not be edited: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="SharePrivateCardTitle" xml:space="preserve">
+    <value>Share protected card?</value>
+    <comment>Confirmation title</comment>
+  </data>
+  <data name="SharePrivateCardMessage" xml:space="preserve">
+    <value>Anyone with the sharing link can access the card details. The link itself is not encrypted, and biometric security on your device does not protect the data after you share it. Share anyway?</value>
+    <comment>Complete message assembled from two literals</comment>
+  </data>
+  <data name="CommonShare" xml:space="preserve">
+    <value>Share</value>
+    <comment>Dialog option and button</comment>
+  </data>
+  <data name="ShareFailedTitle" xml:space="preserve">
+    <value>Sharing failed</value>
+    <comment>Dialog title</comment>
+  </data>
+  <data name="ShareFailed" xml:space="preserve">
+    <value>The card could not be shared: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="DeleteCardTitle" xml:space="preserve">
+    <value>Are you sure?</value>
+    <comment>Confirmation title</comment>
+  </data>
+  <data name="DeleteCardMessage" xml:space="preserve">
+    <value>Are you sure you want to delete your item '{0}'?</value>
+    <comment>{0}: user-provided item name</comment>
+  </data>
+  <data name="CardDeleteFailed" xml:space="preserve">
+    <value>The item could not be deleted: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="FavoriteUpdateFailed" xml:space="preserve">
+    <value>The favorite could not be changed: {0}</value>
+    <comment>{0}: raw exception message; not itself translatable</comment>
+  </data>
+  <data name="CodeTypeText" xml:space="preserve">
+    <value>Text only</value>
+    <comment>Display label; underlying format remains Text</comment>
+  </data>
+  <data name="CodeTypeTextDescription" xml:space="preserve">
+    <value>No barcode. Ideal for access codes or PINs</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeQr" xml:space="preserve">
+    <value>QR code</value>
+    <comment>Format display label; underlying enum remains unchanged</comment>
+  </data>
+  <data name="CodeTypeQrDescription" xml:space="preserve">
+    <value>Square code, suitable for almost anything</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCode128" xml:space="preserve">
+    <value>Code 128</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCode128Description" xml:space="preserve">
+    <value>Common on loyalty cards (letters and numbers)</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeEan13" xml:space="preserve">
+    <value>EAN-13</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeEan13Description" xml:space="preserve">
+    <value>Retail barcode with 13 digits</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeEan8" xml:space="preserve">
+    <value>EAN-8</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeEan8Description" xml:space="preserve">
+    <value>Short retail barcode with 8 digits</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCode39" xml:space="preserve">
+    <value>Code 39</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCode39Description" xml:space="preserve">
+    <value>Uppercase letters and numbers, often used on membership cards</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeUpcA" xml:space="preserve">
+    <value>UPC-A</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeUpcADescription" xml:space="preserve">
+    <value>American retail barcode with 12 digits</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeUpcE" xml:space="preserve">
+    <value>UPC-E</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeUpcEDescription" xml:space="preserve">
+    <value>Short American retail barcode</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCode93" xml:space="preserve">
+    <value>Code 93</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCode93Description" xml:space="preserve">
+    <value>Compact barcode with uppercase letters and numbers</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeCodabar" xml:space="preserve">
+    <value>Codabar</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeCodabarDescription" xml:space="preserve">
+    <value>Library and membership cards</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeItf" xml:space="preserve">
+    <value>ITF</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeItfDescription" xml:space="preserve">
+    <value>Even number of digits, often used on packaging</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeDataMatrix" xml:space="preserve">
+    <value>Data Matrix</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypeDataMatrixDescription" xml:space="preserve">
+    <value>Small square code</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypePdf417" xml:space="preserve">
+    <value>PDF417</value>
+    <comment>Format display label</comment>
+  </data>
+  <data name="CodeTypePdf417Description" xml:space="preserve">
+    <value>Wide stacked code, e.g. tickets</value>
+    <comment>Format description</comment>
+  </data>
+  <data name="CodeTypeRecognized" xml:space="preserve">
+    <value>Recognized format</value>
+    <comment>Unknown-format description; format value is not translated</comment>
+  </data>
+  <data name="CodeTypeSample" xml:space="preserve">
+    <value>Sample</value>
+    <comment>Code preview status</comment>
+  </data>
+  <data name="CodeTypeIncompatible" xml:space="preserve">
+    <value>Does not match your code</value>
+    <comment>Code preview status</comment>
+  </data>
+  <data name="WhatsNewVersionTitle" xml:space="preserve">
+    <value>New in version {0}</value>
+    <comment>{0}: version number</comment>
+  </data>
+  <data name="SharePayloadTooMuchData" xml:space="preserve">
+    <value>The card contains too much data to share.</value>
+    <comment>InvalidCardPayloadException shown directly in sharing dialog</comment>
+  </data>
+  <data name="SharePayloadTooLarge" xml:space="preserve">
+    <value>The card is too large to share safely.</value>
+    <comment>InvalidCardPayloadException shown directly in sharing dialog</comment>
+  </data>
+  <data name="SharePayloadInvalidCard" xml:space="preserve">
+    <value>The StoreIt link contains an invalid card.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="SharePayloadIncompleteBarcode" xml:space="preserve">
+    <value>The card's barcode data is incomplete.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="SharePayloadInvalidBarcode" xml:space="preserve">
+    <value>The card's barcode is invalid.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="SharePayloadCodeCount" xml:space="preserve">
+    <value>A card must contain exactly one barcode or code.</value>
+    <comment>Validation also runs during sharing; exception shown directly</comment>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>StoreIt</value>
+    <comment>App name and Android tile label; native platform localization may differ from resx</comment>
+  </data>
+  <data name="CameraPermissionDescription" xml:space="preserve">
+    <value>The app needs camera access to scan a barcode.</value>
+    <comment>NSCameraUsageDescription; iOS system prompt; localize using platform resources</comment>
+  </data>
+  <data name="FaceIdPermissionDescription" xml:space="preserve">
+    <value>We use Face ID to keep your items secure.</value>
+    <comment>NSFaceIDUsageDescription; iOS system prompt; localize using platform resources</comment>
+  </data>
+  <data name="OpenStoreItControlName" xml:space="preserve">
+    <value>Open StoreIt</value>
+    <comment>iOS control and App Intent; current source is English; localize in native extension</comment>
+  </data>
+  <data name="OpenStoreItControlDescription" xml:space="preserve">
+    <value>Open StoreIt to see your cards.</value>
+    <comment>iOS control; current source is English; localize in native extension</comment>
+  </data>
+  <data name="OpenStoreItIntentDescription" xml:space="preserve">
+    <value>Opens the StoreIt app.</value>
+    <comment>iOS App Intent; current source is English; localize in native extension</comment>
+  </data>
+  <data name="BiometricAuthenticationTitle" xml:space="preserve">
+    <value>Biometric authentication</value>
+    <comment>Native biometric prompt title</comment>
+  </data>
+  <data name="SharedCardShareTitle" xml:space="preserve">
+    <value>Share StoreIt card</value>
+    <comment>Native share sheet title</comment>
+  </data>
+  <data name="SharedCardShareMessage" xml:space="preserve">
+    <value>I'm sharing "{0}" with you via StoreIt.</value>
+    <comment>{0}: user-provided card name</comment>
+  </data>
+  <data name="ImportedCardAddedTitle" xml:space="preserve">
+    <value>Card added</value>
+    <comment>Import success dialog title</comment>
+  </data>
+  <data name="ImportedCardAddedOne" xml:space="preserve">
+    <value>Card {0} added.</value>
+    <comment>{0}: user-provided card name</comment>
+  </data>
+  <data name="ImportedCardsAddedMany" xml:space="preserve">
+    <value>{0} cards added.</value>
+    <comment>{0}: number of imported cards; plural form</comment>
+  </data>
+  <data name="SharedCardUpdateRequiredTitle" xml:space="preserve">
+    <value>Update required</value>
+    <comment>Import dialog title</comment>
+  </data>
+  <data name="SharedCardUpdateRequiredMessage" xml:space="preserve">
+    <value>This shared card uses a newer version. Update StoreIt to import it.</value>
+    <comment>Import dialog message</comment>
+  </data>
+  <data name="ImportFailedTitle" xml:space="preserve">
+    <value>Import failed</value>
+    <comment>Import dialog title</comment>
+  </data>
+  <data name="InvalidSharedCardMessage" xml:space="preserve">
+    <value>This StoreIt link is invalid or damaged. Nothing was added.</value>
+    <comment>Import dialog message; technical exception is not displayed</comment>
+  </data>
+  <data name="CardImportRetryMessage" xml:space="preserve">
+    <value>The card could not be added. Please try again.</value>
+    <comment>Import dialog message</comment>
+  </data>
+  <data name="CardViewNavigationFailed" xml:space="preserve">
+    <value>The card view could not be opened or closed.</value>
+    <comment>Exception text can be displayed via ex.Message; localization requires explicit error mapping</comment>
+  </data>
+  <data name="MyItemsTabTitle" xml:space="preserve">
+    <value>My Items</value>
+    <comment>Shell tab</comment>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Shell tab and page title</comment>
+  </data>
+  <data name="MyCardsTitle" xml:space="preserve">
+    <value>My Cards</value>
+    <comment>Page title</comment>
+  </data>
+  <data name="ChooseSortOrderDescription" xml:space="preserve">
+    <value>Choose sort order</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="NoCardsFound" xml:space="preserve">
+    <value>No customer cards found</value>
+    <comment>Empty state</comment>
+  </data>
+  <data name="AddFirstCardPrompt" xml:space="preserve">
+    <value>Tap the + button to add your first card</value>
+    <comment>Empty state</comment>
+  </data>
+  <data name="ToggleFavoriteDescription" xml:space="preserve">
+    <value>Toggle favorite</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="ToggleFavoriteHint" xml:space="preserve">
+    <value>Tap to add or remove from favorites</value>
+    <comment>SemanticProperties.Hint</comment>
+  </data>
+  <data name="LastUsedDate" xml:space="preserve">
+    <value>Last used: {0:dd MMM yyyy}</value>
+    <comment>{0}: last-used date; existing explicit date format, culture policy to be decided</comment>
+  </data>
+  <data name="SettingsDescription" xml:space="preserve">
+    <value>Customize the app to your preference</value>
+    <comment>Settings introduction</comment>
+  </data>
+  <data name="ThemeSectionTitle" xml:space="preserve">
+    <value>Theme</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="ChooseAppearanceDescription" xml:space="preserve">
+    <value>Choose the app's appearance</value>
+    <comment>Settings explanation</comment>
+  </data>
+  <data name="FollowDeviceTheme" xml:space="preserve">
+    <value>Follow device</value>
+    <comment>Theme option; stored value is not translated</comment>
+  </data>
+  <data name="UseSystemSettingDescription" xml:space="preserve">
+    <value>Uses the system setting</value>
+    <comment>Theme option explanation</comment>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light theme</value>
+    <comment>Theme option</comment>
+  </data>
+  <data name="LightThemeDescription" xml:space="preserve">
+    <value>Light background with dark text</value>
+    <comment>Theme option explanation</comment>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Dark theme</value>
+    <comment>Theme option</comment>
+  </data>
+  <data name="DarkThemeDescription" xml:space="preserve">
+    <value>Dark background with light text</value>
+    <comment>Theme option explanation</comment>
+  </data>
+  <data name="HintsSectionTitle" xml:space="preserve">
+    <value>Hints</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="DisableHintsDescription" xml:space="preserve">
+    <value>Turn this off to stop seeing hints</value>
+    <comment>Settings explanation</comment>
+  </data>
+  <data name="ContactFeedbackTitle" xml:space="preserve">
+    <value>Contact &amp; feedback</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="ContactFeedbackPrompt" xml:space="preserve">
+    <value>A question, idea, or feedback?</value>
+    <comment>Settings explanation</comment>
+  </data>
+  <data name="AboutStoreItLink" xml:space="preserve">
+    <value>About StoreIt  ↗</value>
+    <comment>Link label</comment>
+  </data>
+  <data name="AboutAppTitle" xml:space="preserve">
+    <value>About the app</value>
+    <comment>Settings section</comment>
+  </data>
+  <data name="AppVersionDisplay" xml:space="preserve">
+    <value>{0} v{1}</value>
+    <comment>Combined display currently split into app name, literal ' v', and version; {0}: app name, {1}: version</comment>
+  </data>
+  <data name="BuiltWithLoveInBelgium" xml:space="preserve">
+    <value>Built with ❤️ in Belgium</value>
+    <comment>Currently English in the Dutch UI</comment>
+  </data>
+  <data name="ScanBarcodeTitle" xml:space="preserve">
+    <value>Scan your barcode</value>
+    <comment>Page title</comment>
+  </data>
+  <data name="BarcodeFrameInstruction" xml:space="preserve">
+    <value>Keep the barcode inside the frame</value>
+    <comment>Scanning instruction</comment>
+  </data>
+  <data name="ScanCardDescription" xml:space="preserve">
+    <value>Scan card</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="NameRequiredLabel" xml:space="preserve">
+    <value>Name *</value>
+    <comment>Required field label</comment>
+  </data>
+  <data name="NamePlaceholder" xml:space="preserve">
+    <value>E.g. Albert Heijn</value>
+    <comment>Entry placeholder</comment>
+  </data>
+  <data name="CodeOrNumberRequiredLabel" xml:space="preserve">
+    <value>Code or number *</value>
+    <comment>Required field label</comment>
+  </data>
+  <data name="CodePlaceholder" xml:space="preserve">
+    <value>E.g. 123456789 or ABC-123</value>
+    <comment>Entry placeholder</comment>
+  </data>
+  <data name="CodeEntryInstruction" xml:space="preserve">
+    <value>Enter your code or scan the barcode. The recognized format will be applied automatically.</value>
+    <comment>Entry instruction</comment>
+  </data>
+  <data name="ScanBarcodeDescription" xml:space="preserve">
+    <value>Scan barcode</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="CodeTypeLabel" xml:space="preserve">
+    <value>Code type</value>
+    <comment>Field label</comment>
+  </data>
+  <data name="CodeTypeSelectionInstruction" xml:space="preserve">
+    <value>Swipe to choose how your code is displayed. Only types that match your code are shown.</value>
+    <comment>Code selection instruction</comment>
+  </data>
+  <data name="DescriptionOptionalLabel" xml:space="preserve">
+    <value>Description (optional)</value>
+    <comment>Field label</comment>
+  </data>
+  <data name="DescriptionPlaceholder" xml:space="preserve">
+    <value>E.g. Main family card</value>
+    <comment>Entry placeholder</comment>
+  </data>
+  <data name="ColorLabel" xml:space="preserve">
+    <value>Color</value>
+    <comment>Field label; color names also feed SemanticProperties.Description at line 207</comment>
+  </data>
+  <data name="PrivateItemLabel" xml:space="preserve">
+    <value>Private item</value>
+    <comment>Field label</comment>
+  </data>
+  <data name="PrivateItemAuthenticationDescription" xml:space="preserve">
+    <value>Private items require biometric authentication to view</value>
+    <comment>Field explanation</comment>
+  </data>
+  <data name="InvalidBarcodeFormat" xml:space="preserve">
+    <value>❌ Invalid format</value>
+    <comment>Barcode preview error</comment>
+  </data>
+  <data name="CardSheetTitle" xml:space="preserve">
+    <value>Card</value>
+    <comment>Card view title</comment>
+  </data>
+  <data name="AddToFavoritesDescription" xml:space="preserve">
+    <value>Add to favorites</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="RemoveFromFavoritesDescription" xml:space="preserve">
+    <value>Remove from favorites</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="ZoomHint" xml:space="preserve">
+    <value>Tap to zoom</value>
+    <comment>Hint</comment>
+  </data>
+  <data name="CopyCodeHint" xml:space="preserve">
+    <value>Tap to copy the code</value>
+    <comment>Hint</comment>
+  </data>
+  <data name="CodeCopiedHint" xml:space="preserve">
+    <value>Code copied</value>
+    <comment>Hint</comment>
+  </data>
+  <data name="ManageCardHeading" xml:space="preserve">
+    <value>MANAGE CARD</value>
+    <comment>Section heading</comment>
+  </data>
+  <data name="EditCardButton" xml:space="preserve">
+    <value>Edit</value>
+    <comment>Button</comment>
+  </data>
+  <data name="EditCardDescription" xml:space="preserve">
+    <value>Edit card</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="ShareCardDescription" xml:space="preserve">
+    <value>Share card</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="DeleteCardButton" xml:space="preserve">
+    <value>Delete</value>
+    <comment>Button</comment>
+  </data>
+  <data name="DeleteCardDescription" xml:space="preserve">
+    <value>Delete card</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="SharingFeatureHeading" xml:space="preserve">
+    <value>Easily share your cards and codes!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingInstructions" xml:space="preserve">
+    <value>Open a card or code and tap 'Share'. Send the link using your favorite messaging app. The recipient opens the link to save the card or code in StoreIt.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingInstallHelp" xml:space="preserve">
+    <value>Don't have StoreIt yet? The sharing page helps the recipient install the app.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingCopyExplanation" xml:space="preserve">
+    <value>You share a copy as it is at that moment, not a permanent link. Your cards are stored on your own devices. Changes are not synchronized; share again if anything changes.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SharingPrivacyWarning" xml:space="preserve">
+    <value>Anyone with the link can receive the shared data. Only share the link with people you trust.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="ShareIconDescription" xml:space="preserve">
+    <value>Share icon</value>
+    <comment>SemanticProperties.Description</comment>
+  </data>
+  <data name="QuickLaunchHeading" xml:space="preserve">
+    <value>Never search for StoreIt among all your apps again!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="QuickLaunchInstructionsIOS" xml:space="preserve">
+    <value>Open Control Center by swiping down from the top-right corner. Add the 'Open StoreIt' control there, or put it on your Lock Screen. StoreIt will always be close at hand!</value>
+    <comment>What's New; iOS; update the control name consistently if native localization is implemented</comment>
+  </data>
+  <data name="QuickLaunchInstructionsAndroid" xml:space="preserve">
+    <value>Swipe down from the top to open Quick Settings. Tap Edit (pencil icon) and add the StoreIt tile. StoreIt will always be close at hand!</value>
+    <comment>What's New; Android</comment>
+  </data>
+  <data name="Version200Heading" xml:space="preserve">
+    <value>🥳 Version 2.0 is here!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200Subtitle" xml:space="preserve">
+    <value>Same app, new design!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200NewLogo" xml:space="preserve">
+    <value>✅ New app logo.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200InterfaceRedesign" xml:space="preserve">
+    <value>✅ User interface redesign.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200EasierToUse" xml:space="preserve">
+    <value>✅ Easier to use!</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="Version200FutureUpdates" xml:space="preserve">
+    <value>✅ Ready for future updates.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SortingFeatureHeading" xml:space="preserve">
+    <value>↕️ Sort your items</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SortingOptionsDescription" xml:space="preserve">
+    <value>✅ Choose how your items are sorted: by last used or by name.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="FavoritesStayOnTop" xml:space="preserve">
+    <value>✅ Favorites always stay at the top.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="OpenSortButtonInstruction" xml:space="preserve">
+    <value>✅ Open it using the 'Sort' button at the top.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="BiometricSecurityHeading" xml:space="preserve">
+    <value>🔐 Biometric security for private items *</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="MarkCardsPrivateDescription" xml:space="preserve">
+    <value>✅ You can now mark cards as private.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="BiometricAccessDescription" xml:space="preserve">
+    <value>✅ Only you can open these cards using face or fingerprint authentication.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="SetCardPrivacyDescription" xml:space="preserve">
+    <value>✅ Set privacy when creating or editing a card.</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="BiometricAvailabilityFootnote" xml:space="preserve">
+    <value>* Only available when supported by your device</value>
+    <comment>What's New</comment>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
+    <comment>What's New button</comment>
+  </data>
+  <data name="HideWhatsNewButton" xml:space="preserve">
+    <value>Don't show again</value>
+    <comment>What's New button</comment>
+  </data>
+</root>

@@ -1,0 +1,73 @@
+using System.Collections;
+using System.Globalization;
+using System.Resources;
+using System.Text;
+using System.Text.RegularExpressions;
+using StoreIt.Resources.Strings;
+using Xunit;
+
+namespace StoreIt.Maui.Tests;
+
+public sealed class LocalizationResourceTests
+{
+    [Fact]
+    public void Resources_InventoryKeys_ArePresentInBothLanguages()
+    {
+        using var stream = typeof(LocalizationResourceTests).Assembly.GetManifestResourceStream("localization-inventory.csv");
+        Assert.NotNull(stream);
+        using var reader = new StreamReader(stream);
+        var inventory = new HashSet<string>(StringComparer.Ordinal);
+        reader.ReadLine();
+        while (reader.ReadLine() is { } line)
+        {
+            var match = Regex.Match(line, "^\"([A-Za-z][A-Za-z0-9]*)\",");
+            Assert.True(match.Success, $"Invalid inventory row: {line}");
+            Assert.True(inventory.Add(match.Groups[1].Value), $"Duplicate key: {match.Groups[1].Value}");
+        }
+
+        var english = GetResources(CultureInfo.InvariantCulture);
+        var dutch = GetResources(CultureInfo.GetCultureInfo("nl"));
+        Assert.Equal(inventory.Order(), english.Keys.Order());
+        Assert.Equal(inventory.Order(), dutch.Keys.Order());
+        Assert.All(english, entry => Assert.False(string.IsNullOrWhiteSpace(entry.Value), entry.Key));
+        Assert.All(dutch, entry => Assert.False(string.IsNullOrWhiteSpace(entry.Value), entry.Key));
+    }
+
+    [Fact]
+    public void Resources_Translations_PreserveValidFormatPlaceholders()
+    {
+        var english = GetResources(CultureInfo.InvariantCulture);
+        var dutch = GetResources(CultureInfo.GetCultureInfo("nl"));
+
+        foreach (var (key, value) in english)
+        {
+            Assert.True(dutch.TryGetValue(key, out var translation), $"Missing Dutch resource: {key}");
+            CompositeFormat.Parse(value);
+            CompositeFormat.Parse(translation);
+            Assert.Equal(Placeholders(value), Placeholders(translation));
+        }
+    }
+
+    [Theory]
+    [InlineData("nl-BE", "Instellingen")]
+    [InlineData("fr-FR", "Settings")]
+    public void ResourceManager_ParentOrUnsupportedCulture_UsesExpectedFallback(string culture, string expected)
+    {
+        Assert.Equal(expected, AppResources.ResourceManager.GetString("SettingsTitle", CultureInfo.GetCultureInfo(culture)));
+    }
+
+    private static Dictionary<string, string> GetResources(CultureInfo culture)
+    {
+        var resourceSet = AppResources.ResourceManager.GetResourceSet(culture, true, false);
+        Assert.NotNull(resourceSet);
+        return resourceSet.Cast<DictionaryEntry>()
+            .ToDictionary(entry => (string)entry.Key, entry => (string)entry.Value!, StringComparer.Ordinal);
+    }
+
+    private static int[] Placeholders(string value) =>
+        Regex.Matches(value, @"(?<!\{)\{(\d+)(?:[^{}]*)\}")
+            .Select(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture))
+            .Distinct()
+            .Order()
+            .ToArray();
+}
