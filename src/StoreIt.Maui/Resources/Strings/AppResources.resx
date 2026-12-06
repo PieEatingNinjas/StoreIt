@@ -364,14 +364,6 @@
     <value>StoreIt</value>
     <comment>App name and Android tile label; native platform localization may differ from resx</comment>
   </data>
-  <data name="CameraPermissionDescription" xml:space="preserve">
-    <value>The app needs camera access to scan a barcode.</value>
-    <comment>NSCameraUsageDescription; iOS system prompt; localize using platform resources</comment>
-  </data>
-  <data name="FaceIdPermissionDescription" xml:space="preserve">
-    <value>We use Face ID to keep your items secure.</value>
-    <comment>NSFaceIDUsageDescription; iOS system prompt; localize using platform resources</comment>
-  </data>
   <data name="OpenStoreItControlName" xml:space="preserve">
     <value>Open StoreIt</value>
     <comment>iOS control and App Intent; current source is English; localize in native extension</comment>

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Resources;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using StoreIt.Resources.Strings;
 using Xunit;
 
@@ -22,6 +23,11 @@ public sealed class LocalizationResourceTests
         {
             var match = Regex.Match(line, "^\"([A-Za-z][A-Za-z0-9]*)\",");
             Assert.True(match.Success, $"Invalid inventory row: {line}");
+            if (line.Contains("src/StoreIt.Maui/Platforms/iOS/Info.plist:", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             Assert.True(inventory.Add(match.Groups[1].Value), $"Duplicate key: {match.Groups[1].Value}");
         }
 
@@ -54,6 +60,29 @@ public sealed class LocalizationResourceTests
     public void ResourceManager_ParentOrUnsupportedCulture_UsesExpectedFallback(string culture, string expected)
     {
         Assert.Equal(expected, AppResources.ResourceManager.GetString("SettingsTitle", CultureInfo.GetCultureInfo(culture)));
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("nl")]
+    public void InfoPlist_PermissionDescriptions_AreLocalized(string language)
+    {
+        var assembly = typeof(LocalizationResourceTests).Assembly;
+        using var plist = assembly.GetManifestResourceStream("iOS.Info.plist");
+        Assert.NotNull(plist);
+        var keys = XDocument.Load(plist).Descendants("key")
+            .Select(element => element.Value)
+            .Where(key => key.StartsWith("NS", StringComparison.Ordinal) &&
+                          key.EndsWith("UsageDescription", StringComparison.Ordinal))
+            .Order()
+            .ToArray();
+        Assert.NotEmpty(keys);
+
+        using var strings = assembly.GetManifestResourceStream($"iOS.{language}.InfoPlist.strings");
+        Assert.NotNull(strings);
+        using var reader = new StreamReader(strings);
+        var matches = Regex.Matches(reader.ReadToEnd(), "^\"(NS[^\"]+UsageDescription)\"\\s*=\\s*\"([^\"]+)\"\\s*;", RegexOptions.Multiline);
+        Assert.Equal(keys, matches.Select(match => match.Groups[1].Value).Order());
     }
 
     private static Dictionary<string, string> GetResources(CultureInfo culture)

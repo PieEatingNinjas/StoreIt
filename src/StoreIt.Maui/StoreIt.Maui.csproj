@@ -67,6 +67,7 @@
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
 		<InterfaceDefinition Include="Resources\Splash.storyboard" />
+		<BundleResource Include="Platforms\iOS\Resources\**\InfoPlist.strings" TargetPath="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
 	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">

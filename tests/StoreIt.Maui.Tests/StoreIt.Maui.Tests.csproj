@@ -28,7 +28,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="../../docs/localization-inventory.csv" LogicalName="localization-inventory.csv" />
+    <EmbeddedResource Include="../../localization-inventory.csv" LogicalName="localization-inventory.csv" />
+    <EmbeddedResource Include="../../src/StoreIt.Maui/Platforms/iOS/Info.plist" LogicalName="iOS.Info.plist" />
+    <EmbeddedResource Include="../../src/StoreIt.Maui/Platforms/iOS/Resources/en.lproj/InfoPlist.strings" LogicalName="iOS.en.InfoPlist.strings" />
+    <EmbeddedResource Include="../../src/StoreIt.Maui/Platforms/iOS/Resources/nl.lproj/InfoPlist.strings" LogicalName="iOS.nl.InfoPlist.strings" />
   </ItemGroup>
 
 </Project>
