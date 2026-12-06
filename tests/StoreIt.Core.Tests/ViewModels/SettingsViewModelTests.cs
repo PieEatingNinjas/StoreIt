@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Messaging;
 using Moq;
+using StoreIt.Core.Localization;
 using StoreIt.Core.Misc;
 using StoreIt.Core.Navigation;
 using StoreIt.Core.Preferences;
@@ -16,12 +17,59 @@ public sealed class SettingsViewModelTests : IDisposable
     private readonly Mock<IAppNavigationService> _navigation = new();
     private readonly Mock<IWhatsNewService> _whatsNew = new();
     private readonly Mock<IUriOpener> _uriOpener = new();
+    private readonly Mock<ILanguageService> _languages = new();
     private SettingsViewModel? _viewModel;
+
+    public SettingsViewModelTests() => _languages.SetReturnsDefault(AppLanguage.English);
 
     private SettingsViewModel CreateViewModel()
     {
-        _viewModel = new(_themes.Object, _preferences.Object, _navigation.Object, _whatsNew.Object, _uriOpener.Object);
+        _viewModel = new(_themes.Object, _preferences.Object, _navigation.Object, _whatsNew.Object, _uriOpener.Object, _languages.Object);
         return _viewModel;
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void LanguageSelection_LoadsAndChangesLanguage(bool startInEnglish)
+    {
+        var initialLanguage = startInEnglish ? AppLanguage.English : AppLanguage.Dutch;
+        _languages.Setup(service => service.GetCurrentLanguage()).Returns(initialLanguage);
+        var viewModel = CreateViewModel();
+        Assert.Equal(initialLanguage, viewModel.SelectedLanguage);
+        Assert.Equal(AppLanguage.All, viewModel.AvailableLanguages);
+        _languages.Verify(service => service.SetLanguage(It.IsAny<AppLanguage>()), Times.Never);
+
+        var selectedLanguage = initialLanguage == AppLanguage.English ? AppLanguage.Dutch : AppLanguage.English;
+        var changedProperties = new List<string?>();
+        viewModel.PropertyChanged += (_, args) => changedProperties.Add(args.PropertyName);
+        viewModel.SelectedLanguage = selectedLanguage;
+
+        Assert.Equal(selectedLanguage, viewModel.SelectedLanguage);
+        Assert.Contains(nameof(viewModel.SelectedLanguage), changedProperties);
+        _languages.Verify(service => service.SetLanguage(selectedLanguage), Times.Once);
+    }
+
+    [Fact]
+    public void LanguageSelection_NullOrSameSelection_DoesNotChangeOrSaveLanguage()
+    {
+        var viewModel = CreateViewModel();
+
+        viewModel.SelectedLanguage = null;
+        viewModel.SelectedLanguage = AppLanguage.English;
+
+        Assert.Equal(AppLanguage.English, viewModel.SelectedLanguage);
+        _languages.Verify(service => service.SetLanguage(It.IsAny<AppLanguage>()), Times.Never);
+    }
+
+    [Fact]
+    public void LanguageSelection_WhenSavingFails_LeavesSelectionUnchanged()
+    {
+        var viewModel = CreateViewModel();
+        _languages.Setup(service => service.SetLanguage(AppLanguage.Dutch)).Throws<InvalidOperationException>();
+
+        Assert.Throws<InvalidOperationException>(() => viewModel.SelectedLanguage = AppLanguage.Dutch);
+        Assert.Equal(AppLanguage.English, viewModel.SelectedLanguage);
     }
 
     public void Dispose()

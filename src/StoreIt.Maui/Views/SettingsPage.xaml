@@ -4,7 +4,7 @@
     xmlns:appmodel="clr-namespace:Microsoft.Maui.ApplicationModel;assembly=Microsoft.Maui.Essentials"
     xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
     xmlns:theming="clr-namespace:StoreIt.Core.Theming;assembly=StoreIt.Core"
-    xmlns:local="clr-namespace:StoreIt.Maui.Views"
+    xmlns:localization="clr-namespace:StoreIt.Core.Localization;assembly=StoreIt.Core"
     Title="Instellingen"
     x:Name="root"
     x:DataType="vm:SettingsViewModel"
@@ -129,6 +129,17 @@
                             </Border.GestureRecognizers>
                         </Border>
                     </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="18" Style="{StaticResource SettingsCardStyle}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource SectionHeaderStyle}" Text="Taal / Language" />
+                    <Picker
+                        SemanticProperties.Description="Taal / Language"
+                        ItemsSource="{Binding AvailableLanguages}"
+                        ItemDisplayBinding="{Binding DisplayName, x:DataType=localization:AppLanguage}"
+                        SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}" />
                 </VerticalStackLayout>
             </Border>
 

@@ -36,6 +36,7 @@ Requires **Android 7.0 (API 24)** or newer and **iOS 15** or newer.
 | [ZXing.Net.Maui](https://github.com/Redth/ZXing.Net.Maui) | Barcode scanning and generation |
 | [Plugin.Maui.Biometric](https://github.com/oscoreio/Maui.Biometric) | Biometric authentication |
 | [Plugin.Maui.BottomSheet](https://github.com/lucacivale/Maui.BottomSheet) | Native card-detail bottom sheets on iOS and Android |
+| [Polyglot.Maui](https://www.nuget.org/packages/Polyglot.Maui) | Persisted app language and localization infrastructure |
 
 ## Architecture
 
@@ -50,6 +51,14 @@ Database migrations run before cards are accessed. `DatabaseVersion` records app
 versions; add future migrations in order in [DatabaseMigrator.cs](src/StoreIt.Persistence/DatabaseMigrator.cs),
 and update the version only in the same transaction as the migration. Version 1 upgrades existing
 card tables and converts legacy MAUI barcode format names to ZXing names.
+
+On first launch with language support, a saved Polyglot choice takes precedence. Otherwise,
+known preferences from older StoreIt releases select Dutch; without one, the app selects the
+best supported OS app language (Dutch or English), falling back to English. The choice is saved
+and can be changed in Settings; the app does not continuously follow the device language.
+Older installations without a recognizable preference cannot be distinguished from new ones.
+Existing interface labels are not yet connected to localization. Polyglot also applies the
+selected language to date and number formatting.
 
 All .NET projects use **.NET 11**. Core, persistence, and tests target `net11.0`;
 the MAUI app additionally targets `net11.0-android` and `net11.0-ios27.2`.

@@ -1,11 +1,14 @@
-﻿using CommunityToolkit.Maui;
+﻿using System.Globalization;
+using CommunityToolkit.Maui;
 using DuoExtensions.Maui;
 using Microsoft.Extensions.Logging;
 using Plugin.Maui.Biometric;
 using Plugin.Maui.BottomSheet.Hosting;
+using Polyglot.Maui;
 using StoreIt.Core.BiometricSecurity;
 using StoreIt.Core.Brightness;
 using StoreIt.Core.Dialogs;
+using StoreIt.Core.Localization;
 using StoreIt.Core.Misc;
 using StoreIt.Core.Navigation;
 using StoreIt.Core.Persistence;
@@ -18,6 +21,7 @@ using StoreIt.Maui.Services;
 using StoreIt.Maui.ViewModels;
 using StoreIt.Maui.Views;
 using StoreIt.Maui.WhatsNew;
+using StoreIt.Resources.Strings;
 using StoreIt.Navigation;
 using StoreIt.Services;
 using StoreIt.Sharing.Services;
@@ -32,6 +36,7 @@ public static class MauiProgram
 {
         public static MauiApp CreateMauiApp()
         {
+                var deviceCulture = CultureInfo.CurrentUICulture;
                 var builder = MauiApp.CreateBuilder();
                 builder
                     .UseMauiApp<App>()
@@ -51,6 +56,9 @@ public static class MauiProgram
 #endif
 
                 // Services
+                builder.Services.AddPolyglot(AppResources.ResourceManager);
+                builder.Services.AddSingleton<LanguageService>();
+                builder.Services.AddSingleton<ILanguageService>(services => services.GetRequiredService<LanguageService>());
                 builder.Services.AddSingleton<IDatabaseService>(_ =>
                     new DatabaseService(Path.Combine(FileSystem.AppDataDirectory, "CustomerCards.db3")));
                 builder.Services.AddSingleton<ICardImportStore, DatabaseCardImportStore>();
@@ -99,6 +107,8 @@ public static class MauiProgram
                 builder.Logging.AddDebug();
 #endif
 
-                return builder.Build();
+                var app = builder.Build();
+                app.Services.GetRequiredService<LanguageService>().Initialize(deviceCulture);
+                return app;
         }
 }
