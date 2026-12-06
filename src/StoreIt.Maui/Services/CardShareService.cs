@@ -1,4 +1,5 @@
 using Microsoft.Maui.ApplicationModel.DataTransfer;
+using Polyglot;
 using StoreIt.Core.Models;
 using StoreIt.Core.Sharing;
 using StoreIt.Maui.Misc;
@@ -7,7 +8,7 @@ using StoreIt.Sharing.Services;
 
 namespace StoreIt.Maui.Services;
 
-public sealed class CardShareService(ICardSerializer serializer, IShare share) : ICardShareService
+public sealed class CardShareService(ICardSerializer serializer, IShare share, ILocalizedResourcesProvider resources) : ICardShareService
 {
     public async Task ShareAsync(CustomerCard card, CancellationToken cancellationToken = default)
     {
@@ -24,8 +25,8 @@ public sealed class CardShareService(ICardSerializer serializer, IShare share) :
             card.IsPrivate));
         await share.RequestAsync(new ShareTextRequest
         {
-            Title = "StoreIt-kaart delen",
-            Text = $"Ik deel \"{card.Name}\" met je via StoreIt.",
+            Title = resources["SharedCardShareTitle"],
+            Text = string.Format(resources["SharedCardShareMessage"], card.Name),
             Uri = link.AbsoluteUri
         });
         cancellationToken.ThrowIfCancellationRequested();

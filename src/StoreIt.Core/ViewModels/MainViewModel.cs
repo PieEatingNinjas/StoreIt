@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Polyglot;
 using StoreIt.Core.Dialogs;
 using StoreIt.Core.Models;
 using StoreIt.Core.Navigation;
@@ -12,15 +13,13 @@ namespace StoreIt.Maui.ViewModels;
 public partial class MainViewModel : ObservableObject
 {
     private const string CardSortModePreferenceKey = "CardSortMode";
-    private const string SortLastAccessedLabel = "Laatst gebruikt";
-    private const string SortNameAscendingLabel = "Naam (A-Z)";
-    private const string SortNameDescendingLabel = "Naam (Z-A)";
 
     private readonly IDatabaseService _databaseService;
     private readonly IAppNavigationService _appNavigationService;
     private readonly IDialogService _dialogService;
     private readonly IUserPreferencesService _userPreferences;
     private readonly IIncomingLinkHandler _incomingLinkHandler;
+    private readonly ILocalizedResourcesProvider _resources;
 
     [ObservableProperty]
     private List<CustomerCard> cards = [];
@@ -35,13 +34,15 @@ public partial class MainViewModel : ObservableObject
 
     public MainViewModel(IDatabaseService databaseService,
         IAppNavigationService appNavigationService, IDialogService dialogService,
-        IUserPreferencesService userPreferences, IIncomingLinkHandler incomingLinkHandler)
+        IUserPreferencesService userPreferences, IIncomingLinkHandler incomingLinkHandler,
+        ILocalizedResourcesProvider resources)
     {
         _databaseService = databaseService;
         _appNavigationService = appNavigationService;
         _dialogService = dialogService;
         _userPreferences = userPreferences;
         _incomingLinkHandler = incomingLinkHandler;
+        _resources = resources;
 
         var storedMode = _userPreferences.GetString(CardSortModePreferenceKey, nameof(CardSortMode.LastAccessed));
         if (!Enum.TryParse(storedMode, ignoreCase: true, out CardSortMode parsedMode) ||
@@ -64,7 +65,7 @@ public partial class MainViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Ooops...", $"Jouw items konden niet geladen worden: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["CommonOops"], string.Format(_resources["CardsLoadFailed"], ex.Message), _resources["CommonOK"]);
         }
         finally
         {
@@ -96,7 +97,7 @@ public partial class MainViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Fout", $"De kaartweergave kon niet geopend worden: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["CommonError"], string.Format(_resources["CardViewOpenFailed"], ex.Message), _resources["CommonOK"]);
         }
     }
 
@@ -115,7 +116,7 @@ public partial class MainViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Fout", $"De kaartweergave kon niet geopend worden: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["CommonError"], string.Format(_resources["CardViewOpenFailed"], ex.Message), _resources["CommonOK"]);
         }
     }
 
@@ -148,12 +149,12 @@ public partial class MainViewModel : ObservableObject
     private async Task OpenSortPickerAsync()
     {
         var selection = await _dialogService.DisplaySelectionMenu<CardSortMode>(
-            "Sorteren op",
-            "Annuleren",
+            _resources["SortTitle"],
+            _resources["CommonCancel"],
             [
-                new(SortLastAccessedLabel, CardSortMode.LastAccessed),
-                new(SortNameAscendingLabel, CardSortMode.NameAscending),
-                new(SortNameDescendingLabel, CardSortMode.NameDescending),
+                new(_resources["SortLastAccessed"], CardSortMode.LastAccessed),
+                new(_resources["SortNameAscending"], CardSortMode.NameAscending),
+                new(_resources["SortNameDescending"], CardSortMode.NameDescending),
             ]);
 
         if (selection is { } mode)

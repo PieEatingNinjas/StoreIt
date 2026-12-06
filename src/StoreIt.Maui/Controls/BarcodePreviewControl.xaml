@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView
     x:Class="StoreIt.Maui.Controls.BarcodePreviewControl"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:controls="clr-namespace:StoreIt.Maui.Controls"
     x:Name="Root"
     x:DataType="controls:BarcodePreviewControl"
@@ -38,6 +39,15 @@
                     FontFamily="Monospace"
                     FontSize="14"
                     HorizontalOptions="Center"
+                    TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight},
+                                                Dark={StaticResource PrimaryTextDark}}" />
+                <Label
+                    x:Name="barcodeInvalidText"
+                    FontFamily="Monospace"
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    IsVisible="False"
+                    Text="{polyglot:Translate InvalidBarcodeFormat}"
                     TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight},
                                                 Dark={StaticResource PrimaryTextDark}}" />
             </VerticalStackLayout>

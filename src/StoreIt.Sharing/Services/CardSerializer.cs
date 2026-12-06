@@ -25,7 +25,7 @@ public sealed class CardSerializer : ICardSerializer
         var json = JsonSerializer.SerializeToUtf8Bytes(new CardEnvelope(CurrentVersion, [card]), JsonOptions);
         if (json.Length > MaxJsonLength)
         {
-            throw new InvalidCardPayloadException("De kaart bevat te veel gegevens om te delen.");
+            throw new InvalidCardPayloadException("De kaart bevat te veel gegevens om te delen.", reason: InvalidCardPayloadReason.TooMuchData);
         }
 
         using var output = new MemoryStream();
@@ -37,7 +37,7 @@ public sealed class CardSerializer : ICardSerializer
         var encoded = ToBase64Url(output.ToArray());
         if (encoded.Length > MaxEncodedPayloadLength)
         {
-            throw new InvalidCardPayloadException("De kaart is te groot om veilig te delen.");
+            throw new InvalidCardPayloadException("De kaart is te groot om veilig te delen.", reason: InvalidCardPayloadReason.TooLarge);
         }
 
         return new Uri($"https://store-it.bull-it.be/import/?d={encoded}&lang=nl", UriKind.Absolute);
@@ -142,24 +142,24 @@ public sealed class CardSerializer : ICardSerializer
             card.CustomCode?.Length > 4096 ||
             !IsValidColor(card.Color))
         {
-            throw new InvalidCardPayloadException("De StoreIt-link bevat een ongeldige kaart.");
+            throw new InvalidCardPayloadException("De StoreIt-link bevat een ongeldige kaart.", reason: InvalidCardPayloadReason.InvalidCard);
         }
 
         var hasBarcodeData = !string.IsNullOrWhiteSpace(card.BarcodeData);
         var hasBarcodeFormat = !string.IsNullOrWhiteSpace(card.BarcodeFormat);
         if (hasBarcodeData != hasBarcodeFormat)
         {
-            throw new InvalidCardPayloadException("De barcodegegevens van de kaart zijn onvolledig.");
+            throw new InvalidCardPayloadException("De barcodegegevens van de kaart zijn onvolledig.", reason: InvalidCardPayloadReason.IncompleteBarcode);
         }
 
         if (hasBarcodeData && !IsValidBarcode(card.BarcodeData!, card.BarcodeFormat!))
         {
-            throw new InvalidCardPayloadException("De barcode van de kaart is ongeldig.");
+            throw new InvalidCardPayloadException("De barcode van de kaart is ongeldig.", reason: InvalidCardPayloadReason.InvalidBarcode);
         }
 
         if (hasBarcodeData == !string.IsNullOrWhiteSpace(card.CustomCode))
         {
-            throw new InvalidCardPayloadException("Een kaart moet precies één barcode of code bevatten.");
+            throw new InvalidCardPayloadException("Een kaart moet precies één barcode of code bevatten.", reason: InvalidCardPayloadReason.InvalidCodeCount);
         }
     }
 

@@ -748,4 +748,8 @@
     <value>Niet meer tonen</value>
     <comment>What's New button</comment>
   </data>
+  <data name="LanguageSectionTitle" xml:space="preserve">
+    <value>Taal</value>
+    <comment>Settings language selection</comment>
+  </data>
 </root>

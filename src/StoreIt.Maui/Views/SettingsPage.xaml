@@ -1,11 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="StoreIt.Maui.Views.SettingsPage"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:appmodel="clr-namespace:Microsoft.Maui.ApplicationModel;assembly=Microsoft.Maui.Essentials"
     xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
     xmlns:theming="clr-namespace:StoreIt.Core.Theming;assembly=StoreIt.Core"
     xmlns:localization="clr-namespace:StoreIt.Core.Localization;assembly=StoreIt.Core"
-    Title="Instellingen"
+    Title="{polyglot:Translate SettingsTitle}"
     x:Name="root"
     x:DataType="vm:SettingsViewModel"
     SafeAreaEdges="Container, None">
@@ -47,14 +48,14 @@
     <ScrollView Padding="20,16">
         <VerticalStackLayout Spacing="20">
             <!--  Header  -->
-            <Label Style="{StaticResource PageDescriptionStyle}" Text="Pas de app aan naar jouw voorkeur" />
+            <Label Style="{StaticResource PageDescriptionStyle}" Text="{polyglot:Translate SettingsDescription}" />
 
             <!--  Theme Section  -->
             <Border Padding="18" Style="{StaticResource SettingsCardStyle}">
                 <VerticalStackLayout Spacing="15">
                     <VerticalStackLayout Spacing="5">
-                        <Label Style="{StaticResource SectionHeaderStyle}" Text="Thema" />
-                        <Label Style="{StaticResource SectionTextStyle}" Text="Kies het uiterlijk van de app" />
+                        <Label Style="{StaticResource SectionHeaderStyle}" Text="{polyglot:Translate ThemeSectionTitle}" />
+                        <Label Style="{StaticResource SectionTextStyle}" Text="{polyglot:Translate ChooseAppearanceDescription}" />
                     </VerticalStackLayout>
 
                     <!--  Theme Options  -->
@@ -68,11 +69,11 @@
                                     <Label
                                         FontAttributes="Bold"
                                         FontSize="16"
-                                        Text="Apparaat volgen"
+                                        Text="{polyglot:Translate FollowDeviceTheme}"
                                         TextColor="{Binding IsSystemTheme, Converter={StaticResource BoolToThemeTextColorConverter}}" />
                                     <Label
                                         FontSize="13"
-                                        Text="Gebruikt de systeeminstelling"
+                                        Text="{polyglot:Translate UseSystemSettingDescription}"
                                         TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight},
                                                                     Dark={StaticResource SecondaryTextDark}}" />
                             </VerticalStackLayout>
@@ -91,11 +92,11 @@
                                     <Label
                                         FontAttributes="Bold"
                                         FontSize="16"
-                                        Text="Licht thema"
+                                        Text="{polyglot:Translate LightTheme}"
                                         TextColor="{Binding IsLightTheme, Converter={StaticResource BoolToThemeTextColorConverter}}" />
                                     <Label
                                         FontSize="13"
-                                        Text="Lichte achtergrond met donkere tekst"
+                                        Text="{polyglot:Translate LightThemeDescription}"
                                         TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight},
                                                                     Dark={StaticResource SecondaryTextDark}}" />
                             </VerticalStackLayout>
@@ -114,11 +115,11 @@
                                     <Label
                                         FontAttributes="Bold"
                                         FontSize="16"
-                                        Text="Donker thema"
+                                        Text="{polyglot:Translate DarkTheme}"
                                         TextColor="{Binding IsDarkTheme, Converter={StaticResource BoolToThemeTextColorConverter}}" />
                                     <Label
                                         FontSize="13"
-                                        Text="Donkere achtergrond met lichte tekst"
+                                        Text="{polyglot:Translate DarkThemeDescription}"
                                         TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight},
                                                                     Dark={StaticResource SecondaryTextDark}}" />
                             </VerticalStackLayout>
@@ -134,9 +135,9 @@
 
             <Border Padding="18" Style="{StaticResource SettingsCardStyle}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Style="{StaticResource SectionHeaderStyle}" Text="Taal / Language" />
+                    <Label Style="{StaticResource SectionHeaderStyle}" Text="{polyglot:Translate LanguageSectionTitle}" />
                     <Picker
-                        SemanticProperties.Description="Taal / Language"
+                        SemanticProperties.Description="{polyglot:Translate LanguageSectionTitle}"
                         ItemsSource="{Binding AvailableLanguages}"
                         ItemDisplayBinding="{Binding DisplayName, x:DataType=localization:AppLanguage}"
                         SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}" />
@@ -150,12 +151,12 @@
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="5">
-                    <Label Style="{StaticResource SectionHeaderStyle}" Text="Hints" />
+                    <Label Style="{StaticResource SectionHeaderStyle}" Text="{polyglot:Translate HintsSectionTitle}" />
 
                     <Grid ColumnDefinitions="*, Auto">
                         <Label
                             Style="{StaticResource SectionTextStyle}"
-                            Text="Schakel dit uit om geen hints meer te zien"
+                            Text="{polyglot:Translate DisableHintsDescription}"
                             VerticalOptions="Center" />
                         <Switch
                             Grid.Column="1"
@@ -169,16 +170,16 @@
             <!--  Contact & Feedback Section  -->
             <Border Padding="18" Style="{StaticResource SettingsCardStyle}">
                 <VerticalStackLayout Spacing="10">
-                    <Label Style="{StaticResource SectionHeaderStyle}" Text="Contact &amp; feedback" />
+                    <Label Style="{StaticResource SectionHeaderStyle}" Text="{polyglot:Translate ContactFeedbackTitle}" />
                     <Label
                         Style="{StaticResource SectionTextStyle}"
-                        Text="Een vraag, idee of feedback?" />
+                        Text="{polyglot:Translate ContactFeedbackPrompt}" />
                     <Button
                         Padding="0"
                         Background="Transparent"
                         FontAttributes="Bold"
                         HorizontalOptions="Start"
-                        Text="Over StoreIt  ↗"
+                        Text="{polyglot:Translate AboutStoreItLink}"
                         TextColor="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource AccentDark}}"
                         Command="{Binding OpenRepositoryCommand}" />
                 </VerticalStackLayout>
@@ -187,19 +188,23 @@
             <!--  About Section  -->
             <Border Padding="18" Style="{StaticResource SettingsCardStyle}">
                 <VerticalStackLayout Spacing="10" InputTransparent="True">
-                    <Label Style="{StaticResource SectionHeaderStyle}" Text="Over de app" />
-                    <HorizontalStackLayout Spacing="0">
-                        <Label Style="{StaticResource SectionTextStyle}" Text="{x:Static appmodel:AppInfo.Name}" />
-                        <Label Style="{StaticResource SectionTextStyle}" Text=" v" />
-                        <Label Style="{StaticResource SectionTextStyle}" Text="{x:Static appmodel:AppInfo.VersionString}" />
-                    </HorizontalStackLayout>
+                    <Label Style="{StaticResource SectionHeaderStyle}" Text="{polyglot:Translate AboutAppTitle}" />
+                    <Label Style="{StaticResource SectionTextStyle}">
+                        <Label.Text>
+                            <MultiBinding Converter="{StaticResource LocalizedFormatConverter}">
+                                <polyglot:Translate Key="AppVersionDisplay" />
+                                <Binding Path="Name" Source="{x:Static appmodel:AppInfo.Current}" x:DataType="appmodel:IAppInfo" />
+                                <Binding Path="VersionString" Source="{x:Static appmodel:AppInfo.Current}" x:DataType="appmodel:IAppInfo" />
+                            </MultiBinding>
+                        </Label.Text>
+                    </Label>
 
                     <!--  Built with love message  -->
                     <Label
                         FontAttributes="Italic"
                         FontSize="12"
                         HorizontalTextAlignment="Center"
-                        Text="Built with ❤️ in Belgium"
+                        Text="{polyglot:Translate BuiltWithLoveInBelgium}"
                         TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight},
                                                     Dark={StaticResource SecondaryTextDark}}" />
                 </VerticalStackLayout>

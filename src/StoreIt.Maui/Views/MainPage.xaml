@@ -1,12 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="StoreIt.Maui.Views.MainPage"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:local="clr-namespace:StoreIt.Maui.Views"
     xmlns:models="clr-namespace:StoreIt.Core.Models;assembly=StoreIt.Core"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
     x:Name="mainPage"
-    Title="Mijn Kaarten"
+    Title="{polyglot:Translate MyCardsTitle}"
     SafeAreaEdges="Container, None"
     x:DataType="vm:MainViewModel">
     <ContentPage.Resources>
@@ -32,7 +33,7 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem
             Command="{Binding OpenSortPickerCommand}"
-            SemanticProperties.Description="Sorteervolgorde kiezen"
+            SemanticProperties.Description="{polyglot:Translate ChooseSortOrderDescription}"
             IconImageSource="{AppThemeBinding Light=sort.png, Dark=sort_dark.png}" />
         <ToolbarItem
             Command="{Binding AddCardCommand}"
@@ -72,12 +73,12 @@
                         FontSize="18"
                         HorizontalOptions="Center"
                         Style="{StaticResource MessageLabelStyle}"
-                        Text="Geen klantenkaarten gevonden" />
+                        Text="{polyglot:Translate NoCardsFound}" />
                     <Label
                         FontSize="14"
                         HorizontalOptions="Center"
                         Style="{StaticResource MessageLabelStyle}"
-                        Text="Tik op de + knop om je eerste kaart toe te voegen" />
+                        Text="{polyglot:Translate AddFirstCardPrompt}" />
                 </VerticalStackLayout>
             </Grid>
         </CollectionView.EmptyView>
@@ -125,8 +126,8 @@
                                 BackgroundColor="transparent"
                                 FontSize="18"
                                 HeightRequest="40"
-                                SemanticProperties.Description="Toggle favoriet"
-                                SemanticProperties.Hint="Tap om favoriet te maken of te verwijderen"
+                                SemanticProperties.Description="{polyglot:Translate ToggleFavoriteDescription}"
+                                SemanticProperties.Hint="{polyglot:Translate ToggleFavoriteHint}"
                                 Text="{Binding IsFavorite, Converter={StaticResource BoolToStarConverter}}"
                                 TextColor="{Binding IsFavorite, Converter={StaticResource BoolToColorConverter}}"
                                 WidthRequest="40">
@@ -144,9 +145,15 @@
                                 Grid.Column="1"
                                 Margin="15,0,15,12"
                                 FontSize="11"
-                                Text="{Binding LastUsed, StringFormat='Laatst gebruikt: {0:dd MMM yyyy}'}"
                                 TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight},
-                                                            Dark={StaticResource SecondaryTextDark}}" />
+                                                            Dark={StaticResource SecondaryTextDark}}">
+                                <Label.Text>
+                                    <MultiBinding Converter="{StaticResource LocalizedFormatConverter}">
+                                        <polyglot:Translate Key="LastUsedDate" />
+                                        <Binding Path="LastUsed" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
                             <!--  Tap Gesture  -->
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer

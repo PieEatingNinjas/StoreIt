@@ -1,4 +1,7 @@
+using System.Globalization;
+using CommunityToolkit.Mvvm.Messaging;
 using Moq;
+using Polyglot;
 using StoreIt.Core.BiometricSecurity;
 using StoreIt.Core.Brightness;
 using StoreIt.Core.Dialogs;
@@ -9,6 +12,7 @@ using StoreIt.Core.Preferences;
 using StoreIt.Core.Sharing;
 using StoreIt.Core.Tests.Support;
 using StoreIt.Maui.ViewModels;
+using StoreIt.Sharing.Services;
 using ZXing;
 
 namespace StoreIt.Core.Tests.ViewModels;
@@ -34,7 +38,43 @@ public sealed class ViewCardViewModelTests
     }
 
     private ViewCardViewModel CreateViewModel() =>
-        new(_database.Object, _brightness.Object, _preferences.Object, _navigation.Object, _dialogs.Object, _biometrics.Object, _sharing.Object);
+        new(_database.Object, _brightness.Object, _preferences.Object, _navigation.Object, _dialogs.Object, _biometrics.Object,
+            _sharing.Object, TestResources.Create(), new WeakReferenceMessenger());
+
+    [Fact]
+    public async Task CultureChange_FavoriteDescriptionUpdatesForCurrentCard()
+    {
+        var resources = TestResources.Create();
+        var messenger = new WeakReferenceMessenger();
+        var viewModel = new ViewCardViewModel(_database.Object, _brightness.Object, _preferences.Object, _navigation.Object,
+            _dialogs.Object, _biometrics.Object, _sharing.Object, resources, messenger);
+        _card.IsFavorite = true;
+        await viewModel.InitializeAsync(_card.Id);
+        Assert.Equal("Verwijderen uit favorieten", viewModel.FavoriteActionDescription);
+        var changed = new List<string?>();
+        viewModel.PropertyChanged += (_, args) => changed.Add(args.PropertyName);
+
+        resources.UpdateCulture(CultureInfo.GetCultureInfo("en"));
+        messenger.Send(new CultureChangedMessage(CultureInfo.GetCultureInfo("en")));
+
+        Assert.Equal("Remove from favorites", viewModel.FavoriteActionDescription);
+        Assert.Contains(nameof(viewModel.FavoriteActionDescription), changed);
+    }
+
+    [Fact]
+    public async Task ShareCard_KnownPayloadFailure_UsesLocalizedMessage()
+    {
+        _card.IsPrivate = false;
+        _sharing.Setup(service => service.ShareAsync(_card, It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidCardPayloadException("technical message", reason: InvalidCardPayloadReason.InvalidBarcode));
+        var viewModel = new ViewCardViewModel(_database.Object, _brightness.Object, _preferences.Object, _navigation.Object,
+            _dialogs.Object, _biometrics.Object, _sharing.Object, TestResources.Create("en"), new WeakReferenceMessenger());
+        await viewModel.InitializeAsync(_card.Id);
+
+        await viewModel.ShareCardCommand.ExecuteAsync(null);
+
+        _dialogs.Verify(service => service.DisplayAlert("Sharing failed", "The card's barcode is invalid.", "OK"), Times.Once);
+    }
 
     [Theory]
     [InlineData(false, false)]

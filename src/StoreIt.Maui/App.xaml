@@ -21,6 +21,7 @@
             <local:BoolToThemeTextColorConverter x:Key="BoolToThemeTextColorConverter" />
             <local:InverseBoolConverter x:Key="InverseBoolConverter" />
             <local:CardColorValueToBrushConverter x:Key="CardColorValueToBrushConverter" />
+            <local:LocalizedFormatConverter x:Key="LocalizedFormatConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

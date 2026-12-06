@@ -52,6 +52,7 @@ public partial class BarcodePreviewControl : ContentView
 
         if (BarCodeHelper.IsValidBarcodeFormat(data, barcodeFormat))
         {
+            barcodeInvalidText.IsVisible = false;
             previewBarcodeGenerator.Format = barcodeFormat;
             previewBarcodeGenerator.Value = data;
             barcodePreviewText.Text = $"{(showValidation ? "✅" : "")}{format}: {data}";
@@ -61,14 +62,8 @@ public partial class BarcodePreviewControl : ContentView
             previewBarcodeGenerator.Format = barcodeFormat;
             previewBarcodeGenerator.Value = string.Empty;
 
-            if(showValidation)
-            {
-                barcodePreviewText.Text = "❌ Ongeldig formaat";
-            }
-            else
-            {
-                barcodePreviewText.Text = string.Empty;
-            }
+            barcodePreviewText.Text = string.Empty;
+            barcodeInvalidText.IsVisible = showValidation;
         }
     }
 

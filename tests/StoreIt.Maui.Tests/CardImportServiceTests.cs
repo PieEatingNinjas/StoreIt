@@ -58,7 +58,9 @@ public sealed class CardImportServiceTests
         var database = new RecordingDatabase();
         var import = new CardImportService(serializer, new DatabaseCardImportStore(database));
 
-        await new CardShareService(serializer, share).ShareAsync(card);
+        var resources = new Polyglot.LocalizedResourcesProvider(StoreIt.Resources.Strings.AppResources.ResourceManager);
+        resources.UpdateCulture(System.Globalization.CultureInfo.GetCultureInfo("nl"));
+        await new CardShareService(serializer, share, resources).ShareAsync(card);
         var request = Assert.IsType<ShareTextRequest>(share.Request);
         request.Text.Should().Be("Ik deel \"Delhaize\" met je via StoreIt.");
         request.Uri.Should().NotBeNullOrEmpty();

@@ -50,7 +50,7 @@ public class BarcodeFormatTests
     [Fact]
     public void CreateOptions_BarcodeSamples_AreValidForTheirFormats()
     {
-        foreach (var option in CodeTypeCatalog.CreateOptions().Where(option => option.IsBarcode))
+        foreach (var option in CodeTypeCatalog.CreateOptions(new Polyglot.LocalizedResourcesProvider(StoreIt.Resources.Strings.AppResources.ResourceManager)).Where(option => option.IsBarcode))
         {
             Assert.True(BarCodeHelper.IsValidBarcodeFormat(option.SampleValue, option.Format), option.Format);
         }

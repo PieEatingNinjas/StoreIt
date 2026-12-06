@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="StoreIt.Maui.Views.AddCardPage"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:controls="clr-namespace:StoreIt.Maui.Controls"
     xmlns:local="clr-namespace:StoreIt.Maui.Views"
     xmlns:models="clr-namespace:StoreIt.Core.Models;assembly=StoreIt.Core"
@@ -17,7 +18,7 @@
             Command="{Binding OpenScanBarcodePageCommand}"
             IconImageSource="{AppThemeBinding Light=scan.png, Dark=scan_dark.png}"
             Priority="0"
-            SemanticProperties.Description="Kaart scannen" />
+            SemanticProperties.Description="{polyglot:Translate ScanCardDescription}" />
         <ToolbarItem
             duo:ToolbarItemAxisBehavior.AxisBehavior="Automatic"
             AutomationId="SaveCardToolbarItem"
@@ -28,25 +29,25 @@
     <ScrollView SafeAreaEdges="Container">
         <VerticalStackLayout Padding="20" Spacing="20">
             <VerticalStackLayout Spacing="8">
-                <Label Style="{StaticResource InputLabelStyle}" Text="Naam *" />
+                <Label Style="{StaticResource InputLabelStyle}" Text="{polyglot:Translate NameRequiredLabel}" />
                 <Entry
                     MaxLength="50"
-                    Placeholder="Bijv. Albert Heijn"
+                    Placeholder="{polyglot:Translate NamePlaceholder}"
                     Style="{StaticResource InputEntryStyle}"
                     Text="{Binding Name}" />
             </VerticalStackLayout>
             <VerticalStackLayout Spacing="8">
-                <Label Style="{StaticResource InputLabelStyle}" Text="Code of nummer *" />
+                <Label Style="{StaticResource InputLabelStyle}" Text="{polyglot:Translate CodeOrNumberRequiredLabel}" />
                 <Entry
                     MaxLength="250"
-                    Placeholder="Bijv. 123456789 of ABC-123"
+                    Placeholder="{polyglot:Translate CodePlaceholder}"
                     Style="{StaticResource CodeInputEntryStyle}"
                     Text="{Binding CodeInput}" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                     <Label
                         Grid.Column="0"
                         Style="{StaticResource InputLabelSubStyle}"
-                        Text="Typ je code of scan de barcode. Het herkende formaat wordt automatisch overgenomen." />
+                        Text="{polyglot:Translate CodeEntryInstruction}" />
                     <ImageButton
                         Grid.Column="1"
                         Aspect="AspectFit"
@@ -55,7 +56,7 @@
                         Command="{Binding OpenScanBarcodePageCommand}"
                         HeightRequest="44"
                         Padding="10"
-                        SemanticProperties.Description="Barcode scannen"
+                        SemanticProperties.Description="{polyglot:Translate ScanBarcodeDescription}"
                         Source="{AppThemeBinding Light=scan.png, Dark=scan_dark.png}"
                         WidthRequest="44" />
                 </Grid>
@@ -64,7 +65,7 @@
                 <Label
                     Grid.Row="0"
                     Style="{StaticResource InputLabelStyle}"
-                    Text="Type Code" />
+                    Text="{polyglot:Translate CodeTypeLabel}" />
                 <CarouselView
                     x:Name="CodeTypeCarousel"
                     Grid.Row="1"
@@ -170,13 +171,13 @@
                     Grid.Row="3"
                     LineBreakMode="WordWrap"
                     Style="{StaticResource InputLabelSubStyle}"
-                    Text="Swipe om te kiezen hoe je code getoond wordt. Enkel types die passen bij je code worden getoond." />
+                    Text="{polyglot:Translate CodeTypeSelectionInstruction}" />
             </Grid>
             <VerticalStackLayout Spacing="8">
-                <Label Style="{StaticResource InputLabelStyle}" Text="Beschrijving (optioneel)" />
+                <Label Style="{StaticResource InputLabelStyle}" Text="{polyglot:Translate DescriptionOptionalLabel}" />
                 <Entry
                     MaxLength="75"
-                    Placeholder="Bijv. Hoofdkaart gezin"
+                    Placeholder="{polyglot:Translate DescriptionPlaceholder}"
                     Style="{StaticResource InputEntryStyle}"
                     Text="{Binding Description}" />
             </VerticalStackLayout>
@@ -185,7 +186,7 @@
                     <Label
                         Grid.Column="0"
                         Style="{StaticResource InputLabelStyle}"
-                        Text="Kleur" />
+                        Text="{polyglot:Translate ColorLabel}" />
                     <Label
                         Grid.Column="1"
                         Style="{StaticResource InputLabelSubStyle}"
@@ -253,7 +254,7 @@
                     <Label
                         Grid.Column="0"
                         Style="{StaticResource InputLabelStyle}"
-                        Text="Privé item"
+                        Text="{polyglot:Translate PrivateItemLabel}"
                         VerticalOptions="Center" />
                     <Switch
                         Grid.Column="1"
@@ -262,7 +263,7 @@
                 </Grid>
                 <Label
                     Style="{StaticResource InputLabelSubStyle}"
-                    Text="Privé items vereisen biometrische authenticatie om te bekijken" />
+                    Text="{polyglot:Translate PrivateItemAuthenticationDescription}" />
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

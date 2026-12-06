@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="StoreIt.WhatsNew.Pages.WhatsNew210Page"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:vm="clr-namespace:StoreIt.Maui.WhatsNew"
     x:DataType="vm:WhatsNewViewModel"
     Shell.PresentationMode="ModalAnimated"
@@ -13,21 +14,19 @@
             StrokeThickness="2" StrokeShape="Ellipse">
             <Image Source="storeit_quicklaunch.png" Aspect="AspectFit"/>
         </Border>
-        <Label Text="StoreIt nooit meer zoeken tussen al jouw apps!" HorizontalTextAlignment="Start" FontSize="22" HorizontalOptions="Fill"/>
+        <Label Text="{polyglot:Translate QuickLaunchHeading}" HorizontalTextAlignment="Start" FontSize="22" HorizontalOptions="Fill"/>
         <VerticalStackLayout Padding="20, 0" Spacing="10">
-            <Label FontSize="16" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start">
-                <Label.Text>
-                    <OnPlatform x:TypeArguments="x:String">
-                        <On Platform="iOS" Value="Open het Bedieningspaneel (Control Center) door vanaf de rechterbovenhoek omlaag te vegen. Voeg daar de 'Open StoreIt'-Control toe, of zet die op je toegangsscherm. Zo heb je StoreIt altijd snel bij de hand!" />
-                        <On Platform="Android" Value="Veeg vanaf de bovenkant omlaag om Snelle instellingen (Quick Settings) te openen. Tik op Bewerken (potlood-icoon) en voeg de StoreIt-tegel toe. Zo heb je StoreIt altijd snel bij de hand!" />
-                    </OnPlatform>
-                </Label.Text>
-            </Label>
+            <Label FontSize="16" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource SecondaryTextDark}}"
+                   HorizontalTextAlignment="Start" IsVisible="{OnPlatform iOS=True, Default=False}"
+                   Text="{polyglot:Translate QuickLaunchInstructionsIOS}" />
+            <Label FontSize="16" TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource SecondaryTextDark}}"
+                   HorizontalTextAlignment="Start" IsVisible="{OnPlatform Android=True, Default=False}"
+                   Text="{polyglot:Translate QuickLaunchInstructionsAndroid}" />
         </VerticalStackLayout>
         <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
-            <Button Text="Sluiten" Command="{Binding CloseCommand}"
+            <Button Text="{polyglot:Translate CloseButton}" Command="{Binding CloseCommand}"
                 Style="{StaticResource SecondaryButtonStyle}" />
-            <Button Text="Niet meer tonen" Command="{Binding HideForFutureCommand}"
+            <Button Text="{polyglot:Translate HideWhatsNewButton}" Command="{Binding HideForFutureCommand}"
                 Style="{StaticResource SecondaryButtonStyle}" IsVisible="{Binding IsHideForFutureVisible}"/>
         </HorizontalStackLayout>
     </VerticalStackLayout>

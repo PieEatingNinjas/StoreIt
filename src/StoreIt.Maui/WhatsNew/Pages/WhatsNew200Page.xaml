@@ -1,28 +1,29 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="StoreIt.WhatsNew.Pages.WhatsNew200Page"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:vm="clr-namespace:StoreIt.Maui.WhatsNew"
     x:DataType="vm:WhatsNewViewModel"
     Shell.PresentationMode="ModalAnimated"
     SafeAreaEdges="None">
     <VerticalStackLayout SafeAreaEdges="None" Padding="32,48,32,32" Spacing="28" HorizontalOptions="Fill" VerticalOptions="Center">
-        <Label Text="🥳 Versie 2.0 is hier!" FontSize="28" FontAttributes="Bold" HorizontalOptions="Start"/>
+        <Label Text="{polyglot:Translate Version200Heading}" FontSize="28" FontAttributes="Bold" HorizontalOptions="Start"/>
         <!-- <Label Text="{Binding Title}" FontSize="28" FontAttributes="Bold" HorizontalOptions="Start"/> -->
-        <Label Text="Zelfde app, nieuw design!" HorizontalTextAlignment="Start" FontSize="22" HorizontalOptions="Fill"/>
+        <Label Text="{polyglot:Translate Version200Subtitle}" HorizontalTextAlignment="Start" FontSize="22" HorizontalOptions="Fill"/>
         <VerticalStackLayout Padding="20, 0" Spacing="10">
-            <Label Text="✅ Nieuwe app logo."
+            <Label Text="{polyglot:Translate Version200NewLogo}"
                 FontSize="16" TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
-            <Label Text="✅ Make-over van de gebruikersinterface."
+            <Label Text="{polyglot:Translate Version200InterfaceRedesign}"
                 FontSize="16" TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
-                <Label Text="✅ Makkelijker in gebruik!"
+                <Label Text="{polyglot:Translate Version200EasierToUse}"
                 FontSize="16" TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
-            <Label Text="✅ Klaar voor toekomstige nieuwigheden."
+            <Label Text="{polyglot:Translate Version200FutureUpdates}"
                 FontSize="16" TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
         </VerticalStackLayout>
         <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
-            <Button Text="Sluiten" Command="{Binding CloseCommand}"
+            <Button Text="{polyglot:Translate CloseButton}" Command="{Binding CloseCommand}"
                 Style="{StaticResource SecondaryButtonStyle}" />
-            <Button Text="Niet meer tonen" Command="{Binding HideForFutureCommand}"
+            <Button Text="{polyglot:Translate HideWhatsNewButton}" Command="{Binding HideForFutureCommand}"
                 Style="{StaticResource SecondaryButtonStyle}" IsVisible="{Binding IsHideForFutureVisible}"/>
         </HorizontalStackLayout>
     </VerticalStackLayout>

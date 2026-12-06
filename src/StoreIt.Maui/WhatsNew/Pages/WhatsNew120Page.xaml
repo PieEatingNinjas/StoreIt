@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="StoreIt.WhatsNew.Pages.WhatsNew120Page"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:vm="clr-namespace:StoreIt.Maui.WhatsNew"
     x:DataType="vm:WhatsNewViewModel"
     Shell.PresentationMode="ModalAnimated"
     SafeAreaEdges="None">
     <VerticalStackLayout SafeAreaEdges="None" Padding="32,48,32,32" Spacing="28" HorizontalOptions="Fill" VerticalOptions="Center">
         <Label Text="{Binding Title}" FontSize="28" FontAttributes="Bold" HorizontalOptions="Start"/>
-        <Label Text="↕️ Sorteer je items" HorizontalTextAlignment="Start" FontSize="22" HorizontalOptions="Fill"/>
+        <Label Text="{polyglot:Translate SortingFeatureHeading}" HorizontalTextAlignment="Start" FontSize="22" HorizontalOptions="Fill"/>
         <VerticalStackLayout Padding="20, 0" Spacing="10">
-            <Label Text="✅ Kies hoe je items geordend worden: laatst gebruikt of op naam."
+            <Label Text="{polyglot:Translate SortingOptionsDescription}"
                 FontSize="16" TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
-            <Label Text="✅ Favorieten blijven altijd bovenaan."
+            <Label Text="{polyglot:Translate FavoritesStayOnTop}"
                 FontSize="16" TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
-            <Label Text="✅ Open het via de knop 'Sorteren' bovenaan."
+            <Label Text="{polyglot:Translate OpenSortButtonInstruction}"
                 FontSize="16" TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" HorizontalTextAlignment="Start"/>
         </VerticalStackLayout>
         <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
-            <Button Text="Sluiten" Command="{Binding CloseCommand}"
+            <Button Text="{polyglot:Translate CloseButton}" Command="{Binding CloseCommand}"
                 Style="{StaticResource SecondaryButtonStyle}" />
-            <Button Text="Niet meer tonen" Command="{Binding HideForFutureCommand}"
+            <Button Text="{polyglot:Translate HideWhatsNewButton}" Command="{Binding HideForFutureCommand}"
                 Style="{StaticResource SecondaryButtonStyle}" IsVisible="{Binding IsHideForFutureVisible}"/>
         </HorizontalStackLayout>
     </VerticalStackLayout>

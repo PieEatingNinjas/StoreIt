@@ -25,7 +25,7 @@ public sealed class MainViewModelTests
     }
 
     private MainViewModel CreateViewModel() =>
-        new(_database.Object, _navigation.Object, _dialogs.Object, _preferences.Object, _incomingLinks.Object);
+        new(_database.Object, _navigation.Object, _dialogs.Object, _preferences.Object, _incomingLinks.Object, TestResources.Create());
 
     [Theory]
     [InlineData("NameAscending", CardSortMode.NameAscending)]
@@ -175,5 +175,20 @@ public sealed class MainViewModelTests
 
         _preferences.Verify(service => service.SetString(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         _database.Verify(service => service.GetCardsAsync(It.IsAny<CardSortMode>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task OpenSortPicker_EnglishLabels_PreservesStableSortMode()
+    {
+        _dialogs.Setup(service => service.DisplaySelectionMenu("Sort by", "Cancel",
+            It.Is<IReadOnlyList<SelectionOption<CardSortMode>>>(options =>
+                options.Any(option => option.Label == "Name (A-Z)" && option.Value == CardSortMode.NameAscending))))
+            .ReturnsAsync(CardSortMode.NameAscending);
+        var viewModel = new MainViewModel(_database.Object, _navigation.Object, _dialogs.Object, _preferences.Object,
+            _incomingLinks.Object, TestResources.Create("en"));
+
+        await viewModel.OpenSortPickerCommand.ExecuteAsync(null);
+
+        _preferences.Verify(service => service.SetString("CardSortMode", nameof(CardSortMode.NameAscending)), Times.Once);
     }
 }

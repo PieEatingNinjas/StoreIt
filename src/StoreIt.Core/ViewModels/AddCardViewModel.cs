@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using Polyglot;
 using StoreIt.Core.BiometricSecurity;
 using StoreIt.Core.Dialogs;
 using StoreIt.Core.Helpers;
@@ -16,12 +17,20 @@ namespace StoreIt.Maui.ViewModels;
 public partial class AddCardViewModel : ObservableObject
 {
     private const string TextDisplayOption = CodeTypeCatalog.TextFormat;
+    private static readonly (string Key, string Value)[] ColorDefinitions =
+    [
+        ("ColorOrange", "#FF6B35"), ("ColorBlue", "#2196F3"),
+        ("ColorGreen", "#4CAF50"), ("ColorRed", "#F44336"),
+        ("ColorPurple", "#9C27B0"), ("ColorTeal", "#009688"),
+        ("ColorIndigo", "#3F51B5"), ("ColorPink", "#E91E63")
+    ];
 
     private readonly IDatabaseService _databaseService;
     private readonly IUserPreferencesService _userPreferencesService;
     private readonly IAppNavigationService _navigationService;
     private readonly IDialogService _dialogService;
     private readonly IBiometricService _biometricService;
+    private readonly ILocalizedResourcesProvider _resources;
 
     private CustomerCard? _originalCard;
     private bool _cannotChangeIsPrivate;
@@ -55,11 +64,8 @@ public partial class AddCardViewModel : ObservableObject
     [ObservableProperty]
     private bool showSaveHint;
 
-    [ObservableProperty]
-    private string title = "Nieuw Item";
-
-    [ObservableProperty]
-    private string subTitle = "Nieuw item toevoegen";
+    public string Title => _resources[IsEditing ? "EditCardTitle" : "AddCardTitle"];
+    public string SubTitle => _resources[IsEditing ? "EditCardTitle" : "AddCardSubtitle"];
 
     [ObservableProperty]
     private bool isPrivate;
@@ -67,19 +73,9 @@ public partial class AddCardViewModel : ObservableObject
     [ObservableProperty]
     private bool isPrivateOptionAvailable;
 
-    public List<CardColor> AvailableColors { get; } =
-    [
-        new CardColor { Name = "Oranje", Value = "#FF6B35" },
-        new CardColor { Name = "Blauw", Value = "#2196F3" },
-        new CardColor { Name = "Groen", Value = "#4CAF50" },
-        new CardColor { Name = "Rood", Value = "#F44336" },
-        new CardColor { Name = "Paars", Value = "#9C27B0" },
-        new CardColor { Name = "Teal", Value = "#009688" },
-        new CardColor { Name = "Indigo", Value = "#3F51B5" },
-        new CardColor { Name = "Roze", Value = "#E91E63" }
-    ];
+    public List<CardColor> AvailableColors { get; }
 
-    private readonly List<CodeTypeOption> _allCodeTypes = CodeTypeCatalog.CreateOptions();
+    private readonly List<CodeTypeOption> _allCodeTypes;
 
     public ObservableCollection<CodeTypeOption> CodeTypeOptions { get; } = [];
 
@@ -90,13 +86,19 @@ public partial class AddCardViewModel : ObservableObject
         IUserPreferencesService userPreferencesService,
         IAppNavigationService navigationService,
         IDialogService dialogService,
-        IBiometricService biometricService)
+        IBiometricService biometricService,
+        ILocalizedResourcesProvider resources, IMessenger messenger)
     {
         _databaseService = databaseService;
         _userPreferencesService = userPreferencesService;
         _navigationService = navigationService;
         _dialogService = dialogService;
         _biometricService = biometricService;
+        _resources = resources;
+        AvailableColors = ColorDefinitions.Select(color =>
+            new CardColor { Name = resources[color.Key], Value = color.Value }).ToList();
+        _allCodeTypes = CodeTypeCatalog.CreateOptions(resources);
+        messenger.Register<AddCardViewModel, CultureChangedMessage>(this, static (recipient, _) => recipient.RefreshTranslations());
 
         // Initialize with random color for new cards
         SelectRandomColor();
@@ -119,16 +121,33 @@ public partial class AddCardViewModel : ObservableObject
     {
         if (value > 0)
         {
-            Title = "Item bewerken";
-            SubTitle = "Item bewerken";
             IsEditing = true;
             _ = LoadCardAsync(value);
         }
         else
         {
-            Title = "Nieuw Item";
             IsEditing = false;
-            SubTitle = "Nieuw item toevoegen";
+        }
+    }
+
+    partial void OnIsEditingChanged(bool value)
+    {
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(SubTitle));
+    }
+
+    private void RefreshTranslations()
+    {
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(SubTitle));
+        for (var i = 0; i < AvailableColors.Count; i++)
+        {
+            AvailableColors[i].Name = _resources[ColorDefinitions[i].Key];
+        }
+
+        foreach (var option in _allCodeTypes)
+        {
+            option.RefreshTranslations();
         }
     }
 
@@ -254,7 +273,7 @@ public partial class AddCardViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Ooops...", $"Item kon niet geladen worden: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["CommonOops"], string.Format(_resources["CardLoadFailed"], ex.Message), _resources["CommonOK"]);
         }
     }
 
@@ -312,7 +331,7 @@ public partial class AddCardViewModel : ObservableObject
         {
             if (await _biometricService.IsAvailableAsync())
             {
-                if (await _biometricService.AuthenticateAsync("Authenticeer om de privacy-instelling te wijzigen."))
+                if (await _biometricService.AuthenticateAsync(_resources["CardPrivacyChangeAuthentication"]))
                 {
                     //All good!
                     IsPrivate = isPrivate;
@@ -380,7 +399,7 @@ public partial class AddCardViewModel : ObservableObject
     {
         if (_allCodeTypes.All(option => option.Format != format))
         {
-            _allCodeTypes.Add(CodeTypeCatalog.CreateUnknown(format));
+            _allCodeTypes.Add(CodeTypeCatalog.CreateUnknown(_resources, format));
         }
     }
 
@@ -404,7 +423,7 @@ public partial class AddCardViewModel : ObservableObject
         {
             if (string.IsNullOrWhiteSpace(Name))
             {
-                await _dialogService.DisplayAlert("Validatie", "Voer een naam in.", "OK");
+                await _dialogService.DisplayAlert(_resources["ValidationTitle"], _resources["ValidationNameRequired"], _resources["CommonOK"]);
                 return;
             }
 
@@ -412,8 +431,8 @@ public partial class AddCardViewModel : ObservableObject
 
             if (!hasCode)
             {
-                await _dialogService.DisplayAlert("Validatie",
-                    "Voer een code of nummer in.", "OK");
+                await _dialogService.DisplayAlert(_resources["ValidationTitle"],
+                    _resources["ValidationCodeRequired"], _resources["CommonOK"]);
                 return;
             }
 
@@ -421,8 +440,8 @@ public partial class AddCardViewModel : ObservableObject
             var isBarcode = SelectedDisplayAs != TextDisplayOption;
             if (isBarcode && !BarCodeHelper.IsValidBarcodeFormat(code, SelectedDisplayAs))
             {
-                await _dialogService.DisplayAlert("Validatie",
-                    $"De code is niet geldig voor {SelectedCodeType?.Title ?? SelectedDisplayAs}.", "OK");
+                await _dialogService.DisplayAlert(_resources["ValidationTitle"],
+                    string.Format(_resources["ValidationCodeInvalid"], SelectedCodeType?.Title ?? SelectedDisplayAs), _resources["CommonOK"]);
                 return;
             }
 
@@ -441,14 +460,14 @@ public partial class AddCardViewModel : ObservableObject
 
             await _databaseService.SaveCardAsync(card);
 
-            await _dialogService.DisplayAlert("Succes",
-                IsEditing ? "Item bijgewerkt!" : "Item opgeslagen!", "OK");
+            await _dialogService.DisplayAlert(_resources["SuccessTitle"],
+                _resources[IsEditing ? "CardUpdated" : "CardSaved"], _resources["CommonOK"]);
 
             await _navigationService.GoBack();
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Error", $"Kan Item niet opslaan: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["CardSaveErrorTitle"], string.Format(_resources["CardSaveFailed"], ex.Message), _resources["CommonOK"]);
         }
     }
 

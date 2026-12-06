@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using Polyglot;
 using StoreIt.Core.BiometricSecurity;
 using StoreIt.Core.Brightness;
 using StoreIt.Core.Dialogs;
@@ -21,8 +23,10 @@ public partial class ViewCardViewModel : ObservableObject
     private readonly IDialogService _dialogService;
     private readonly IBiometricService _biometricService;
     private readonly ICardShareService _cardShareService;
+    private readonly ILocalizedResourcesProvider _resources;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FavoriteActionDescription))]
     [NotifyCanExecuteChangedFor(nameof(EditCardCommand), nameof(DeleteCardCommand),
         nameof(ToggleFavoriteCommand), nameof(ShareCardCommand))]
     private CustomerCard? card;
@@ -47,6 +51,8 @@ public partial class ViewCardViewModel : ObservableObject
     private bool isLoading = true;
 
     public bool CanManageCard => Card is not null && !IsLoading && !IsAuthenticating;
+    public string FavoriteActionDescription => _resources[Card?.IsFavorite == true
+        ? "RemoveFromFavoritesDescription" : "AddToFavoritesDescription"];
 
     public ViewCardViewModel(IDatabaseService databaseService,
         IPlatformBrightnessService brightnessService,
@@ -54,7 +60,7 @@ public partial class ViewCardViewModel : ObservableObject
         IAppNavigationService appNavigationService,
         IDialogService dialogService,
         IBiometricService biometricService,
-        ICardShareService cardShareService)
+        ICardShareService cardShareService, ILocalizedResourcesProvider resources, IMessenger messenger)
     {
         _databaseService = databaseService;
         _brightnessService = brightnessService;
@@ -63,6 +69,9 @@ public partial class ViewCardViewModel : ObservableObject
         _dialogService = dialogService;
         _biometricService = biometricService;
         _cardShareService = cardShareService;
+        _resources = resources;
+        messenger.Register<ViewCardViewModel, CultureChangedMessage>(this,
+            static (recipient, _) => recipient.OnPropertyChanged(nameof(FavoriteActionDescription)));
         isBrightnessControlSupported = _brightnessService.IsBrightnessControlSupported;
     }
 
@@ -86,7 +95,7 @@ public partial class ViewCardViewModel : ObservableObject
             if (card == null)
             {
                 IsAuthenticating = false;
-                await _dialogService.DisplayAlert("Fout", "Item niet gevonden.", "OK");
+                await _dialogService.DisplayAlert(_resources["CommonError"], _resources["CardNotFound"], _resources["CommonOK"]);
                 cancellationToken.ThrowIfCancellationRequested();
                 await _navigationService.GoBack();
                 return;
@@ -103,14 +112,14 @@ public partial class ViewCardViewModel : ObservableObject
                 if (isBiometricAvailable)
                 {
                     // Require biometric authentication for private cards
-                    var authResult = await _biometricService.AuthenticateAsync("Authenticeer om dit item te bekijken");
+                    var authResult = await _biometricService.AuthenticateAsync(_resources["CardViewAuthentication"]);
                     cancellationToken.ThrowIfCancellationRequested();
 
                     if (!authResult)
                     {
                         // Authentication failed — navigate back
-                        await _dialogService.DisplayAlert("Authenticatie vereist",
-                            "Je moet je authenticeren om je item te kunnen bekijken.", "OK");
+                        await _dialogService.DisplayAlert(_resources["AuthenticationRequiredTitle"],
+                            _resources["AuthenticationRequiredMessage"], _resources["CommonOK"]);
                         cancellationToken.ThrowIfCancellationRequested();
                         await _navigationService.GoBack();
                         return;
@@ -119,9 +128,8 @@ public partial class ViewCardViewModel : ObservableObject
                 else
                 {
                     // Biometrics unavailable but card is private
-                    await _dialogService.DisplayAlert("Beveiliging niet beschikbaar",
-                        "Dit item is beveiligd, maar je apparaat ondersteunt dit niet. Stel biometrische beveiliging (opnieuw) in op je apparaat.",
-                        "OK");
+                    await _dialogService.DisplayAlert(_resources["SecurityUnavailableTitle"],
+                        _resources["SecurityUnavailableMessage"], _resources["CommonOK"]);
                     cancellationToken.ThrowIfCancellationRequested();
                     await _navigationService.GoBack();
                     return;
@@ -137,7 +145,7 @@ public partial class ViewCardViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Fout", $"Er ging iets mis bij het authenticeren: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["CommonError"], string.Format(_resources["AuthenticationFailed"], ex.Message), _resources["CommonOK"]);
             if (!cancellationToken.IsCancellationRequested)
             {
                 await _navigationService.GoBack();
@@ -178,7 +186,7 @@ public partial class ViewCardViewModel : ObservableObject
         }
         else
         {
-            await _dialogService.DisplayAlert("Fout", "Item niet gevonden.", "OK");
+            await _dialogService.DisplayAlert(_resources["CommonError"], _resources["CardNotFound"], _resources["CommonOK"]);
             await _navigationService.GoBack();
         }
     }
@@ -206,7 +214,7 @@ public partial class ViewCardViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Fout", $"Item kon niet bewerkt worden: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["CommonError"], string.Format(_resources["CardEditFailed"], ex.Message), _resources["CommonOK"]);
         }
     }
 
@@ -220,11 +228,10 @@ public partial class ViewCardViewModel : ObservableObject
         }
 
         if (selectedCard.IsPrivate && !await _dialogService.DisplayAlert(
-                "Beveiligde kaart delen?",
-                "De deellink bevat de kaartgegevens voor iedereen met de link. De gedeelde link zelf is niet versleuteld " +
-                "en biometrische beveiliging op je apparaat beschermt de gegevens niet nadat je ze deelt. Toch delen?",
-                "Delen",
-                "Annuleren"))
+                _resources["SharePrivateCardTitle"],
+                _resources["SharePrivateCardMessage"],
+                _resources["CommonShare"],
+                _resources["CommonCancel"]))
         {
             return;
         }
@@ -235,11 +242,22 @@ public partial class ViewCardViewModel : ObservableObject
         }
         catch (InvalidCardPayloadException ex)
         {
-            await _dialogService.DisplayAlert("Delen mislukt", ex.Message, "OK");
+            var key = ex.Reason switch
+            {
+                InvalidCardPayloadReason.TooMuchData => "SharePayloadTooMuchData",
+                InvalidCardPayloadReason.TooLarge => "SharePayloadTooLarge",
+                InvalidCardPayloadReason.InvalidCard => "SharePayloadInvalidCard",
+                InvalidCardPayloadReason.IncompleteBarcode => "SharePayloadIncompleteBarcode",
+                InvalidCardPayloadReason.InvalidBarcode => "SharePayloadInvalidBarcode",
+                InvalidCardPayloadReason.InvalidCodeCount => "SharePayloadCodeCount",
+                _ => null
+            };
+            await _dialogService.DisplayAlert(_resources["ShareFailedTitle"],
+                key is null ? string.Format(_resources["ShareFailed"], ex.Message) : _resources[key], _resources["CommonOK"]);
         }
         catch (Exception ex)
         {
-            await _dialogService.DisplayAlert("Delen mislukt", $"De kaart kon niet gedeeld worden: {ex.Message}", "OK");
+            await _dialogService.DisplayAlert(_resources["ShareFailedTitle"], string.Format(_resources["ShareFailed"], ex.Message), _resources["CommonOK"]);
         }
     }
 
@@ -252,8 +270,8 @@ public partial class ViewCardViewModel : ObservableObject
             return;
         }
 
-        bool confirm = await _dialogService.DisplayAlert("Ben je zeker?",
-            $"Ben je zeker dat je item '{selectedCard.Name}' wil verwijderen?", "Ja", "Nee");
+        bool confirm = await _dialogService.DisplayAlert(_resources["DeleteCardTitle"],
+            string.Format(_resources["DeleteCardMessage"], selectedCard.Name), _resources["CommonYes"], _resources["CommonNo"]);
 
         if (confirm)
         {
@@ -264,7 +282,7 @@ public partial class ViewCardViewModel : ObservableObject
             }
             catch (Exception ex)
             {
-                await _dialogService.DisplayAlert("Fout", $"Item kon niet verwijderd worden: {ex.Message}", "OK");
+                await _dialogService.DisplayAlert(_resources["CommonError"], string.Format(_resources["CardDeleteFailed"], ex.Message), _resources["CommonOK"]);
             }
         }
     }
@@ -284,12 +302,14 @@ public partial class ViewCardViewModel : ObservableObject
             selectedCard.IsFavorite = !wasFavorite;
             await _databaseService.SaveCardAsync(selectedCard);
             OnPropertyChanged(nameof(Card));
+            OnPropertyChanged(nameof(FavoriteActionDescription));
         }
         catch (Exception ex)
         {
             selectedCard.IsFavorite = wasFavorite;
             OnPropertyChanged(nameof(Card));
-            await _dialogService.DisplayAlert("Fout", $"Favoriet kon niet gewijzigd worden: {ex.Message}", "OK");
+            OnPropertyChanged(nameof(FavoriteActionDescription));
+            await _dialogService.DisplayAlert(_resources["CommonError"], string.Format(_resources["FavoriteUpdateFailed"], ex.Message), _resources["CommonOK"]);
         }
     }
 

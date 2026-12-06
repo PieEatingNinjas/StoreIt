@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="StoreIt.Maui.AppShell"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:local="clr-namespace:StoreIt.Maui"
     xmlns:views="clr-namespace:StoreIt.Maui.Views"
     xmlns:navigation="clr-namespace:StoreIt.Navigation;assembly=StoreIt.Maui"
-    Title="StoreIt"
+    Title="{polyglot:Translate AppName}"
     FlyoutBehavior="Disabled">
 
     <!--  Main Tab  -->
     <TabBar>
         <ShellContent
-            Title="Mijn Items"
+            Title="{polyglot:Translate MyItemsTabTitle}"
             ContentTemplate="{DataTemplate views:MainPage}"
             Icon="cards"
             Route="{x:Static navigation:Pages.MainPage}" />
         <ShellContent
-            Title="Instellingen"
+            Title="{polyglot:Translate SettingsTitle}"
             ContentTemplate="{DataTemplate views:SettingsPage}"
             Icon="settings"
             Route="{x:Static navigation:Pages.SettingsPage}" />

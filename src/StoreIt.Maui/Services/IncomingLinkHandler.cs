@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using Polyglot;
 using StoreIt.Core.Dialogs;
 using StoreIt.Core.Sharing;
 using StoreIt.Sharing.Services;
@@ -8,7 +9,8 @@ namespace StoreIt.Maui.Services;
 public sealed class IncomingLinkHandler(
     ICardImportService importService,
     IDialogService dialogService,
-    ILogger<IncomingLinkHandler> logger) : IIncomingLinkHandler
+    ILogger<IncomingLinkHandler> logger,
+    ILocalizedResourcesProvider resources) : IIncomingLinkHandler
 {
     public event EventHandler? CardsImported;
 
@@ -19,24 +21,24 @@ public sealed class IncomingLinkHandler(
             var cards = await importService.ImportAsync(link, cancellationToken);
             CardsImported?.Invoke(this, EventArgs.Empty);
             var message = cards.Count == 1
-                ? $"Kaart {cards[0].Name} toegevoegd."
-                : $"{cards.Count} kaarten toegevoegd.";
-            await dialogService.DisplayAlert("Kaart toegevoegd", message, "OK");
+                ? string.Format(resources["ImportedCardAddedOne"], cards[0].Name)
+                : string.Format(resources["ImportedCardsAddedMany"], cards.Count);
+            await dialogService.DisplayAlert(resources["ImportedCardAddedTitle"], message, resources["CommonOK"]);
         }
         catch (UnsupportedCardVersionException)
         {
             await dialogService.DisplayAlert(
-                "Update vereist",
-                "Deze gedeelde kaart gebruikt een nieuwere versie. Update StoreIt om de kaart te importeren.",
-                "OK");
+                resources["SharedCardUpdateRequiredTitle"],
+                resources["SharedCardUpdateRequiredMessage"],
+                resources["CommonOK"]);
         }
         catch (InvalidCardPayloadException ex)
         {
             logger.LogWarning(ex, "Rejected invalid StoreIt import link");
             await dialogService.DisplayAlert(
-                "Importeren mislukt",
-                "Deze StoreIt-link is ongeldig of beschadigd. Er is niets toegevoegd.",
-                "OK");
+                resources["ImportFailedTitle"],
+                resources["InvalidSharedCardMessage"],
+                resources["CommonOK"]);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -45,9 +47,9 @@ public sealed class IncomingLinkHandler(
         {
             logger.LogError(ex, "Could not import StoreIt card link");
             await dialogService.DisplayAlert(
-                "Importeren mislukt",
-                "De kaart kon niet worden toegevoegd. Probeer het opnieuw.",
-                "OK");
+                resources["ImportFailedTitle"],
+                resources["CardImportRetryMessage"],
+                resources["CommonOK"]);
         }
     }
 }

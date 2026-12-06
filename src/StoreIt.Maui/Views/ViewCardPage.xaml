@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <bottomsheet:BottomSheet
     x:Class="StoreIt.Maui.Views.ViewCardPage"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
     xmlns:bottomsheet="http://pluginmauibottomsheet.com"
     xmlns:controls="clr-namespace:StoreIt.Maui.Controls"
     xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
@@ -45,7 +46,7 @@
     </bottomsheet:BottomSheet.Triggers>
     <bottomsheet:BottomSheet.Header>
         <bottomsheet:BottomSheetHeader
-            TitleText="Kaart"
+            TitleText="{polyglot:Translate CardSheetTitle}"
             CloseButtonPosition="TopLeft"
             HeaderAppearance="RightButton"
             ShowCloseButton="True">
@@ -54,6 +55,7 @@
                     AutomationId="FavoriteCardAction"
                     Command="{Binding ToggleFavoriteCommand}"
                     HorizontalOptions="End"
+                    SemanticProperties.Description="{Binding FavoriteActionDescription}"
                     VerticalOptions="Center">
                     <Button.Style>
                         <Style TargetType="Button">
@@ -64,11 +66,9 @@
                             <Setter Property="WidthRequest" Value="44" />
                             <Setter Property="Padding" Value="10" />
                             <Setter Property="BorderWidth" Value="0" />
-                            <Setter Property="SemanticProperties.Description" Value="Toevoegen aan favorieten" />
                             <Style.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding Card.IsFavorite}" Value="True">
                                     <Setter Property="ImageSource" Value="star_filled.png" />
-                                    <Setter Property="SemanticProperties.Description" Value="Verwijderen uit favorieten" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -161,19 +161,19 @@
                                     Icon="👆"
                                     IsShowing="{Binding ShowZoomHint}"
                                     ShowDuration="1500"
-                                    Text="Tik om te zoomen" />
+                                    Text="{polyglot:Translate ZoomHint}" />
                                 <controls:HintControl
                                     HorizontalOptions="Center"
                                     Icon="👆"
                                     IsShowing="{Binding ShowCopyHint}"
                                     ShowDuration="1500"
-                                    Text="Tik om de code te kopiëren" />
+                                    Text="{polyglot:Translate CopyCodeHint}" />
                                 <controls:HintControl
                                     x:Name="copyHint"
                                     HorizontalOptions="Center"
                                     Icon="📋"
                                     ShowDuration="1500"
-                                    Text="Code gekopieerd" />
+                                    Text="{polyglot:Translate CodeCopiedHint}" />
                             </Grid>
                         </VerticalStackLayout>
 
@@ -183,7 +183,7 @@
                                 FontSize="12"
                                 FontAttributes="Bold"
                                 CharacterSpacing="1"
-                                Text="KAART BEHEREN"
+                                Text="{polyglot:Translate ManageCardHeading}"
                                 TextColor="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"
                                 SemanticProperties.HeadingLevel="Level2" />
                             <Grid x:Name="cardActions" ColumnDefinitions="*" RowDefinitions="Auto,Auto"
@@ -194,8 +194,8 @@
                                     Command="{Binding EditCardCommand}"
                                     ImageSource="{AppThemeBinding Light=edit.png, Dark=edit_dark.png}"
                                     Style="{StaticResource CardActionStyle}"
-                                    Text="Bewerken"
-                                    SemanticProperties.Description="Kaart bewerken" />
+                                    Text="{polyglot:Translate EditCardButton}"
+                                    SemanticProperties.Description="{polyglot:Translate EditCardDescription}" />
                                 <Button
                                     x:Name="shareAction"
                                     Grid.Row="1"
@@ -203,8 +203,8 @@
                                     Command="{Binding ShareCardCommand}"
                                     ImageSource="{AppThemeBinding Light=share.png, Dark=share_dark.png}"
                                     Style="{StaticResource CardActionStyle}"
-                                    Text="Delen"
-                                    SemanticProperties.Description="Kaart delen" />
+                                    Text="{polyglot:Translate CommonShare}"
+                                    SemanticProperties.Description="{polyglot:Translate ShareCardDescription}" />
                             </Grid>
                             <Button
                                 AutomationId="DeleteCardAction"
@@ -214,9 +214,9 @@
                                 Command="{Binding DeleteCardCommand}"
                                 ImageSource="delete_card.png"
                                 Style="{StaticResource CardActionStyle}"
-                                Text="Verwijderen"
+                                Text="{polyglot:Translate DeleteCardButton}"
                                 TextColor="{AppThemeBinding Light=#BE123C, Dark=#FDA4AF}"
-                                SemanticProperties.Description="Kaart verwijderen" />
+                                SemanticProperties.Description="{polyglot:Translate DeleteCardDescription}" />
                         </VerticalStackLayout>
                     </Grid>
                 </ScrollView>
@@ -230,7 +230,7 @@
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
                     IsVisible="{Binding IsAuthenticating, TargetNullValue=False, FallbackValue=False}"
-                    Text="Authenticatie vereist"
+                    Text="{polyglot:Translate AuthenticationRequiredTitle}"
                     TextColor="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
             </Grid>
         </bottomsheet:BottomSheetContent>

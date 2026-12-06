@@ -85,6 +85,24 @@ public sealed class LocalizationResourceTests
         Assert.Equal(keys, matches.Select(match => match.Groups[1].Value).Order());
     }
 
+    [Theory]
+    [InlineData("en")]
+    [InlineData("nl")]
+    public void NativeControl_StringsMatchInventory(string language)
+    {
+        using var stream = typeof(LocalizationResourceTests).Assembly.GetManifestResourceStream($"iOS.{language}.Localizable.strings");
+        Assert.NotNull(stream);
+        using var reader = new StreamReader(stream);
+        var strings = Regex.Matches(reader.ReadToEnd(), "^\"([^\"]+)\"\\s*=\\s*\"([^\"]+)\"\\s*;", RegexOptions.Multiline)
+            .ToDictionary(match => match.Groups[1].Value, match => match.Groups[2].Value);
+        var culture = language == "en" ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(language);
+        var resources = GetResources(culture);
+
+        Assert.Equal(resources["OpenStoreItControlName"], strings["Open StoreIt"]);
+        Assert.Equal(resources["OpenStoreItControlDescription"], strings["Open StoreIt to see your cards."]);
+        Assert.Equal(resources["OpenStoreItIntentDescription"], strings["Opens the StoreIt app."]);
+    }
+
     private static Dictionary<string, string> GetResources(CultureInfo culture)
     {
         var resourceSet = AppResources.ResourceManager.GetResourceSet(culture, true, false);

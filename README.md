@@ -57,8 +57,9 @@ known preferences from older StoreIt releases select Dutch; without one, the app
 best supported OS app language (Dutch or English), falling back to English. The choice is saved
 and can be changed in Settings; the app does not continuously follow the device language.
 Older installations without a recognizable preference cannot be distinguished from new ones.
-Existing interface labels are not yet connected to localization. Polyglot also applies the
-selected language to date and number formatting.
+Interface labels use Polyglot, which also applies the selected language to date and number
+formatting. The iOS Control Center control and App Intent are localized by iOS and follow its
+language settings rather than the language selected within StoreIt.
 
 All .NET projects use **.NET 11**. Core, persistence, and tests target `net11.0`;
 the MAUI app additionally targets `net11.0-android` and `net11.0-ios27.2`.

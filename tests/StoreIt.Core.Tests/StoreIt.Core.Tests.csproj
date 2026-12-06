@@ -24,4 +24,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="../../src/StoreIt.Maui/Resources/Strings/AppResources.resx" Link="Resources/AppResources.resx" />
+    <EmbeddedResource Include="../../src/StoreIt.Maui/Resources/Strings/AppResources.nl.resx" Link="Resources/AppResources.nl.resx" />
+  </ItemGroup>
+
 </Project>

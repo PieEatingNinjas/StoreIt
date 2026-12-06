@@ -1,5 +1,7 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.Messaging;
 using Moq;
+using Polyglot;
 using StoreIt.Core.BiometricSecurity;
 using StoreIt.Core.Dialogs;
 using StoreIt.Core.Helpers;
@@ -21,6 +23,8 @@ public sealed class AddCardViewModelTests : IDisposable
     private readonly Mock<IAppNavigationService> _navigation = new();
     private readonly Mock<IDialogService> _dialogs = new();
     private readonly Mock<IBiometricService> _biometrics = new();
+    private readonly WeakReferenceMessenger _messenger = new();
+    private readonly LocalizedResourcesProvider _resources = TestResources.Create();
     private AddCardViewModel? _viewModel;
 
     public AddCardViewModelTests()
@@ -32,7 +36,8 @@ public sealed class AddCardViewModelTests : IDisposable
 
     private AddCardViewModel CreateViewModel()
     {
-        _viewModel = new(_database.Object, _preferences.Object, _navigation.Object, _dialogs.Object, _biometrics.Object);
+        _viewModel = new(_database.Object, _preferences.Object, _navigation.Object, _dialogs.Object, _biometrics.Object,
+            _resources, _messenger);
         return _viewModel;
     }
 
@@ -42,6 +47,39 @@ public sealed class AddCardViewModelTests : IDisposable
         {
             WeakReferenceMessenger.Default.UnregisterAll(_viewModel);
         }
+    }
+
+    [Fact]
+    public void CultureChange_RefreshesDynamicLabelsWithoutChangingCardState()
+    {
+        var viewModel = CreateViewModel();
+        viewModel.Name = "Customer";
+        viewModel.CodeInput = "123";
+        var selectedColor = viewModel.SelectedColorObject;
+        var selectedType = viewModel.SelectedCodeType;
+        var colorValue = viewModel.SelectedColor;
+        var codeFormat = viewModel.SelectedDisplayAs;
+        var textOption = viewModel.CodeTypeOptions.First(option => option.Format == CodeTypeCatalog.TextFormat);
+        var changes = new List<string?>();
+        textOption.PropertyChanged += (_, args) => changes.Add(args.PropertyName);
+        Assert.Equal("Alleen tekst", textOption.Title);
+
+        _resources.UpdateCulture(CultureInfo.GetCultureInfo("en"));
+        _messenger.Send(new CultureChangedMessage(CultureInfo.GetCultureInfo("en")));
+
+        Assert.Equal("New Item", viewModel.Title);
+        Assert.Equal("Text only", textOption.Title);
+        Assert.Equal("No barcode. Ideal for access codes or PINs", textOption.Subtitle);
+        Assert.Contains(nameof(textOption.Title), changes);
+        Assert.Contains(nameof(textOption.Subtitle), changes);
+        Assert.Contains(nameof(textOption.StatusText), changes);
+        Assert.Equal("Orange", viewModel.AvailableColors[0].Name);
+        Assert.Equal("Customer", viewModel.Name);
+        Assert.Equal("123", viewModel.CodeInput);
+        Assert.Equal(colorValue, viewModel.SelectedColor);
+        Assert.Equal(codeFormat, viewModel.SelectedDisplayAs);
+        Assert.Same(selectedColor, viewModel.SelectedColorObject);
+        Assert.Same(selectedType, viewModel.SelectedCodeType);
     }
 
     [Fact]
@@ -172,7 +210,7 @@ public sealed class AddCardViewModelTests : IDisposable
 
         await viewModel.SaveCardCommand.ExecuteAsync(null);
 
-        _dialogs.Verify(service => service.DisplayAlert("Error",
+        _dialogs.Verify(service => service.DisplayAlert("Fout",
             It.Is<string>(message => message.Contains("Storage full")), "OK"), Times.Once);
         _navigation.Verify(service => service.GoBack(), Times.Never);
     }

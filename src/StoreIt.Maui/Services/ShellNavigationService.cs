@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Plugin.Maui.BottomSheet.Navigation;
+using Polyglot;
 using StoreIt.Core.Navigation;
 using StoreIt.Maui.Views;
 using StoreIt.Navigation;
@@ -11,14 +12,16 @@ public class ShellNavigationService : IAppNavigationService
     private readonly IBottomSheetNavigationService _bottomSheetNavigation;
     private readonly IServiceProvider _serviceProvider;
     private readonly ILogger<ShellNavigationService> _logger;
+    private readonly ILocalizedResourcesProvider _resources;
     private int? _cardToResume;
 
     public ShellNavigationService(IBottomSheetNavigationService bottomSheetNavigation, IServiceProvider serviceProvider,
-        ILogger<ShellNavigationService> logger)
+        ILogger<ShellNavigationService> logger, ILocalizedResourcesProvider resources)
     {
         _bottomSheetNavigation = bottomSheetNavigation;
         _serviceProvider = serviceProvider;
         _logger = logger;
+        _resources = resources;
     }
 
     public async Task GoBack()
@@ -144,7 +147,7 @@ public class ShellNavigationService : IAppNavigationService
         if (!result.Success || result.Cancelled)
         {
             _logger.LogError(result.Exception, "Card bottom-sheet navigation failed. Cancelled: {Cancelled}", result.Cancelled);
-            throw new InvalidOperationException("De kaartweergave kon niet geopend of gesloten worden.", result.Exception);
+            throw new InvalidOperationException(_resources["CardViewNavigationFailed"], result.Exception);
         }
     }
 

@@ -1,4 +1,5 @@
 using Plugin.Maui.Biometric;
+using Polyglot;
 using StoreIt.Core.BiometricSecurity;
 
 namespace StoreIt.Maui.Services;
@@ -6,10 +7,12 @@ namespace StoreIt.Maui.Services;
 public class BiometricService : IBiometricService
 {
     private readonly IBiometric _biometric;
+    private readonly ILocalizedResourcesProvider _resources;
 
-    public BiometricService(IBiometric biometric)
+    public BiometricService(IBiometric biometric, ILocalizedResourcesProvider resources)
     {
         _biometric = biometric;
+        _resources = resources;
     }
 
     public async Task<bool> IsAvailableAsync()
@@ -42,9 +45,9 @@ public class BiometricService : IBiometricService
 
             var request = new AuthenticationRequest
             {
-                Title = "Biometrische authenticatie",
+                Title = _resources["BiometricAuthenticationTitle"],
                 Subtitle = reason,
-                NegativeText = "Annuleren",
+                NegativeText = _resources["CommonCancel"],
                 Description = reason,
                 AllowPasswordAuth = false
             };

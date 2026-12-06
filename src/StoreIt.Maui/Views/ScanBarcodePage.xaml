@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
       x:Class="StoreIt.Maui.Views.ScanBarcodePage"
+    xmlns:polyglot="clr-namespace:Polyglot.Maui;assembly=Polyglot.Maui"
       xmlns:vm="clr-namespace:StoreIt.Maui.ViewModels"
       xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
-      Title="Scan je barcode"
+      Title="{polyglot:Translate ScanBarcodeTitle}"
       x:DataType="vm:ScanBarcodeViewModel"
       >
       <ContentPage.Resources>
@@ -90,7 +91,7 @@
                         Padding="15,10"
                         FontSize="16"
                         HorizontalOptions="Center"
-                        Text="Houd de barcode binnen het kader"
+                        Text="{polyglot:Translate BarcodeFrameInstruction}"
                         TextColor="White"
                         VerticalOptions="End" />
             </Grid>

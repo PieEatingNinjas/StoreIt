@@ -33,6 +33,8 @@
     <EmbeddedResource Include="../../src/StoreIt.Maui/Platforms/iOS/Info.plist" LogicalName="iOS.Info.plist" />
     <EmbeddedResource Include="../../src/StoreIt.Maui/Platforms/iOS/Resources/en.lproj/InfoPlist.strings" LogicalName="iOS.en.InfoPlist.strings" />
     <EmbeddedResource Include="../../src/StoreIt.Maui/Platforms/iOS/Resources/nl.lproj/InfoPlist.strings" LogicalName="iOS.nl.InfoPlist.strings" />
+    <EmbeddedResource Include="../../src/StoreIt.iOS.Controls/StoreItControls/en.lproj/Localizable.strings" LogicalName="iOS.en.Localizable.strings" />
+    <EmbeddedResource Include="../../src/StoreIt.iOS.Controls/StoreItControls/nl.lproj/Localizable.strings" LogicalName="iOS.nl.Localizable.strings" />
   </ItemGroup>
 
 </Project>
