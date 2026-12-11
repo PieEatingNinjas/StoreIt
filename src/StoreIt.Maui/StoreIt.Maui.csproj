@@ -62,7 +62,7 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Plugin.Maui.Biometric" Version="0.1.2" />
 		<PackageReference Include="Plugin.Maui.BottomSheet" Version="10.0.7" />
-		<PackageReference Include="Polyglot.Maui" Version="1.0.0" />
+		<PackageReference Include="Polyglot.Maui" Version="1.1.0-preview.2" />
 		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
 	</ItemGroup>
 
