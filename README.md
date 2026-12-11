@@ -11,6 +11,10 @@ offline app: data stays on-device in SQLite, with no remote APIs or cloud backen
 
 For app information and download links, visit the [StoreIt website](https://pieeatingninjas.github.io/StoreIt/).
 
+The website and shared-card page support Dutch (default) and English via `?lang=nl` or
+`?lang=en`. Their text lives in `docs/index.html`, `docs/import/index.html`, and
+`docs/assets/i18n.js`. Shared links retain their `d` payload when changing language.
+
 Requires **Android 7.0 (API 24)** or newer and **iOS 15** or newer.
 
 ## Features
