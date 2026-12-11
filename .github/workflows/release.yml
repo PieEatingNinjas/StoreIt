@@ -60,6 +60,7 @@ jobs:
       ios-store-version: ${{ steps.resolve.outputs.ios-store-version }}
       ios-beta: ${{ steps.resolve.outputs.ios-beta }}
       ios-auto: ${{ steps.resolve.outputs.ios-auto }}
+      ios-notes: ${{ steps.ios-notes.outputs.encoded }}
       build-number: ${{ github.run_number }}
       sha: ${{ steps.resolve.outputs.sha }}
 
@@ -79,7 +80,13 @@ jobs:
         REQUIRE_RELEASE: 'true'
       run: bash .github/scripts/resolve-release.sh
 
+    - name: 📝 Encode iOS Release Notes
+      id: ios-notes
+      if: steps.resolve.outputs.ios-version != ''
+      run: echo "encoded=$(base64 -w 0 notes/ios.txt)" >> "$GITHUB_OUTPUT"
+
     - name: 📤 Upload Release Notes
+      if: steps.resolve.outputs.android-version != ''
       uses: actions/upload-artifact@v4
       with:
         name: release-notes
@@ -267,14 +274,13 @@ jobs:
           /p:CodesignProvision="${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}" \
           /p:CodesignKey="${{ secrets.IOS_SIGNING_IDENTITY }}"
 
-    - name: 📥 Download Release Notes
-      uses: actions/download-artifact@v4
-      with:
-        name: release-notes
-        path: notes
-
     - name: 📝 Prepare App Store "What's New"
+      env:
+        IOS_NOTES: ${{ needs.prepare-release.outputs.ios-notes }}
       run: |
+        test -n "$IOS_NOTES"
+        mkdir -p notes
+        printf '%s' "$IOS_NOTES" | base64 --decode > notes/ios.txt
         # App Store: release_notes.txt per locale, max 4000 tekens
         DIR="$RUNNER_TEMP/ios-metadata/${{ env.IOS_LOCALE }}"
         mkdir -p "$DIR"
