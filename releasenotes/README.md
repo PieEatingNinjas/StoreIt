@@ -22,8 +22,9 @@ Terugzoeken kan via de gesloten PR's met dat label, de tags (`android-v1.1.3`) o
 
 De stores zien enkel `x.y.z`; het buildnummer (run-nummer) maakt elke build uniek. Het suffix zit in de tag en notes-bestandsnaam (`1.2.0-beta.1.md`). Een beta moet vóór de finale van die versie komen.
 
-Een bestaande tag (`android-v1.1.3` / `ios-v1.2.0`) wordt niet opnieuw gereleased; de workflow faalt dan vóór het bouwen.
-De tag en GitHub Release worden aangemaakt na een geslaagde store-upload van dat platform.
+Bij een PR- of handmatige release faalt de workflow vóór het bouwen als de tag
+(`android-v1.1.3` / `ios-v1.2.0`) al bestaat. De tag en GitHub Release worden dan aangemaakt
+na een geslaagde store-upload van dat platform. Bij een tag-trigger bestaat de tag uiteraard al.
 
 ## Beta testen vanaf een featurebranch
 
@@ -37,6 +38,25 @@ en een niet-beta voor het andere wordt geweigerd voordat er gebouwd of geüpload
 Niet-beta-releases moeten vanaf `main` starten. Handmatig starten vanaf een tag is niet toegestaan.
 De geselecteerde branch moet deze versie van de workflow en het releasescript bevatten;
 werk oudere featurebranches eerst bij vanuit `main`. Gebruik voor iedere beta een nieuwe, nog niet gebruikte versie.
+
+## Beta starten met een tag
+
+Push een nieuwe beta-tag op de gewenste commit, ongeacht of die op `main` of een andere branch staat:
+
+```bash
+git tag ios-v2.1.0-beta.2
+git push origin ios-v2.1.0-beta.2
+```
+
+Gebruik `android-v2.1.0-beta.2` voor een Android-beta. De tag bepaalt het platform en de versie:
+iOS gaat naar TestFlight voor interne testers en Android naar de Play internal track. Een tag start
+alleen de release voor dat platform. De workflow gebruikt de getagde commit voor de build en release notes.
+De getagde commit moet deze versie van de workflow en het releasescript bevatten.
+
+Alleen nieuwe tags met het formaat `ios-vx.y.z-beta.n` of `android-vx.y.z-beta.n` starten een beta-release.
+De tag bestaat dus al vóór de upload; de GitHub prerelease wordt na een geslaagde upload aan die tag gekoppeld.
+Een mislukte upload laat de tag bestaan: onderzoek de workflow en start een nieuwe beta met een nieuwe versie.
+Niet-beta-tags starten geen release; gebruik daarvoor de bestaande PR-labels of handmatige workflow.
 
 ## Bestanden
 

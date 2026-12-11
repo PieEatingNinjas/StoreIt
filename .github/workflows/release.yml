@@ -4,6 +4,7 @@ name: 🚀 Release Pipeline
 #   1. Voeg (indien nodig) releasenotes/<platform>/<versie>.md toe (of gedeeld: releasenotes/<versie>.md)
 #   2. Merge de PR naar main met label android:<versie> en/of ios:<versie>, bv. android:1.1.3 of ios:1.2.0
 #      (of start de workflow handmatig via "Run workflow" en vul de versie(s) in).
+#      Beta's kunnen ook starten door een tag android-v<versie> of ios-v<versie> te pushen.
 #
 # Publicatie hangt af van de versie:
 #   x.y.z met z > 0  (patch)       -> AUTOMATISCH publiceren/submitten naar de store
@@ -12,9 +13,13 @@ name: 🚀 Release Pipeline
 # Beta: label android:1.2.0-beta.1 / ios:1.2.0-beta.1 -> Play internal track / TestFlight, nooit productie.
 #   De store krijgt versie 1.2.0 (suffix enkel in tag/notes); notes optioneel (default "Testversie").
 #   Handmatig: kies de bronbranch bij "Run workflow"; buiten main zijn enkel beta-versies toegestaan.
-# Tags: android-v<versie> / ios-v<versie>. Een bestaande tag wordt niet opnieuw gereleased.
+# Tags: android-v<versie> / ios-v<versie>. PR- en handmatige releases vereisen een nieuwe tag.
 
 on:
+  push:
+    tags:
+      - 'android-v*-beta.*'
+      - 'ios-v*-beta.*'
   pull_request_target:
     types: [closed]
     branches: [main]
@@ -48,6 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     if: >-
       github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.event.created == true && github.event.deleted == false) ||
       (github.event.pull_request.merged == true && (
         contains(format('|{0}|', join(github.event.pull_request.labels.*.name, '|')), '|android:') ||
         contains(format('|{0}|', join(github.event.pull_request.labels.*.name, '|')), '|ios:')))
@@ -67,13 +73,13 @@ jobs:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
       with:
-        ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.pull_request.merge_commit_sha }}
+        ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.merge_commit_sha || github.sha }}
         fetch-depth: 0
 
     - name: 🏷️ Resolve Versions & Release Notes
       id: resolve
       env:
-        LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        LABELS: ${{ github.event_name == 'pull_request_target' && toJSON(github.event.pull_request.labels.*.name) || '[]' }}
         INPUT_ANDROID: ${{ inputs.android }}
         INPUT_IOS: ${{ inputs.ios }}
         REQUIRE_RELEASE: 'true'
@@ -184,10 +190,12 @@ jobs:
         VERSION: ${{ needs.prepare-release.outputs.android-version }}
         AUTO_PUBLISH: ${{ needs.prepare-release.outputs.android-auto }}
         BETA: ${{ needs.prepare-release.outputs.android-beta }}
+        EVENT_NAME: ${{ github.event_name }}
       run: |
         PRE=()
         if [ "$BETA" = "true" ]; then PRE=(--prerelease); NOTE="Beta geüpload naar de Google Play internal track."
         elif [ "$AUTO_PUBLISH" = "true" ]; then NOTE="Automatisch gepubliceerd naar Google Play."; else NOTE="Geüpload naar Google Play als concept; handmatig publiceren vereist."; fi
+        if [ "$EVENT_NAME" = "push" ]; then PRE+=(--verify-tag); fi
         printf '\n\n_%s_\n' "$NOTE" >> notes/android.txt
         gh release create "android-v$VERSION" --target "${{ needs.prepare-release.outputs.sha }}" \
           --title "StoreIt Android $VERSION" --notes-file notes/android.txt "${PRE[@]}"
@@ -334,10 +342,12 @@ jobs:
         VERSION: ${{ needs.prepare-release.outputs.ios-version }}
         AUTO_PUBLISH: ${{ needs.prepare-release.outputs.ios-auto }}
         BETA: ${{ needs.prepare-release.outputs.ios-beta }}
+        EVENT_NAME: ${{ github.event_name }}
       run: |
         PRE=()
         if [ "$BETA" = "true" ]; then PRE=(--prerelease); NOTE="Beta geüpload naar TestFlight."
         elif [ "$AUTO_PUBLISH" = "true" ]; then NOTE="Automatisch ingediend bij de App Store."; else NOTE="Geüpload naar App Store Connect; handmatig indienen vereist."; fi
+        if [ "$EVENT_NAME" = "push" ]; then PRE+=(--verify-tag); fi
         printf '\n\n_%s_\n' "$NOTE" >> notes/ios.txt
         gh release create "ios-v$VERSION" --target "${{ needs.prepare-release.outputs.sha }}" \
           --title "StoreIt iOS $VERSION" --notes-file notes/ios.txt "${PRE[@]}"

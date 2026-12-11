@@ -4,7 +4,8 @@
 #
 # Env:   LABELS (JSON array van labelnamen), INPUT_ANDROID / INPUT_IOS (optioneel, workflow_dispatch),
 #        REQUIRE_RELEASE (true = fout als er geen platform geselecteerd is), DEFAULT_NOTES
-#        GITHUB_EVENT_NAME / GITHUB_REF (handmatige releases buiten main moeten beta zijn)
+#        GITHUB_EVENT_NAME / GITHUB_REF (handmatige releases buiten main moeten beta zijn;
+#        tag-pushes moeten een geldige platform-beta aanduiden)
 # Output: notes/<platform>.txt en (indien GITHUB_OUTPUT gezet) <platform>-version, <platform>-auto, sha
 set -euo pipefail
 
@@ -23,18 +24,37 @@ if [ "${GITHUB_EVENT_NAME:-}" = workflow_dispatch ] && [[ "${GITHUB_REF:-}" != r
   exit 1
 fi
 
+TAG_PLATFORM=''
+TAG_VERSION=''
+if [ "${GITHUB_EVENT_NAME:-}" = push ]; then
+  if [[ "${GITHUB_REF:-}" =~ ^refs/tags/(android|ios)-v((0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-beta\.(0|[1-9][0-9]*))$ ]]; then
+    TAG_PLATFORM="${BASH_REMATCH[1]}"
+    TAG_VERSION="${BASH_REMATCH[2]}"
+  else
+    fail "Ongeldige beta-tag: '${GITHUB_REF:-}' (verwacht android-vx.y.z-beta.n of ios-vx.y.z-beta.n)"
+    exit 1
+  fi
+  if ! TAG_SHA=$(git rev-parse --verify "${GITHUB_REF}^{commit}") || [ "$TAG_SHA" != "$(git rev-parse HEAD)" ]; then
+    fail "De beta-tag moet naar de uitgecheckte commit verwijzen"
+    exit 1
+  fi
+fi
+
 for P in android ios; do
   if [ "$P" = android ]; then INPUT="${INPUT_ANDROID:-}"; else INPUT="${INPUT_IOS:-}"; fi
 
-  VERSIONS=$(echo "$LABELS" | jq -r --arg p "$P:" '.[] | select(startswith($p)) | ltrimstr($p)')
-  COUNT=$(printf '%s' "$VERSIONS" | grep -c . || true)
-
-  if [ -n "$INPUT" ]; then
+  if [ "${GITHUB_EVENT_NAME:-}" = push ]; then
+    VERSION=''
+    if [ "$P" = "$TAG_PLATFORM" ]; then VERSION="$TAG_VERSION"; fi
+  elif [ -n "$INPUT" ]; then
     VERSION="$INPUT"
-  elif [ "$COUNT" -gt 1 ]; then
-    fail "Meer dan één $P-label gevonden ($(echo $VERSIONS | tr ' ' ',')); gebruik er maximaal één"
-    continue
   else
+    VERSIONS=$(echo "$LABELS" | jq -r --arg p "$P:" '.[] | select(startswith($p)) | ltrimstr($p)')
+    COUNT=$(printf '%s' "$VERSIONS" | grep -c . || true)
+    if [ "$COUNT" -gt 1 ]; then
+      fail "Meer dan één $P-label gevonden ($(echo $VERSIONS | tr ' ' ',')); gebruik er maximaal één"
+      continue
+    fi
     VERSION="$VERSIONS"
   fi
   [ -z "$VERSION" ] && continue
@@ -43,7 +63,7 @@ for P in android ios; do
     fail "Ongeldige versie voor $P: '$VERSION' (verwacht x.y.z of x.y.z-beta.n)"
     continue
   fi
-  if git tag --list "$P-v$VERSION" | grep -q .; then
+  if [ "${GITHUB_EVENT_NAME:-}" != push ] && git tag --list "$P-v$VERSION" | grep -q .; then
     fail "Tag $P-v$VERSION bestaat al; die versie is al uitgebracht"
     continue
   fi
