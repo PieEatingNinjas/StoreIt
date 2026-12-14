@@ -29,6 +29,18 @@ public sealed class CardSerializerTests
 
     [Theory]
     [InlineData("")]
+    [InlineData("fr&d=other")]
+    [InlineData("fr_BE")]
+    [InlineData("abcdefghijklmnopqrstuvwxyz1234567890")]
+    public void CreateLink_InvalidLanguage_RejectsValue(string language)
+    {
+        var act = () => _sut.CreateLink(CreateCustomCard("Test"), language);
+
+        act.Should().Throw<ArgumentException>();
+    }
+
+    [Theory]
+    [InlineData("")]
     [InlineData("&lang=nl")]
     [InlineData("&lang=en-US")]
     [InlineData("&lang=")]

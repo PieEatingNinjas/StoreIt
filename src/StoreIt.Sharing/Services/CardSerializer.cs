@@ -18,9 +18,16 @@ public sealed class CardSerializer : ICardSerializer
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
     };
 
-    public Uri CreateLink(CardShareData card)
+    public Uri CreateLink(CardShareData card, string language = "nl")
     {
         ArgumentNullException.ThrowIfNull(card);
+        ArgumentNullException.ThrowIfNull(language);
+        if (language.Length is < 1 or > 35 ||
+            language.Any(character => !char.IsAsciiLetterOrDigit(character) && character != '-'))
+        {
+            throw new ArgumentException("The language must be a valid language tag.", nameof(language));
+        }
+
         Validate(card);
         var json = JsonSerializer.SerializeToUtf8Bytes(new CardEnvelope(CurrentVersion, [card]), JsonOptions);
         if (json.Length > MaxJsonLength)
@@ -40,7 +47,7 @@ public sealed class CardSerializer : ICardSerializer
             throw new InvalidCardPayloadException("De kaart is te groot om veilig te delen.", reason: InvalidCardPayloadReason.TooLarge);
         }
 
-        return new Uri($"https://store-it.bull-it.be/import/?d={encoded}&lang=nl", UriKind.Absolute);
+        return new Uri($"https://store-it.bull-it.be/import/?d={encoded}&lang={language}", UriKind.Absolute);
     }
 
     public IReadOnlyList<CardShareData> Deserialize(Uri link)

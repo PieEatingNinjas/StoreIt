@@ -441,11 +441,11 @@
     <comment>SemanticProperties.Description</comment>
   </data>
   <data name="NoCardsFound" xml:space="preserve">
-    <value>No customer cards found</value>
+    <value>No cards or codes yet</value>
     <comment>Empty state</comment>
   </data>
   <data name="AddFirstCardPrompt" xml:space="preserve">
-    <value>Tap the + button to add your first card</value>
+    <value>Tap the + button to add your first card or code</value>
     <comment>Empty state</comment>
   </data>
   <data name="ToggleFavoriteDescription" xml:space="preserve">
@@ -653,11 +653,11 @@
     <comment>What's New</comment>
   </data>
   <data name="SharingInstallHelp" xml:space="preserve">
-    <value>Don't have StoreIt yet? The sharing page helps the recipient install the app.</value>
+    <value>If the recipient doesn't have StoreIt yet, the sharing page helps them install it.</value>
     <comment>What's New</comment>
   </data>
   <data name="SharingCopyExplanation" xml:space="preserve">
-    <value>You share a copy as it is at that moment, not a permanent link. Your cards are stored on your own devices. Changes are not synchronized; share again if anything changes.</value>
+    <value>You share a copy as it is at that moment. You and the recipient each keep your own copy. Changes are not synchronized; share again if anything changes.</value>
     <comment>What's New</comment>
   </data>
   <data name="SharingPrivacyWarning" xml:space="preserve">
@@ -717,7 +717,7 @@
     <comment>What's New</comment>
   </data>
   <data name="OpenSortButtonInstruction" xml:space="preserve">
-    <value>✅ Open it using the 'Sort' button at the top.</value>
+    <value>✅ Tap the sort icon at the top to choose a sort order.</value>
     <comment>What's New</comment>
   </data>
   <data name="BiometricSecurityHeading" xml:space="preserve">

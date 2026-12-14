@@ -12,7 +12,7 @@ namespace StoreIt.Maui.Tests;
 public sealed class LocalizationResourceTests
 {
     [Fact]
-    public void Resources_InventoryKeys_ArePresentInBothLanguages()
+    public void Resources_InventoryKeys_ArePresentInAllLanguages()
     {
         using var stream = typeof(LocalizationResourceTests).Assembly.GetManifestResourceStream("localization-inventory.csv");
         Assert.NotNull(stream);
@@ -33,10 +33,13 @@ public sealed class LocalizationResourceTests
 
         var english = GetResources(CultureInfo.InvariantCulture);
         var dutch = GetResources(CultureInfo.GetCultureInfo("nl"));
+        var french = GetResources(CultureInfo.GetCultureInfo("fr"));
         Assert.Equal(inventory.Order(), english.Keys.Order());
         Assert.Equal(inventory.Order(), dutch.Keys.Order());
+        Assert.Equal(inventory.Order(), french.Keys.Order());
         Assert.All(english, entry => Assert.False(string.IsNullOrWhiteSpace(entry.Value), entry.Key));
         Assert.All(dutch, entry => Assert.False(string.IsNullOrWhiteSpace(entry.Value), entry.Key));
+        Assert.All(french, entry => Assert.False(string.IsNullOrWhiteSpace(entry.Value), entry.Key));
     }
 
     [Fact]
@@ -44,19 +47,24 @@ public sealed class LocalizationResourceTests
     {
         var english = GetResources(CultureInfo.InvariantCulture);
         var dutch = GetResources(CultureInfo.GetCultureInfo("nl"));
+        var french = GetResources(CultureInfo.GetCultureInfo("fr"));
 
         foreach (var (key, value) in english)
         {
             Assert.True(dutch.TryGetValue(key, out var translation), $"Missing Dutch resource: {key}");
+            Assert.True(french.TryGetValue(key, out var frenchTranslation), $"Missing French resource: {key}");
             CompositeFormat.Parse(value);
             CompositeFormat.Parse(translation);
+            CompositeFormat.Parse(frenchTranslation);
             Assert.Equal(Placeholders(value), Placeholders(translation));
+            Assert.Equal(Placeholders(value), Placeholders(frenchTranslation));
         }
     }
 
     [Theory]
     [InlineData("nl-BE", "Instellingen")]
-    [InlineData("fr-FR", "Settings")]
+    [InlineData("fr-FR", "Paramètres")]
+    [InlineData("de-DE", "Settings")]
     public void ResourceManager_ParentOrUnsupportedCulture_UsesExpectedFallback(string culture, string expected)
     {
         Assert.Equal(expected, AppResources.ResourceManager.GetString("SettingsTitle", CultureInfo.GetCultureInfo(culture)));
@@ -65,6 +73,7 @@ public sealed class LocalizationResourceTests
     [Theory]
     [InlineData("en")]
     [InlineData("nl")]
+    [InlineData("fr")]
     public void InfoPlist_PermissionDescriptions_AreLocalized(string language)
     {
         var assembly = typeof(LocalizationResourceTests).Assembly;
@@ -88,6 +97,7 @@ public sealed class LocalizationResourceTests
     [Theory]
     [InlineData("en")]
     [InlineData("nl")]
+    [InlineData("fr")]
     public void NativeControl_StringsMatchInventory(string language)
     {
         using var stream = typeof(LocalizationResourceTests).Assembly.GetManifestResourceStream($"iOS.{language}.Localizable.strings");

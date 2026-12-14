@@ -16,7 +16,8 @@ public sealed class LanguageServiceTests
     [InlineData("nl-BE", "nl")]
     [InlineData("nl", "nl")]
     [InlineData("en-US", "en")]
-    [InlineData("fr-BE", "en")]
+    [InlineData("fr-BE", "fr")]
+    [InlineData("fr", "fr")]
     [InlineData("", "en")]
     public void Initialize_NewInstallation_SelectsAndSavesSupportedLanguage(string deviceCulture, string expected)
     {
@@ -95,6 +96,7 @@ public sealed class LanguageServiceTests
     [Theory]
     [InlineData("en")]
     [InlineData("nl")]
+    [InlineData("fr-FR")]
     [InlineData("nl-BE")]
     public void Initialize_SavedLanguage_TakesPrecedenceAndIsRestored(string savedCulture)
     {
@@ -106,15 +108,17 @@ public sealed class LanguageServiceTests
         service.Initialize(CultureInfo.GetCultureInfo("fr"));
 
         Assert.Equal(savedCulture, manager.SavedCulture);
-        Assert.Equal(savedCulture.StartsWith("nl", StringComparison.Ordinal) ? AppLanguage.Dutch : AppLanguage.English,
-            service.GetCurrentLanguage());
+        var expectedLanguage = savedCulture.StartsWith("nl", StringComparison.Ordinal) ? AppLanguage.Dutch
+            : savedCulture.StartsWith("fr", StringComparison.Ordinal) ? AppLanguage.French
+            : AppLanguage.English;
+        Assert.Equal(expectedLanguage, service.GetCurrentLanguage());
         Assert.Equal(1, manager.RestoreCount);
         Assert.Equal(0, manager.UpdateCount);
         preferences.Verify(p => p.ContainsKey(It.IsAny<string>()), Times.Never);
     }
 
     [Theory]
-    [InlineData("fr")]
+    [InlineData("de")]
     [InlineData("not_a_valid_culture!")]
     [InlineData("")]
     public void Initialize_InvalidOrUnsupportedSavedLanguage_FallsBackToEnglish(string savedCulture)
@@ -155,7 +159,7 @@ public sealed class LanguageServiceTests
         var manager = new FakeLocalizationManager();
         var service = CreateService(manager);
 
-        Assert.Throws<ArgumentException>(() => service.SetLanguage(new AppLanguage("fr", "French")));
+        Assert.Throws<ArgumentException>(() => service.SetLanguage(new AppLanguage("de", "Deutsch")));
         Assert.Null(manager.SavedCulture);
     }
 

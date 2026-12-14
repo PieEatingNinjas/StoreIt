@@ -1,5 +1,6 @@
 using Microsoft.Maui.ApplicationModel.DataTransfer;
 using Polyglot;
+using StoreIt.Core.Localization;
 using StoreIt.Core.Models;
 using StoreIt.Core.Sharing;
 using StoreIt.Maui.Misc;
@@ -8,7 +9,11 @@ using StoreIt.Sharing.Services;
 
 namespace StoreIt.Maui.Services;
 
-public sealed class CardShareService(ICardSerializer serializer, IShare share, ILocalizedResourcesProvider resources) : ICardShareService
+public sealed class CardShareService(
+    ICardSerializer serializer,
+    IShare share,
+    ILocalizedResourcesProvider resources,
+    ILanguageService languageService) : ICardShareService
 {
     public async Task ShareAsync(CustomerCard card, CancellationToken cancellationToken = default)
     {
@@ -22,7 +27,7 @@ public sealed class CardShareService(ICardSerializer serializer, IShare share, I
             card.CustomCode,
             card.Color,
             card.IsFavorite,
-            card.IsPrivate));
+            card.IsPrivate), languageService.GetCurrentLanguage().CultureCode);
         await share.RequestAsync(new ShareTextRequest
         {
             Title = resources["SharedCardShareTitle"],

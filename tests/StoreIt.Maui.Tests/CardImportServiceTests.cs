@@ -1,7 +1,14 @@
+using System.Globalization;
 using FluentAssertions;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Maui.ApplicationModel.DataTransfer;
+using Moq;
+using Polyglot;
+using StoreIt.Core.Dialogs;
+using StoreIt.Core.Localization;
 using StoreIt.Core.Models;
 using StoreIt.Core.Persistence;
+using StoreIt.Core.Preferences;
 using StoreIt.Maui.Services;
 using StoreIt.Sharing.Models;
 using StoreIt.Sharing.Services;
@@ -60,7 +67,8 @@ public sealed class CardImportServiceTests
 
         var resources = new Polyglot.LocalizedResourcesProvider(StoreIt.Resources.Strings.AppResources.ResourceManager);
         resources.UpdateCulture(System.Globalization.CultureInfo.GetCultureInfo("nl"));
-        await new CardShareService(serializer, share, resources).ShareAsync(card);
+        var languages = Mock.Of<ILanguageService>(service => service.GetCurrentLanguage() == AppLanguage.Dutch);
+        await new CardShareService(serializer, share, resources, languages).ShareAsync(card);
         var request = Assert.IsType<ShareTextRequest>(share.Request);
         request.Text.Should().Be("Ik deel \"Delhaize\" met je via StoreIt.");
         request.Uri.Should().NotBeNullOrEmpty();
@@ -75,6 +83,93 @@ public sealed class CardImportServiceTests
         Assert.Equal(card.Color, saved.Color);
         Assert.True(saved.IsPrivate);
         Assert.True(saved.IsFavorite);
+    }
+
+    [Theory]
+    [InlineData("nl", "fr", false, "Carte ajoutée", "La carte Test a été ajoutée.")]
+    [InlineData("en", "nl", false, "Kaart toegevoegd", "Kaart Test toegevoegd.")]
+    [InlineData("fr", "en", false, "Card added", "Card Test added.")]
+    [InlineData("nl", "en", true, "Card added", "Card Test added.")]
+    public async Task ShareAndHandleImport_PreservesRecipientLanguage(
+        string senderLanguage, string recipientLanguage, bool legacyLink, string expectedTitle, string expectedMessage)
+    {
+        var sender = AppLanguage.All.Single(language => language.CultureCode == senderLanguage);
+        var recipient = AppLanguage.All.Single(language => language.CultureCode == recipientLanguage);
+        var senderLanguages = Mock.Of<ILanguageService>(service => service.GetCurrentLanguage() == sender);
+        var recipientManager = new Mock<ILocalizationManager>();
+        recipientManager.Setup(manager => manager.GetUserCulture(It.IsAny<CultureInfo?>()))
+            .Returns(CultureInfo.GetCultureInfo(recipientLanguage));
+        var recipientLanguages = new LanguageService(recipientManager.Object, Mock.Of<IUserPreferencesService>(),
+            NullLogger<LanguageService>.Instance);
+        var recipientResources = new LocalizedResourcesProvider(StoreIt.Resources.Strings.AppResources.ResourceManager);
+        recipientResources.UpdateCulture(CultureInfo.GetCultureInfo(recipientLanguage));
+        var dialogs = new Mock<IDialogService>();
+        var serializer = new CardSerializer();
+        var share = new RecordingShare();
+        var database = new RecordingDatabase();
+        var importer = new CardImportService(serializer, new DatabaseCardImportStore(database));
+        var handler = new IncomingLinkHandler(importer, dialogs.Object, NullLogger<IncomingLinkHandler>.Instance, recipientResources);
+        var notifications = 0;
+        handler.CardsImported += (_, _) => notifications++;
+        var card = new CustomerCard { Name = "Test", CustomCode = "123", Color = "#FF6B35" };
+
+        await new CardShareService(serializer, share, recipientResources, senderLanguages).ShareAsync(card);
+        var link = Assert.IsType<string>(Assert.IsType<ShareTextRequest>(share.Request).Uri);
+        Assert.EndsWith($"&lang={senderLanguage}", link);
+        if (legacyLink)
+        {
+            link = link[..link.LastIndexOf("&lang=", StringComparison.Ordinal)];
+        }
+
+        await handler.HandleAsync(new Uri(link));
+
+        var imported = Assert.Single(database.Cards);
+        Assert.Equal(card.Name, imported.Name);
+        Assert.Equal(card.CustomCode, imported.CustomCode);
+        Assert.Equal(1, notifications);
+        dialogs.Verify(dialog => dialog.DisplayAlert(expectedTitle, expectedMessage, "OK"), Times.Once);
+        Assert.Equal(recipient, recipientLanguages.GetCurrentLanguage());
+        recipientManager.Verify(manager => manager.UpdateUserCulture(It.IsAny<CultureInfo>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData("nl")]
+    [InlineData("en")]
+    [InlineData("fr")]
+    public async Task ShareAsync_UsesCurrentAppLanguageInImportableLink(string language)
+    {
+        var selectedLanguage = AppLanguage.All.Single(option => option.CultureCode == language);
+        var languages = Mock.Of<ILanguageService>(service => service.GetCurrentLanguage() == selectedLanguage);
+        var serializer = new CardSerializer();
+        var share = new RecordingShare();
+        var resources = new Polyglot.LocalizedResourcesProvider(StoreIt.Resources.Strings.AppResources.ResourceManager);
+        var card = new CustomerCard { Name = "Card", CustomCode = "123", Color = "#FF6B35" };
+
+        await new CardShareService(serializer, share, resources, languages).ShareAsync(card);
+
+        var request = Assert.IsType<ShareTextRequest>(share.Request);
+        var link = new Uri(Assert.IsType<string>(request.Uri));
+        link.Query.Should().EndWith($"&lang={language}");
+        serializer.Deserialize(link).Should().ContainSingle().Which.CustomCode.Should().Be("123");
+    }
+
+    [Fact]
+    public async Task ShareAsync_WhenLanguageChanges_UsesNewLanguage()
+    {
+        var languages = new Mock<ILanguageService>();
+        languages.SetupSequence(service => service.GetCurrentLanguage())
+            .Returns(AppLanguage.Dutch)
+            .Returns(AppLanguage.French);
+        var share = new RecordingShare();
+        var resources = new Polyglot.LocalizedResourcesProvider(StoreIt.Resources.Strings.AppResources.ResourceManager);
+        var service = new CardShareService(new CardSerializer(), share, resources, languages.Object);
+        var card = new CustomerCard { Name = "Card", CustomCode = "123", Color = "#FF6B35" };
+
+        await service.ShareAsync(card);
+        Assert.EndsWith("&lang=nl", Assert.IsType<ShareTextRequest>(share.Request).Uri);
+        await service.ShareAsync(card);
+
+        Assert.EndsWith("&lang=fr", Assert.IsType<ShareTextRequest>(share.Request).Uri);
     }
 
     private sealed class RecordingShare : IShare

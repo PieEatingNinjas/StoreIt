@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CommonOK" xml:space="preserve"><value>OK</value></data>
+  <data name="CommonError" xml:space="preserve"><value>Erreur</value></data>
+  <data name="CommonOops" xml:space="preserve"><value>Oups...</value></data>
+  <data name="CommonCancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="CommonYes" xml:space="preserve"><value>Oui</value></data>
+  <data name="CommonNo" xml:space="preserve"><value>Non</value></data>
+  <data name="SortTitle" xml:space="preserve"><value>Trier par</value></data>
+  <data name="SortLastAccessed" xml:space="preserve"><value>Dernière utilisation</value></data>
+  <data name="SortNameAscending" xml:space="preserve"><value>Nom (A-Z)</value></data>
+  <data name="SortNameDescending" xml:space="preserve"><value>Nom (Z-A)</value></data>
+  <data name="CardsLoadFailed" xml:space="preserve"><value>Impossible de charger vos éléments : {0}</value></data>
+  <data name="CardViewOpenFailed" xml:space="preserve"><value>Impossible d’ouvrir la vue de la carte : {0}</value></data>
+  <data name="AddCardTitle" xml:space="preserve"><value>Nouvel élément</value></data>
+  <data name="AddCardSubtitle" xml:space="preserve"><value>Ajouter un élément</value></data>
+  <data name="EditCardTitle" xml:space="preserve"><value>Modifier l’élément</value></data>
+  <data name="ColorOrange" xml:space="preserve"><value>Orange</value></data>
+  <data name="ColorBlue" xml:space="preserve"><value>Bleu</value></data>
+  <data name="ColorGreen" xml:space="preserve"><value>Vert</value></data>
+  <data name="ColorRed" xml:space="preserve"><value>Rouge</value></data>
+  <data name="ColorPurple" xml:space="preserve"><value>Violet</value></data>
+  <data name="ColorTeal" xml:space="preserve"><value>Sarcelle</value></data>
+  <data name="ColorIndigo" xml:space="preserve"><value>Indigo</value></data>
+  <data name="ColorPink" xml:space="preserve"><value>Rose</value></data>
+  <data name="CardLoadFailed" xml:space="preserve"><value>Impossible de charger l’élément : {0}</value></data>
+  <data name="CardPrivacyChangeAuthentication" xml:space="preserve"><value>Authentifiez-vous pour modifier le paramètre de confidentialité.</value></data>
+  <data name="ValidationTitle" xml:space="preserve"><value>Validation</value></data>
+  <data name="ValidationNameRequired" xml:space="preserve"><value>Saisissez un nom.</value></data>
+  <data name="ValidationCodeRequired" xml:space="preserve"><value>Saisissez un code ou un numéro.</value></data>
+  <data name="ValidationCodeInvalid" xml:space="preserve"><value>Le code n’est pas valide pour {0}.</value></data>
+  <data name="SuccessTitle" xml:space="preserve"><value>Succès</value></data>
+  <data name="CardUpdated" xml:space="preserve"><value>Élément mis à jour !</value></data>
+  <data name="CardSaved" xml:space="preserve"><value>Élément enregistré !</value></data>
+  <data name="CardSaveErrorTitle" xml:space="preserve"><value>Erreur</value></data>
+  <data name="CardSaveFailed" xml:space="preserve"><value>Impossible d’enregistrer l’élément : {0}</value></data>
+  <data name="CardNotFound" xml:space="preserve"><value>Élément introuvable.</value></data>
+  <data name="CardViewAuthentication" xml:space="preserve"><value>Authentifiez-vous pour afficher cet élément</value></data>
+  <data name="AuthenticationRequiredTitle" xml:space="preserve"><value>Authentification requise</value></data>
+  <data name="AuthenticationRequiredMessage" xml:space="preserve"><value>Vous devez vous authentifier pour afficher votre élément.</value></data>
+  <data name="SecurityUnavailableTitle" xml:space="preserve"><value>Sécurité indisponible</value></data>
+  <data name="SecurityUnavailableMessage" xml:space="preserve"><value>Cet élément est protégé, mais votre appareil ne prend pas cette fonctionnalité en charge. Configurez à nouveau la sécurité biométrique sur votre appareil.</value></data>
+  <data name="AuthenticationFailed" xml:space="preserve"><value>Une erreur s’est produite lors de l’authentification : {0}</value></data>
+  <data name="CardEditFailed" xml:space="preserve"><value>Impossible de modifier l’élément : {0}</value></data>
+  <data name="SharePrivateCardTitle" xml:space="preserve"><value>Partager la carte protégée ?</value></data>
+  <data name="SharePrivateCardMessage" xml:space="preserve"><value>Toute personne disposant du lien de partage peut accéder aux informations de la carte. Le lien n’est pas chiffré et la sécurité biométrique de votre appareil ne protège plus les données après leur partage. Voulez-vous continuer ?</value></data>
+  <data name="CommonShare" xml:space="preserve"><value>Partager</value></data>
+  <data name="ShareFailedTitle" xml:space="preserve"><value>Échec du partage</value></data>
+  <data name="ShareFailed" xml:space="preserve"><value>Impossible de partager la carte : {0}</value></data>
+  <data name="DeleteCardTitle" xml:space="preserve"><value>Êtes-vous sûr ?</value></data>
+  <data name="DeleteCardMessage" xml:space="preserve"><value>Voulez-vous vraiment supprimer l’élément « {0} » ?</value></data>
+  <data name="CardDeleteFailed" xml:space="preserve"><value>Impossible de supprimer l’élément : {0}</value></data>
+  <data name="FavoriteUpdateFailed" xml:space="preserve"><value>Impossible de modifier le favori : {0}</value></data>
+  <data name="CodeTypeText" xml:space="preserve"><value>Texte uniquement</value></data>
+  <data name="CodeTypeTextDescription" xml:space="preserve"><value>Sans code-barres. Idéal pour les codes d’accès ou les codes PIN</value></data>
+  <data name="CodeTypeQr" xml:space="preserve"><value>Code QR</value></data>
+  <data name="CodeTypeQrDescription" xml:space="preserve"><value>Code carré, adapté à presque tout</value></data>
+  <data name="CodeTypeCode128" xml:space="preserve"><value>Code 128</value></data>
+  <data name="CodeTypeCode128Description" xml:space="preserve"><value>Courant sur les cartes de fidélité (lettres et chiffres)</value></data>
+  <data name="CodeTypeEan13" xml:space="preserve"><value>EAN-13</value></data>
+  <data name="CodeTypeEan13Description" xml:space="preserve"><value>Code-barres de vente au détail à 13 chiffres</value></data>
+  <data name="CodeTypeEan8" xml:space="preserve"><value>EAN-8</value></data>
+  <data name="CodeTypeEan8Description" xml:space="preserve"><value>Code-barres court à 8 chiffres</value></data>
+  <data name="CodeTypeCode39" xml:space="preserve"><value>Code 39</value></data>
+  <data name="CodeTypeCode39Description" xml:space="preserve"><value>Lettres majuscules et chiffres, souvent utilisé sur les cartes de membre</value></data>
+  <data name="CodeTypeUpcA" xml:space="preserve"><value>UPC-A</value></data>
+  <data name="CodeTypeUpcADescription" xml:space="preserve"><value>Code-barres américain à 12 chiffres</value></data>
+  <data name="CodeTypeUpcE" xml:space="preserve"><value>UPC-E</value></data>
+  <data name="CodeTypeUpcEDescription" xml:space="preserve"><value>Code-barres américain court</value></data>
+  <data name="CodeTypeCode93" xml:space="preserve"><value>Code 93</value></data>
+  <data name="CodeTypeCode93Description" xml:space="preserve"><value>Code-barres compact avec des lettres majuscules et des chiffres</value></data>
+  <data name="CodeTypeCodabar" xml:space="preserve"><value>Codabar</value></data>
+  <data name="CodeTypeCodabarDescription" xml:space="preserve"><value>Cartes de bibliothèque et cartes de membre</value></data>
+  <data name="CodeTypeItf" xml:space="preserve"><value>ITF</value></data>
+  <data name="CodeTypeItfDescription" xml:space="preserve"><value>Nombre pair de chiffres, souvent utilisé sur les emballages</value></data>
+  <data name="CodeTypeDataMatrix" xml:space="preserve"><value>Data Matrix</value></data>
+  <data name="CodeTypeDataMatrixDescription" xml:space="preserve"><value>Petit code carré</value></data>
+  <data name="CodeTypePdf417" xml:space="preserve"><value>PDF417</value></data>
+  <data name="CodeTypePdf417Description" xml:space="preserve"><value>Code empilé large, par exemple pour les billets</value></data>
+  <data name="CodeTypeRecognized" xml:space="preserve"><value>Format reconnu</value></data>
+  <data name="CodeTypeSample" xml:space="preserve"><value>Exemple</value></data>
+  <data name="CodeTypeIncompatible" xml:space="preserve"><value>Ne correspond pas à votre code</value></data>
+  <data name="WhatsNewVersionTitle" xml:space="preserve"><value>Nouveautés de la version {0}</value></data>
+  <data name="SharePayloadTooMuchData" xml:space="preserve"><value>La carte contient trop de données pour être partagée.</value></data>
+  <data name="SharePayloadTooLarge" xml:space="preserve"><value>La carte est trop volumineuse pour être partagée en toute sécurité.</value></data>
+  <data name="SharePayloadInvalidCard" xml:space="preserve"><value>Le lien StoreIt contient une carte non valide.</value></data>
+  <data name="SharePayloadIncompleteBarcode" xml:space="preserve"><value>Les données du code-barres de la carte sont incomplètes.</value></data>
+  <data name="SharePayloadInvalidBarcode" xml:space="preserve"><value>Le code-barres de la carte n’est pas valide.</value></data>
+  <data name="SharePayloadCodeCount" xml:space="preserve"><value>Une carte doit contenir exactement un code-barres ou un code.</value></data>
+  <data name="AppName" xml:space="preserve"><value>StoreIt</value></data>
+  <data name="OpenStoreItControlName" xml:space="preserve"><value>Ouvrir StoreIt</value></data>
+  <data name="OpenStoreItControlDescription" xml:space="preserve"><value>Ouvrez StoreIt pour voir vos cartes.</value></data>
+  <data name="OpenStoreItIntentDescription" xml:space="preserve"><value>Ouvre l’app StoreIt.</value></data>
+  <data name="BiometricAuthenticationTitle" xml:space="preserve"><value>Authentification biométrique</value></data>
+  <data name="SharedCardShareTitle" xml:space="preserve"><value>Partager une carte StoreIt</value></data>
+  <data name="SharedCardShareMessage" xml:space="preserve"><value>Je partage « {0} » avec vous via StoreIt.</value></data>
+  <data name="ImportedCardAddedTitle" xml:space="preserve"><value>Carte ajoutée</value></data>
+  <data name="ImportedCardAddedOne" xml:space="preserve"><value>La carte {0} a été ajoutée.</value></data>
+  <data name="ImportedCardsAddedMany" xml:space="preserve"><value>{0} cartes ajoutées.</value></data>
+  <data name="SharedCardUpdateRequiredTitle" xml:space="preserve"><value>Mise à jour requise</value></data>
+  <data name="SharedCardUpdateRequiredMessage" xml:space="preserve"><value>Cette carte partagée utilise une version plus récente. Mettez StoreIt à jour pour l’importer.</value></data>
+  <data name="ImportFailedTitle" xml:space="preserve"><value>Échec de l’importation</value></data>
+  <data name="InvalidSharedCardMessage" xml:space="preserve"><value>Ce lien StoreIt est invalide ou endommagé. Aucun élément n’a été ajouté.</value></data>
+  <data name="CardImportRetryMessage" xml:space="preserve"><value>Impossible d’ajouter la carte. Veuillez réessayer.</value></data>
+  <data name="CardViewNavigationFailed" xml:space="preserve"><value>Impossible d’ouvrir ou de fermer la vue de la carte.</value></data>
+  <data name="MyItemsTabTitle" xml:space="preserve"><value>Mes éléments</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="MyCardsTitle" xml:space="preserve"><value>Mes cartes</value></data>
+  <data name="ChooseSortOrderDescription" xml:space="preserve"><value>Choisir l’ordre de tri</value></data>
+  <data name="NoCardsFound" xml:space="preserve"><value>Aucune carte ni aucun code pour le moment</value></data>
+  <data name="AddFirstCardPrompt" xml:space="preserve"><value>Appuyez sur le bouton + pour ajouter votre première carte ou votre premier code</value></data>
+  <data name="ToggleFavoriteDescription" xml:space="preserve"><value>Activer ou désactiver le favori</value></data>
+  <data name="ToggleFavoriteHint" xml:space="preserve"><value>Appuyez pour ajouter aux favoris ou en retirer</value></data>
+  <data name="LastUsedDate" xml:space="preserve"><value>Dernière utilisation : {0:dd MMM yyyy}</value></data>
+  <data name="SettingsDescription" xml:space="preserve"><value>Personnalisez l’application selon vos préférences</value></data>
+  <data name="ThemeSectionTitle" xml:space="preserve"><value>Thème</value></data>
+  <data name="ChooseAppearanceDescription" xml:space="preserve"><value>Choisissez l’apparence de l’application</value></data>
+  <data name="FollowDeviceTheme" xml:space="preserve"><value>Suivre l’appareil</value></data>
+  <data name="UseSystemSettingDescription" xml:space="preserve"><value>Utilise le paramètre du système</value></data>
+  <data name="LightTheme" xml:space="preserve"><value>Thème clair</value></data>
+  <data name="LightThemeDescription" xml:space="preserve"><value>Arrière-plan clair et texte foncé</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>Thème sombre</value></data>
+  <data name="DarkThemeDescription" xml:space="preserve"><value>Arrière-plan sombre et texte clair</value></data>
+  <data name="HintsSectionTitle" xml:space="preserve"><value>Conseils</value></data>
+  <data name="DisableHintsDescription" xml:space="preserve"><value>Désactivez cette option pour ne plus voir de conseils</value></data>
+  <data name="ContactFeedbackTitle" xml:space="preserve"><value>Contact et commentaires</value></data>
+  <data name="ContactFeedbackPrompt" xml:space="preserve"><value>Une question, une idée ou un commentaire ?</value></data>
+  <data name="AboutStoreItLink" xml:space="preserve"><value>À propos de StoreIt  ↗</value></data>
+  <data name="AboutAppTitle" xml:space="preserve"><value>À propos de l’application</value></data>
+  <data name="AppVersionDisplay" xml:space="preserve"><value>{0} v{1}</value></data>
+  <data name="BuiltWithLoveInBelgium" xml:space="preserve"><value>Créé avec ❤️ en Belgique</value></data>
+  <data name="ScanBarcodeTitle" xml:space="preserve"><value>Scanner votre code-barres</value></data>
+  <data name="BarcodeFrameInstruction" xml:space="preserve"><value>Placez le code-barres dans le cadre</value></data>
+  <data name="ScanCardDescription" xml:space="preserve"><value>Scanner une carte</value></data>
+  <data name="NameRequiredLabel" xml:space="preserve"><value>Nom *</value></data>
+  <data name="NamePlaceholder" xml:space="preserve"><value>Ex. : Albert Heijn</value></data>
+  <data name="CodeOrNumberRequiredLabel" xml:space="preserve"><value>Code ou numéro *</value></data>
+  <data name="CodePlaceholder" xml:space="preserve"><value>Ex. : 123456789 ou ABC-123</value></data>
+  <data name="CodeEntryInstruction" xml:space="preserve"><value>Saisissez votre code ou scannez le code-barres. Le format reconnu sera appliqué automatiquement.</value></data>
+  <data name="ScanBarcodeDescription" xml:space="preserve"><value>Scanner un code-barres</value></data>
+  <data name="CodeTypeLabel" xml:space="preserve"><value>Type de code</value></data>
+  <data name="CodeTypeSelectionInstruction" xml:space="preserve"><value>Faites défiler pour choisir l’affichage de votre code. Seuls les types compatibles avec votre code sont affichés.</value></data>
+  <data name="DescriptionOptionalLabel" xml:space="preserve"><value>Description (facultatif)</value></data>
+  <data name="DescriptionPlaceholder" xml:space="preserve"><value>Ex. : Carte familiale principale</value></data>
+  <data name="ColorLabel" xml:space="preserve"><value>Couleur</value></data>
+  <data name="PrivateItemLabel" xml:space="preserve"><value>Élément privé</value></data>
+  <data name="PrivateItemAuthenticationDescription" xml:space="preserve"><value>L’affichage des éléments privés nécessite une authentification biométrique</value></data>
+  <data name="InvalidBarcodeFormat" xml:space="preserve"><value>❌ Format invalide</value></data>
+  <data name="CardSheetTitle" xml:space="preserve"><value>Carte</value></data>
+  <data name="AddToFavoritesDescription" xml:space="preserve"><value>Ajouter aux favoris</value></data>
+  <data name="RemoveFromFavoritesDescription" xml:space="preserve"><value>Retirer des favoris</value></data>
+  <data name="ZoomHint" xml:space="preserve"><value>Appuyez pour agrandir</value></data>
+  <data name="CopyCodeHint" xml:space="preserve"><value>Appuyez pour copier le code</value></data>
+  <data name="CodeCopiedHint" xml:space="preserve"><value>Code copié</value></data>
+  <data name="ManageCardHeading" xml:space="preserve"><value>GÉRER LA CARTE</value></data>
+  <data name="EditCardButton" xml:space="preserve"><value>Modifier</value></data>
+  <data name="EditCardDescription" xml:space="preserve"><value>Modifier la carte</value></data>
+  <data name="ShareCardDescription" xml:space="preserve"><value>Partager la carte</value></data>
+  <data name="DeleteCardButton" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="DeleteCardDescription" xml:space="preserve"><value>Supprimer la carte</value></data>
+  <data name="SharingFeatureHeading" xml:space="preserve"><value>Partagez facilement vos cartes et codes !</value></data>
+  <data name="SharingInstructions" xml:space="preserve"><value>Ouvrez une carte ou un code et appuyez sur « Partager ». Envoyez le lien avec votre application de messagerie préférée. Le destinataire ouvre le lien pour enregistrer la carte ou le code dans StoreIt.</value></data>
+  <data name="SharingInstallHelp" xml:space="preserve"><value>Si le destinataire n’a pas encore StoreIt, la page de partage l’aide à installer l’application.</value></data>
+  <data name="SharingCopyExplanation" xml:space="preserve"><value>Vous partagez une copie telle qu’elle est à cet instant. Vous et le destinataire conservez chacun votre propre copie. Les modifications ne sont pas synchronisées ; partagez à nouveau si quelque chose change.</value></data>
+  <data name="SharingPrivacyWarning" xml:space="preserve"><value>Toute personne disposant du lien peut recevoir les données partagées. Ne partagez le lien qu’avec des personnes de confiance.</value></data>
+  <data name="ShareIconDescription" xml:space="preserve"><value>Icône de partage</value></data>
+  <data name="QuickLaunchHeading" xml:space="preserve"><value>Ne cherchez plus StoreIt parmi toutes vos applications !</value></data>
+  <data name="QuickLaunchInstructionsIOS" xml:space="preserve"><value>Ouvrez le Centre de contrôle en faisant glisser votre doigt vers le bas depuis le coin supérieur droit. Ajoutez-y la commande « Ouvrir StoreIt » ou placez-la sur votre écran verrouillé. StoreIt sera toujours à portée de main !</value></data>
+  <data name="QuickLaunchInstructionsAndroid" xml:space="preserve"><value>Balayez l’écran depuis le haut pour ouvrir les paramètres rapides. Appuyez sur Modifier (icône en forme de crayon), puis ajoutez la tuile StoreIt. StoreIt sera toujours à portée de main !</value></data>
+  <data name="Version200Heading" xml:space="preserve"><value>🥳 La version 2.0 est arrivée !</value></data>
+  <data name="Version200Subtitle" xml:space="preserve"><value>La même application, un nouveau design !</value></data>
+  <data name="Version200NewLogo" xml:space="preserve"><value>✅ Nouveau logo de l’application.</value></data>
+  <data name="Version200InterfaceRedesign" xml:space="preserve"><value>✅ Interface repensée.</value></data>
+  <data name="Version200EasierToUse" xml:space="preserve"><value>✅ Plus facile à utiliser !</value></data>
+  <data name="Version200FutureUpdates" xml:space="preserve"><value>✅ Prête pour les prochaines mises à jour.</value></data>
+  <data name="SortingFeatureHeading" xml:space="preserve"><value>↕️ Trier vos éléments</value></data>
+  <data name="SortingOptionsDescription" xml:space="preserve"><value>✅ Choisissez le tri de vos éléments : par dernière utilisation ou par nom.</value></data>
+  <data name="FavoritesStayOnTop" xml:space="preserve"><value>✅ Les favoris restent toujours en haut.</value></data>
+  <data name="OpenSortButtonInstruction" xml:space="preserve"><value>✅ Appuyez sur l’icône de tri en haut pour choisir l’ordre de tri.</value></data>
+  <data name="BiometricSecurityHeading" xml:space="preserve"><value>🔐 Sécurité biométrique pour les éléments privés *</value></data>
+  <data name="MarkCardsPrivateDescription" xml:space="preserve"><value>✅ Vous pouvez désormais marquer des cartes comme privées.</value></data>
+  <data name="BiometricAccessDescription" xml:space="preserve"><value>✅ Vous seul pouvez ouvrir ces cartes avec la reconnaissance faciale ou l’empreinte digitale.</value></data>
+  <data name="SetCardPrivacyDescription" xml:space="preserve"><value>✅ Définissez la confidentialité lors de la création ou de la modification d’une carte.</value></data>
+  <data name="BiometricAvailabilityFootnote" xml:space="preserve"><value>* Disponible uniquement si votre appareil le permet</value></data>
+  <data name="CloseButton" xml:space="preserve"><value>Fermer</value></data>
+  <data name="HideWhatsNewButton" xml:space="preserve"><value>Ne plus afficher</value></data>
+  <data name="LanguageSectionTitle" xml:space="preserve"><value>Langue</value></data>
+</root>
